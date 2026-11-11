@@ -1,0 +1,23 @@
+@import "tailwindcss";
+
+:root
+{
+    /* Colors */
+    --primary-color: #fff;
+    --secondary-color: #3B1C0A;
+    --tertiary-color: #aaa;
+
+    /* Fonts */
+    --primary-font: 'Inter', sans-serif;
+}
+
+body
+{
+    font-family: var(--primary-font);
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    border: none;
+    outline: none;
+    user-select: none;
+}
