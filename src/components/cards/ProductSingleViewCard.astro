@@ -1,0 +1,35 @@
+---
+import { Card } from "@/components/starwind/card"
+import type { ProductSingleViewCard as ProductSingleViewCardProps } from "@/lib/types/ui/cards/cards"
+
+const { opening_stock_amount, closing_stock_amount, amount_Sold, earnings, unit_purchase_price, unit_sales_price, ...rest } = Astro.props as ProductSingleViewCardProps
+---
+
+<!-- 
+<Heading
+        class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
+        size="lg"
+        variant="product_single_view_card_heading"
+        as="h4"
+        slot="product_single_view_card_title"
+      >
+-->
+
+
+<Card
+  class={`relative bg-(--primary-color) shadow-md h-[190px] w-[320px]`}
+  id={id}
+  {...rest}
+>
+   <div class="absolute top-[16px] left-[16px] z-[1000] text-(--tertiary-color)">
+    <slot name="icon" />
+  </div>
+
+  <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col gap-1">
+    <slot name="product_single_view_card_title" />
+
+    <div>
+      <slot name="product_single_view_card_number" />
+    </div>
+  </div>
+</Card>

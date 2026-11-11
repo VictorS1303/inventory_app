@@ -1,0 +1,34 @@
+---
+import type { HeadingProps } from "@/interfaces/headings"
+import { sizes } from "@/lib/utils/sizes"
+
+const {
+    as: Tag = "h2",
+    size = "base",
+    variant,
+    class: className,
+    id,
+    ...rest
+} = Astro.props as HeadingProps
+
+const variants = {
+    heading_primary: "text-(--secondary-color)",
+    overview_card_heading: 'text-(--secondary-color) whitespace-nowrap font-semibold uppercase text-center',
+    overview_card_sub_heading: 'text-(--tertiary-color) text-center font-semibold',
+    single_view_card_heading: 'text-(--secondary-color) font-semibold',
+}
+
+const variantClass = variant ? variants[variant] : ""
+---
+
+<header>
+    <Tag
+        class={`${sizes[size]} ${variantClass} ${className ?? ""}`}
+        id={id}
+        {...rest}
+    >
+        <slot name="review_author_name" />
+        <slot name="review_author_proffession" />
+        <slot />
+    </Tag>
+</header>

@@ -1,0 +1,35 @@
+---
+import { Card } from "@/components/starwind/card"
+import type { UserSingleViewCard as UserSingleViewCardProps} from "@/lib/types/ui/cards/cards"
+
+const { id, icon, information, ...rest } = Astro.props as UserSingleViewCardProps
+---
+
+<!-- 
+<Heading
+        class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
+        size="lg"
+        variant="user_single_view_card_heading"
+        as="h4"
+        slot="user_single_view_card_title"
+      >
+
+-->
+
+<Card
+  class={`relative bg-(--primary-color) shadow-md h-[190px] w-[320px]`}
+  id={id}
+  {...rest}
+>
+  <div class="absolute top-[16px] left-[16px] z-[1000] text-(--tertiary-color)">
+    <slot name="icon" />
+  </div>
+
+  <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col gap-1">
+    <slot name="user_single_view_card_title" />
+
+    <div>
+      <slot name="user_single_view_card_sub_heading" />
+    </div>
+  </div>
+</Card>

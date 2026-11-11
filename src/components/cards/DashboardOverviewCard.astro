@@ -1,0 +1,22 @@
+---
+import type { DashboardOverViewCard } from "@/lib/types/ui/cards/cards"
+import { Card } from "@/components/starwind/card"
+
+const { id, className, ...rest } = Astro.props as DashboardOverViewCard
+---
+
+<Card
+    class={`relative bg-(--primary-color) shadow-md h-[190px] w-[320px] ${className ?? ""}`}
+    id={id}
+    {...rest}
+>
+    <div class="absolute top-[16px] left-[16px] z-[1000] text-(--tertiary-color)">
+        <slot name="icon" />
+    </div>
+
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
+        <slot name="dashboard_card_title" />
+    </div>
+
+    <slot />
+</Card>

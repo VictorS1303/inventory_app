@@ -4,6 +4,13 @@ export type BaseCard =
     id?: string
 }
 
+// For the cards on the user's single view page
+export type DasboardOverviewCard = BaseCard &
+{
+    icon?: string
+    dashboard_item: string
+}
+
 // For the products' overview page
 export type ProductOverviewCard = BaseCard &
 {
@@ -22,7 +29,6 @@ export type ProductSingleViewCard = BaseCard &
     unit_purchase_price: number
     unit_sales_price: number
 }
-
 
 // For the users' overview page
 export type UserOverviewCard = BaseCard &

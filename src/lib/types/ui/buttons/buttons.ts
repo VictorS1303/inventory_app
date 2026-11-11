@@ -1,0 +1,37 @@
+export type BaseButton =
+{
+    className?: string,
+    id?: string
+}
+
+
+// DIALOG BUTTONS //
+export type DialogCloseButton = BaseButton &
+{
+    icon?: string
+    text?: string
+}
+
+export type DialogBackButton = BaseButton &
+{
+    icon: string
+}
+
+export type DialogLogOutButton = BaseButton &
+{
+    type: 'button'
+    text: string
+}
+
+
+// FORM BUTTONS //
+export type BaseFormButton = BaseButton &
+{
+    type: 'submit' | 'reset' | 'button'
+    text: string
+}
+
+export type FormSubmitButton = BaseFormButton &
+{
+    type: 'submit'
+}
