@@ -22,17 +22,24 @@ export const button = tv({
       error: "bg-error text-error-foreground hover:bg-error/90 focus-visible:ring-error/50",
 
       button_secondary: 'bg-(--secondary-color) h-[35px] w-[35px] p-3',
-      dialog_action_button_secondary: 'bg-(--secondary-color) text-(--primary-color) h-[35px] w-full p-3'
+      dialog_action_button_secondary: 'bg-(--secondary-color) text-(--primary-color) h-[35px] w-full p-3',
+      text_link: 'text-(--secondary-color) bg-transparent m-0 w-fit border-b-1 border-(--secondary-color) rounded-none',
     },
     size: {
       sm: "h-9 px-4 text-sm has-[>svg]:px-3 [&_svg:not([class*='size-'])]:size-3.5",
-      md: "h-11 px-5 text-base has-[>svg]:px-4 [&_svg:not([class*='size-'])]:size-4.5",
+      md: "h-11 px-5 text-base [&_svg:not([class*='size-'])]:size-4.5",
       lg: "h-12 px-8 text-lg has-[>svg]:px-6 [&_svg:not([class*='size-'])]:size-5",
       "icon-sm": "size-9 [&_svg:not([class*='size-'])]:size-3.5",
       icon: "size-11 [&_svg:not([class*='size-'])]:size-4.5",
       "icon-lg": "size-12 [&_svg:not([class*='size-'])]:size-5",
     },
   },
+  compoundVariants: [
+    {
+      variant: "text_link",
+      class: "h-fit p-0 px-0 has-[>svg]:px-0",
+    },
+  ],
   defaultVariants: {
     variant: "default",
     size: "md",

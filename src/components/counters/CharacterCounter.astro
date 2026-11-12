@@ -1,0 +1,80 @@
+---
+import type { CharacterCounter as CharacterCounterProps } from '@/src/types/ui/counters/counters.ts'
+const {
+  class: className,
+  id,
+  maxLength,
+  targetInputId,
+  ...rest
+} = Astro.props as CharacterCounterProps
+---
+
+<article
+  class:list={[
+    "character-counter self-end text-(--tertiary-color)",
+    className,
+  ]}
+  data-target-input-id={targetInputId}
+  id={id}
+  {...rest}
+>
+  <span class="current-character-amount text-(--primary-font)">0</span>
+  /
+  <span class="total-character-amount">
+    {maxLength}
+  </span>
+</article>
+
+<script>
+  import { toast } from "@/components/starwind/toast"
+
+  document
+    .querySelectorAll<HTMLElement>(".character-counter")
+    .forEach((counterEl) => {
+      const targetInputId = counterEl.dataset.targetInputId
+      if (!targetInputId) return
+
+      const targetInput = document.getElementById(targetInputId) as
+        HTMLInputElement | HTMLTextAreaElement | null
+
+      const currentCharacterAmount = counterEl.querySelector<HTMLSpanElement>(
+        ".current-character-amount",
+      )
+      const totalCharacterAmount = counterEl.querySelector<HTMLSpanElement>(
+        ".total-character-amount",
+      )
+
+      if (!targetInput || !currentCharacterAmount || !totalCharacterAmount)
+        return
+
+      const maxLength = Number(totalCharacterAmount.textContent ?? 0)
+      let toastShown = false
+
+      // Initialize the counter to reflect any pre-filled value (e.g. edit forms)
+      currentCharacterAmount.textContent = String(targetInput.value.length)
+
+      targetInput.addEventListener("input", updateCharacterCounter)
+
+      function updateCharacterCounter() {
+        let currentLength = targetInput!.value.length
+
+        if (currentLength > maxLength) {
+          targetInput!.value = targetInput!.value.slice(0, maxLength)
+          currentLength = maxLength
+
+          if (!toastShown) {
+            toastShown = true
+            toast({
+              title: "Limit",
+              description: `The field cannot be longer than ${maxLength} characters.`,
+              variant: "error",
+            })
+          }
+        } else {
+          toastShown = false
+        }
+
+        currentCharacterAmount!.textContent = String(currentLength)
+      }
+    })
+</script>

@@ -1,0 +1,100 @@
+---
+import { Input } from '@/components/starwind/input'
+import { Dropzone } from '@/components/starwind/dropzone'
+import Label from '../starwind/label'
+import SubmitButton from '@/components/buttons/SubmitButton.astro'
+
+import type { AddProductForm as AddProductFormProps } from '@/types/ui/forms/forms'
+import Heading from '../headings/Heading.astro'
+
+const { id, class: className, ...rest } = Astro.props as AddProductFormProps
+---
+
+<form
+    id={id}
+    class={`flex h-full w-full flex-1 flex-col ${className ?? ""}`}
+    {...rest}
+    novalidate
+    autocomplete="off"
+>
+    <Heading variant="form_heading" size="2xl" as="h4">
+        Add Product
+    </Heading>
+
+    <div class="inputs-wrapper mt-4 flex w-full flex-col gap-4">
+        <div class="flex flex-col">
+            <Label for="opening_stock_amount_input" class="mb-1 text-sm leading-none text-(--secondary-color)">
+                Opening Stock Amount
+            </Label>
+            <Input
+                id="opening_stock_amount_input"
+                name="opening_stock_amount"
+                type="number"
+                placeholder="Opening stock amount"
+                variant="default_input"
+                min="1"
+                required
+            />
+        </div>
+
+        
+
+        <div class="flex flex-col gap-4 md:flex-row">
+            <div class="flex flex-col">
+                <Label for="unit_purchase_price" class="mb-1 text-sm leading-none text-(--secondary-color)">
+                    Unit purchase price
+                </Label>
+                <Input
+                    id="unit_purchase_price_input"
+                    name="unit_purchase_price"
+                    type="number"
+                    placeholder="Unit purchase price"
+                    min="0.01"
+                    variant="default_input"
+                    required
+                />
+            </div>
+
+            <div class="flex flex-col">
+                 <Label for="unit_sales_price" class="mb-1 text-sm leading-none text-(--secondary-color)">
+                    Unit sales price
+                </Label>
+                <Input
+                    id="unit_sales_price_input"
+                    name="unit_sales_price"
+                    type="number"
+                    placeholder="Unit sales price"
+                    min="0.01"
+                    variant="default_input"
+                    required
+                />
+            </div>
+        </div>
+
+        <div class="flex flex-col">
+            <Label for="unit_name_input" class="mb-1 text-sm leading-none text-(--secondary-color)">
+               Unit name
+            </Label>
+            <Input
+                id="unit_name_input"
+                name="unit_name_input"
+                type="text"
+                placeholder="Unit name"
+                variant="default_input"
+            />
+        </div>
+
+        <div class="flex flex-col">
+            <Label for="password_input" class="mb-1 text-sm leading-none text-(--secondary-color)">
+                Upload product image
+            </Label>
+            <Dropzone
+                class="mb-5 h-[100px] border-2 border-(--tertiary-color) md:h-[200px]"
+            />
+        </div>
+    </div>
+
+    <SubmitButton class="mt-auto w-full pt-4 text-(--primary-color) uppercase font-semibold tracking-wide">
+        Add Product
+    </SubmitButton>
+</form>

@@ -1,6 +1,6 @@
 export type BaseForm = 
 {
-    className?: string
+    class?: string
     id: string
 }
 

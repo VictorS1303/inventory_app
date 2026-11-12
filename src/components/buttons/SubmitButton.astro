@@ -9,7 +9,7 @@ const { text, ...rest } = Astro.props as FormSubmitButtonProps
     variant="button_secondary"
     class="w-full text-white uppercase font-semibold tracking-wide"
     {...rest}
+    type="submit"
 >
-
-  {text}
+    <slot />
 </Button>
