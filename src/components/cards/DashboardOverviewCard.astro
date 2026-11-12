@@ -1,8 +1,8 @@
 ---
-import type { DashboardOverViewCard } from "@/lib/types/ui/cards/cards"
+import type { DashboardOverViewCard as DashboardOverViewCardProps } from "@/lib/types/ui/cards/cards"
 import { Card } from "@/components/starwind/card"
 
-const { id, className, ...rest } = Astro.props as DashboardOverViewCard
+const { id, className, ...rest } = Astro.props as DashboardOverViewCardProps
 ---
 
 <Card

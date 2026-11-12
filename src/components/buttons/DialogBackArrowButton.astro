@@ -1,0 +1,15 @@
+---
+import { Button } from "@/components/starwind/button"
+import type { DialogBackButton as DialogBackButtonProps } from "@/lib/types/ui/buttons/buttons"
+
+const { id, className, icon } = Astro.props as DialogBackButtonProps
+---
+
+<Button
+    id={id}
+    class={className}
+    variant="button_secondary"
+    size="sm"
+>
+    <i class={icon} />
+</Button>

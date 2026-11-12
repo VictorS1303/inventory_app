@@ -1,0 +1,8 @@
+---
+import type { BaseOverlay as BaseOverlayProps } from '@/lib/types/ui/overlays/overlays'
+
+
+const { class: className = 'h-[200px] w-[200px] backdrop-blur-md z-[100]', id: id, ...rest } = Astro.props as BaseOverlayProps
+---
+
+<article class="h-[200px] w-[200px] bg-red-400 blur-3xl"></article>

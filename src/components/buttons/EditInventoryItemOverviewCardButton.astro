@@ -1,0 +1,15 @@
+---
+import { Button } from "@/components/starwind/button"
+import type { EditInventoryOverviewCardButton as EditInventoryOverviewCardButtonProps } from "@/lib/types/ui/buttons/buttons"
+
+const { id, className = 'rounded-full shadow-md h-[30px] w-[30px]', icon = "fas fa-pencil text-(--primary-color) h-[13.33] w-[13.33]" } = Astro.props as EditInventoryOverviewCardButtonProps
+---
+
+<Button
+    id={id}
+    class={className}
+    variant="button_secondary"
+    size="sm"
+>
+    <i class={icon} />
+</Button>

@@ -1,0 +1,12 @@
+---
+import { Button } from '@/components/starwind/button'
+
+const { text, ...rest } = Astro.props
+---
+
+<Button
+  variant="button_secondary"
+  size="sm"
+>
+  {text}
+</Button>

@@ -1,6 +1,8 @@
 ---
 import "@/styles/starwind.css"
 import "../styles/global.css"
+import LogOutButton from '@/components/buttons/LogOutButton.astro'
+import BlurOverlay from "@/components/overlays/BlurOverlay.astro"
 
 const { title } = Astro.props
 ---
@@ -17,6 +19,7 @@ const { title } = Astro.props
       href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
       rel="stylesheet"
     />
+    <script src="https://kit.fontawesome.com/e05f21b32e.js" crossorigin="anonymous"></script>
 		<meta name="generator" content={Astro.generator} />
 		<title>{title ?? 'Inventory App'}</title>
 	</head>

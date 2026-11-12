@@ -1,6 +1,7 @@
 export type BaseOverlay =
 {
-    className?: string
+    id?: string
+    class?: string
 }
 
 // This is for the blurry overlay on the authentication pages, the menu backdrop, and the dialog backdrops

@@ -1,0 +1,14 @@
+---
+import { Button } from "@/components/starwind/button"
+import type { DialogLogOutButton as DialogLogOutButtonProps } from "@/lib/types/ui/buttons/buttons"
+
+const { text, ...rest } = Astro.props as DialogLogOutButtonProps
+---
+
+<Button
+    variant="button_secondary"
+    class="w-full text-white uppercase font-semibold tracking-wide"
+    {...rest}
+>
+    {text}
+</Button>

@@ -1,0 +1,15 @@
+---
+import { Button } from "@/components/starwind/button"
+import type { CreateInventoryItemButton as CreateInventoryItemButtonProps } from "@/lib/types/ui/buttons/buttons"
+
+const { id, className = 'rounded-full shadow-md', icon = 'fas fa-plus text-(--primary-color) text-[20px]'} = Astro.props as CreateInventoryItemButtonProps
+---
+
+<Button
+    id={id}
+    class={className}
+    variant="button_secondary"
+    size="sm"
+>
+    <i class={icon} />
+</Button>

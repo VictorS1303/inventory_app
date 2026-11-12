@@ -1,0 +1,15 @@
+---
+import { Button } from "@/components/starwind/button"
+import type { FormSubmitButton as FormSubmitButtonProps } from "@/lib/types/ui/buttons/buttons"
+
+const { text, ...rest } = Astro.props as FormSubmitButtonProps
+---
+
+<Button
+    variant="button_secondary"
+    class="w-full text-white uppercase font-semibold tracking-wide"
+    {...rest}
+>
+
+  {text}
+</Button>

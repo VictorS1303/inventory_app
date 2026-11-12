@@ -1,6 +1,6 @@
 export type BaseButton =
 {
-    className?: string,
+    className?: string
     id?: string
 }
 
@@ -34,4 +34,20 @@ export type BaseFormButton = BaseButton &
 export type FormSubmitButton = BaseFormButton &
 {
     type: 'submit'
+}
+
+// CREATE BUTTONS //
+export type CreateInventoryItemButton = BaseButton &
+{
+    icon: string
+}
+
+export type EditInventoryOverviewCardButton = BaseButton &
+{
+    icon: string
+}
+
+export type DeleteInventoryOverviewCardButton = BaseButton &
+{
+    icon: string
 }
