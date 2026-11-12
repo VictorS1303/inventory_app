@@ -1,0 +1,7 @@
+---
+const { class: className, id } = Astro.props
+---
+
+<div class={`${className ?? ''} w-full flex-1`}>
+  <slot />
+</div>

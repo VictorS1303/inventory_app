@@ -5,10 +5,11 @@ export type BaseCard =
 }
 
 // For the cards on the user's single view page
-export type DasboardOverviewCard = BaseCard &
+export type DashboardOverviewCard = BaseCard &
 {
     icon?: string
     dashboard_item: string
+    href?: string
 }
 
 // For the products' overview page

@@ -1,0 +1,36 @@
+---
+import BaseContainer from '@/components/containers/BaseContainer.astro'
+import OverviewCardsContainer from '@/components/containers/OverviewCardsContainer.astro'
+import Heading from '@/components/headings/Heading.astro'
+import Layout from '@/layouts/Layout.astro'
+
+const { isUserLoggedIn = true } = Astro.props
+
+const cards = [
+  {
+    dashboard_item: 'Users',
+    href: '/users'
+  },
+  {
+    dashboard_item: 'Products',
+    href: '/products'
+  },
+]
+---
+
+<Layout title="Dashboard">
+  
+  <div class="flex justify-between items-center" slot="head">
+    <Heading class="uppercase font-semibold" as="h1" size="3xl">
+      Dashboard
+    </Heading>
+
+    {
+      isUserLoggedIn && <p>User</p>
+    }
+  </div>
+
+  <OverviewCardsContainer slot="body" cards={cards} />
+
+
+</Layout>

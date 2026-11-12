@@ -4,7 +4,7 @@ export type BaseCard =
     id?: string
 }
 
-export type DashboardOverViewCard = BaseCard &
+export type DashboardOverviewCard = BaseCard &
 {
     icon?: string
     information: string

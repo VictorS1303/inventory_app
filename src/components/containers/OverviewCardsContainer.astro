@@ -1,0 +1,28 @@
+---
+import BaseContainer from './BaseContainer.astro'
+import DashboardOverviewCard from '../cards/DashboardOverviewCard.astro'
+import Heading from '../headings/Heading.astro'
+
+import type { DashboardOverviewCardsContainer as DashboardOverviewCardsContainerProps } from '@/types/ui/containers/containers'
+
+const { class: className, id, href,  cards = [] } = Astro.props as DashboardOverviewCardsContainerProps
+---
+
+<BaseContainer id={id} class={className}>
+    <div class="flex flex-col gap-4 md:flex-row">
+        {
+            cards.map((card) => (
+                <a
+                    href={card.href}
+                    class="block rounded-xl transition-transform outline-none hover:scale-[1.02] focus-visible:ring-3 focus-visible:ring-(--secondary-color)"
+                >
+                    <DashboardOverviewCard>
+                        <Heading size="2xl" as="h3" variant="overview_card_heading">
+                            {card.dashboard_item}
+                        </Heading>
+                    </DashboardOverviewCard>
+                </a>
+            ))
+        }
+    </div>
+</BaseContainer>

@@ -1,12 +1,12 @@
 ---
-import type { DashboardOverViewCard as DashboardOverViewCardProps } from "@/lib/types/ui/cards/cards"
+import type { DashboardOverviewCard as DashboardOverviewCardProps } from "@/lib/types/ui/cards/cards"
 import { Card } from "@/components/starwind/card"
 
-const { id, className, ...rest } = Astro.props as DashboardOverViewCardProps
+const { id, className, ...rest } = Astro.props as DashboardOverviewCardProps
 ---
 
 <Card
-    class={`relative bg-(--primary-color) shadow-md h-[190px] w-[320px] ${className ?? ""}`}
+    class={`grid place-content-center relative bg-(--primary-color) shadow-md h-[190px] w-full md:w-[320px] ${className ?? ""}`}
     id={id}
     {...rest}
 >

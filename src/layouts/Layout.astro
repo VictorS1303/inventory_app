@@ -12,33 +12,32 @@ import UpdateProductForm from '@/components/forms/UpdateProductForm.astro'
 const { title } = Astro.props
 ---
 
-
 <!doctype html>
 <html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
     <link
       href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
       rel="stylesheet"
     />
     <script src="https://kit.fontawesome.com/e05f21b32e.js" crossorigin="anonymous"></script>
-		<meta name="generator" content={Astro.generator} />
-		<title>{title ?? 'Inventory App'}</title>
-	</head>
-	<body class="min-h-screen">
-    <main class="flex min-h-screen flex-col px-8 py-10">
-      <div class="flex flex-1 flex-col">
+    <meta name="generator" content={Astro.generator} />
+    <title>{title ?? 'Inventory App'}</title>
+  </head>
+  <body class="min-h-screen">
+    <main class="mx-auto flex min-h-screen w-full max-w-5xl flex-col gap-6 px-8 py-10">
+      <div class="flex w-full flex-none flex-col">
         <slot name="head" />
       </div>
 
-      <div class="flex flex-none flex-col">
+      <div class="flex w-full flex-1 flex-col justify-start">
         <slot name="body" />
       </div>
 
-      <div class="flex flex-1 flex-col">
+      <div class="flex w-full flex-none flex-col">
         <slot name="in-main" />
       </div>
     </main>
