@@ -28,7 +28,21 @@ const { title } = Astro.props
 		<meta name="generator" content={Astro.generator} />
 		<title>{title ?? 'Inventory App'}</title>
 	</head>
-	<body>
-		<slot />
-	</body>
+	<body class="min-h-screen">
+    <main class="flex min-h-screen flex-col px-8 py-10">
+      <div class="flex flex-1 flex-col">
+        <slot name="head" />
+      </div>
+
+      <div class="flex flex-none flex-col">
+        <slot name="body" />
+      </div>
+
+      <div class="flex flex-1 flex-col">
+        <slot name="in-main" />
+      </div>
+    </main>
+
+    <slot name="outside-main" />
+  </body>
 </html>
