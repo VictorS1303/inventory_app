@@ -15,7 +15,7 @@ interface Props {
 const { class: className, contentClass } = Astro.props
 ---
 
-<Dialog class:list={["my-4", className]} defaultOpen>
+<Dialog class:list={["my-4", className]}>
     <DialogContent
         class:list={[
             "relative flex min-h-[425px] flex-col items-center justify-between gap-4 !py-0",
