@@ -3,6 +3,9 @@ import "@/styles/starwind.css"
 import "../styles/global.css"
 import LogOutButton from '@/components/buttons/LogOutButton.astro'
 import BlurOverlay from "@/components/overlays/BlurOverlay.astro"
+import Dialog from "@/components/dialogs/Dialog.astro"
+import DialogCloseXButton from "@/components/buttons/DialogCloseXButton.astro"
+import Button from "@/components/starwind/button/Button.astro"
 
 const { title } = Astro.props
 ---
@@ -24,6 +27,17 @@ const { title } = Astro.props
 		<title>{title ?? 'Inventory App'}</title>
 	</head>
 	<body>
+    <Dialog>
+      <DialogCloseXButton slot="avatar" />
+
+        <span slot="heading">Delete John Doe</span>
+
+        <div slot="description">
+            Are you sure you want to delete this account?
+        </div>
+
+        <Button variant="dialog_action_button_secondary" slot="action">Hey</Button>
+    </Dialog>
 		<slot />
 	</body>
 </html>

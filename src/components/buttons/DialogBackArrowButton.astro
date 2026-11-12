@@ -2,14 +2,21 @@
 import { Button } from "@/components/starwind/button"
 import type { DialogBackButton as DialogBackButtonProps } from "@/lib/types/ui/buttons/buttons"
 
-const { id, className, icon } = Astro.props as DialogBackButtonProps
+const {
+    href,
+    id,
+    className,
+    icon = 'fa-solid fa-arrow-left text-white'
+} = Astro.props as DialogBackButtonProps
 ---
 
 <Button
+    as={href ? "a" : "button"}
+    href={href}
     id={id}
     class={className}
     variant="button_secondary"
     size="sm"
 >
-    <i class={icon} />
+    <i class={icon} aria-hidden="true" />
 </Button>

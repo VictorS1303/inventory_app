@@ -21,7 +21,8 @@ export const button = tv({
       warning: "bg-warning text-warning-foreground hover:bg-warning/90 focus-visible:ring-warning/50",
       error: "bg-error text-error-foreground hover:bg-error/90 focus-visible:ring-error/50",
 
-      button_secondary: 'bg-(--secondary-color) h-[35px] w-[35px] p-3'
+      button_secondary: 'bg-(--secondary-color) h-[35px] w-[35px] p-3',
+      dialog_action_button_secondary: 'bg-(--secondary-color) text-(--primary-color) h-[35px] w-full p-3'
     },
     size: {
       sm: "h-9 px-4 text-sm has-[>svg]:px-3 [&_svg:not([class*='size-'])]:size-3.5",

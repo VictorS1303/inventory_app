@@ -14,6 +14,7 @@ export type DialogCloseButton = BaseButton &
 
 export type DialogBackButton = BaseButton &
 {
+    href?: string
     icon: string
 }
 

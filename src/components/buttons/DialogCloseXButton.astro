@@ -1,15 +1,18 @@
 ---
 import { Button } from "@/components/starwind/button"
+import { DialogClose } from '@/components/starwind/dialog'
 import type { DialogCloseButton as DialogCloseButtonProps } from "@/lib/types/ui/buttons/buttons"
 
 const { id, className, icon = "fas fa-xmark text-(--primary-color) text-lg" } = Astro.props as DialogCloseButtonProps
 ---
 
-<Button
-    id={id}
-    class={className}
-    variant="button_secondary"
-    size="sm"
->
-    <i class={icon} />
-</Button>
+<DialogClose asChild>
+  <Button
+      id={id}
+      class={className}
+      variant="button_secondary"
+      size="sm"
+  >
+      <i class={icon} />
+  </Button>
+</DialogClose>

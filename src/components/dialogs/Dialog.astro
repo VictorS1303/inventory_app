@@ -1,0 +1,43 @@
+---
+import {
+    Dialog,
+    DialogContent,
+    DialogHeader,
+    DialogTitle,
+    DialogDescription
+} from "@/components/starwind/dialog"
+---
+
+<Dialog class="my-4" defaultOpen>
+    <DialogContent class="relative flex flex-col items-center justify-between gap-4">
+        <div class="absolute top-3 left-3">
+            <slot name="back_button" />
+        </div>
+
+        <div class="absolute top-3 left-3">
+            <slot name="avatar" />
+        </div>
+
+        <div class="absolute top-3 right-3">
+            <slot name="close_button" />
+        </div>
+
+        <DialogHeader class="mt-7 w-full text-center">
+            <DialogTitle class="text-center uppercase">
+                <slot name="heading" />
+            </DialogTitle>
+
+            <DialogDescription class="text-center">
+                <slot name="description" />
+            </DialogDescription>
+        </DialogHeader>
+
+        <div class="w-full">
+            <slot />
+        </div>
+
+        <div class="w-full">
+            <slot name="action" />
+        </div>
+    </DialogContent>
+</Dialog>
