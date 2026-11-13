@@ -6,23 +6,36 @@ import type { ProductsOverviewCardsContainer as ProductsOverviewCardsContainerPr
 import Paragraph from '../paragraphs/Paragraph.astro'
 import ProductOverviewCard from '../cards/ProductOverviewCard.astro'
 
+import ProductOverviewCardActionButtonsContainer from '@/components/containers/ProductOverviewCardActionButtonsContainer.astro'
+
+const buttons = [
+  {
+    icon: 'fas fa-pencil',
+    action_dialog: 'edit_product',
+  },
+  {
+    icon: 'fas fa-trash',
+    action_dialog: 'delete_product',
+  },
+]
+
 const { class: className, id, cards = [] } = Astro.props as ProductsOverviewCardsContainerProps
 ---
 
 <BaseContainer id={id} class={className}>
   <div class="flex flex-col gap-4 md:flex-row">
     {
-       cards.map((card) => (
-        <a
-          href={`/products/${card.slug}`}
-          data-product-card
-          data-product-name={card.product_name}
-          data-product-type={card.product_type}
-          class="block rounded-xl transition-transform outline-none hover:scale-[1.02] focus-visible:ring-3 focus-visible:ring-(--secondary-color)"
-        >
-          <ProductOverviewCard>
-            <img src={card.image_src} class="h-[40px] w-[40px] object-fit rounded-full" slot="product_image" />
+       cards && cards.length > 0 ? (
+          cards.map((card) => (
 
+          <ProductOverviewCard id={card.id} slug={card.slug}>
+            <img src={card.image_src} class="h-[40px] w-[40px] object-fit rounded-full" slot="product_image" />
+            
+            <ProductOverviewCardActionButtonsContainer
+                slot="product_action_buttons"
+                id={card.id}
+                buttons={buttons}
+            />
 
             <Heading
               size="2xl"
@@ -43,8 +56,10 @@ const { class: className, id, cards = [] } = Astro.props as ProductsOverviewCard
               {card.product_type}
             </Paragraph>
           </ProductOverviewCard>
-        </a>
-       ))
+       ))) :
+       (
+         ''
+       )
     }
   </div>
 </BaseContainer>

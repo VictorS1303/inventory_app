@@ -1,8 +1,8 @@
 ---
 import { Card } from "@/components/starwind/card"
-import type { ProductOverviewCard as ProductOverviewCardProps } from "@/lib/types/ui/cards/cards"
+import type { ProductOverviewCard as ProductOverviewCardProps } from "@/types/ui/cards/cards"
 
-const { id, className, image, product_name, product_type, ...rest } = Astro.props as ProductOverviewCardProps
+const { id, className, slug, image_src, product_name, product_type, buttons, ...rest } = Astro.props as ProductOverviewCardProps
 ---
 
 
@@ -11,10 +11,22 @@ const { id, className, image, product_name, product_type, ...rest } = Astro.prop
     id={id}
     {...rest}
 >
-    <div class="absolute top-[16px] left-[16px] z-[1000]">
-        <slot name="product_image" />
-    </div>
+    <a
+      href={`/products/${slug}`}
+      aria-label={`View ${product_name}`}
+      class="absolute inset-0 z-0 rounded-xl"
+    />
 
+    <div class="absolute top-[16px] left-[16px] right-[16px] z-[1000] pointer-events-none">
+      <div class="flex justify-between w-full">
+        
+        <slot name="product_image" />
+        
+        <div>
+          <slot name="product_action_buttons" />
+        </div>
+      </div>
+    </div>
     <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col gap-1">
         <slot name="product_card_product_name" />
 

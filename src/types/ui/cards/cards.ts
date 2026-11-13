@@ -1,3 +1,5 @@
+import type { ProductOverviewCardActionButton } from "../buttons/buttons"
+
 export type BaseCard =
 {
     className?: string
@@ -19,6 +21,7 @@ export type ProductOverviewCard = BaseCard &
     product_name: string
     product_type: string
     slug: string
+    buttons: ProductOverviewCardActionButton[]
 }
 
 // For the cards on the product's single view page

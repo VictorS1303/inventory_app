@@ -1,0 +1,32 @@
+---
+import Button from '../starwind/button/Button.astro'
+import DialogTrigger from '../starwind/dialog/DialogTrigger.astro'
+import BaseContainer from './BaseContainer.astro'
+import type { ProductOverviewCardActionButtonsContainer as ProductOverviewCardActionButtonsContainerProps } from '@/types/ui/containers/containers'
+
+
+const { class: className, id,buttons = [] } = Astro.props as ProductOverviewCardActionButtonsContainerProps
+---
+
+<BaseContainer
+  id={id}
+  class={`relative z-20 pointer-events-auto flex w-fit items-end gap-2 ${className ?? ''}`}
+>
+    {
+      buttons && buttons.length > 0 ? (
+        buttons.map((button) => (
+          <DialogTrigger for={button.action_dialog} asChild>
+            <Button
+              class="action-button h-[35px] w-[35px] rounded-full"
+              variant="action_button"
+              id={button.id}
+            >
+              <i class={button.icon} />
+            </Button>
+          </DialogTrigger>
+        ))
+      ) : (
+        ''
+      )
+    }
+</BaseContainer>

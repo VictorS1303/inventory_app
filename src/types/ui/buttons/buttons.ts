@@ -28,6 +28,13 @@ export type DialogLogOutButton = BaseButton &
     text: string
 }
 
+// ACTION BUTTONS //
+export type ProductOverviewCardActionButton = BaseButton &
+{
+    icon: string
+    for: string
+    action_dialog: string
+}
 
 // FORM BUTTONS //
 export type BaseFormButton = BaseButton &
