@@ -1,0 +1,39 @@
+---
+import type { ParagraphProps } from "@/interfaces/paragraphs"
+
+const {
+  size = "base",
+  class: className,
+  id,
+  ...rest
+} = Astro.props as ParagraphProps
+
+const sizes: Record<NonNullable<ParagraphProps["size"]>, string> = {
+  xs: "text-xs md:text-xs",
+  sm: "text-sm md:text-sm",
+  base: "text-base md:text-lg",
+  lg: "text-lg md:text-xl",
+  xl: "text-xl md:text-2xl",
+  "2xl": "text-xl: md:text-3xl",
+}
+
+const variants = {
+  body: "",
+  hero: "block text-white mt-2",
+  lead: "font-medium text-gray-700",
+  small: "text-sm text-gray-600",
+  muted: "text-gray-500",
+
+  auth_paragraph_text: "text-center mt-4",
+}
+
+const { variant } = Astro.props
+---
+
+<p
+  class={`${sizes[size]} ${className ?? ""} ${variants[variant]}`}
+  id={id}
+  {...rest}
+>
+  <slot />
+</p>

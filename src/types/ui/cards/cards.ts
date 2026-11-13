@@ -34,9 +34,10 @@ export type ProductSingleViewCard = BaseCard &
 // For the users' overview page
 export type UserOverviewCard = BaseCard &
 {
-    image: string
+    image_src: string
     name: string
     position: string
+    slug: string
 }
 
 // For the cards on the user's single view page

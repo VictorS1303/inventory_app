@@ -1,0 +1,450 @@
+---
+import {
+  Combobox,
+  ComboboxContent,
+  ComboboxEmpty,
+  ComboboxInput,
+  ComboboxItem,
+  ComboboxSeparator,
+  ComboboxGroup,
+  ComboboxGroupLabel,
+} from "@/components/starwind/combobox"
+
+import Paragraph from "@/components/paragraphs/Paragraph.astro"
+
+interface Props {
+  usernames: (string | null | undefined)[]
+  containerId: string
+  class?: string
+  inputId: string
+}
+
+const {
+  usernames,
+  containerId,
+  inputId,
+  class: className,
+} = Astro.props as Props
+
+const sortedUsers = [
+  ...new Set(usernames.filter((username): username is string => !!username)),
+].sort((a, b) => a.localeCompare(b, "pl"))
+
+const groupedUsers = sortedUsers.reduce<Record<string, string[]>>(
+  (acc, username) => {
+    const letter = username.charAt(0).toUpperCase()
+    acc[letter] ??= []
+    acc[letter].push(username)
+    return acc
+  },
+  {},
+)
+
+const letters = Object.keys(groupedUsers).sort((a, b) =>
+  a.localeCompare(b, "pl"),
+)
+---
+
+<div
+  class:list={["flex", className]}
+  data-user-filter
+  data-input-id={inputId}
+  data-container-id={containerId}
+>
+  <Combobox
+    filterMode="startsWith"
+    locale="pl"
+    name={`${inputId}_name`}
+    defaultValue="select_user"
+    class="author-filter-select-input"
+    id={`${inputId}_root`}
+  >
+    <ComboboxInput
+      id={inputId}
+      aria-label="users"
+      placeholder="Search user"
+      variant="user_filter_select"
+    />
+
+    <ComboboxContent class="border-0">
+      <ComboboxEmpty>
+        <Paragraph>No users</Paragraph>
+      </ComboboxEmpty>
+
+      <ComboboxItem class="cursor-pointer" value="all" disabled>
+        Select a user
+      </ComboboxItem>
+
+      {
+        letters.map((letter, index) => (
+          <>
+            {index > 0 && <ComboboxSeparator />}
+            <ComboboxGroup>
+              <ComboboxGroupLabel class="font-bold text-md text-gray-400">
+                {letter}
+              </ComboboxGroupLabel>
+              {groupedUsers[letter].map((username) => (
+                <ComboboxItem
+                  class="cursor-pointer"
+                  value={username.toLowerCase()}
+                >
+                  {username}
+                </ComboboxItem>
+              ))}
+            </ComboboxGroup>
+          </>
+        ))
+      }
+    </ComboboxContent>
+  </Combobox>
+</div>
+
+<script>
+  document
+    .querySelectorAll<HTMLElement>("[data-user-filter]")
+    .forEach((root) => {
+      const input = document.getElementById(
+        root.dataset.inputId ?? "",
+      ) as HTMLInputElement | null
+
+      const container = document.getElementById(root.dataset.containerId ?? "")
+
+      if (!input || !container) {
+        return
+      }
+
+      const applyFilters = () => {
+        const selectedUsername = input.value.trim().toLowerCase()
+
+        const cards =
+          container.querySelectorAll<HTMLElement>("[data-user-card]")
+
+        cards.forEach((card) => {
+          const cardUsername =
+            card.dataset.username?.trim().toLowerCase() ?? ""
+
+          const matchesUsername =
+            selectedUsername === "" ||
+            selectedUsername === "all" ||
+            selectedUsername === "select_user" ||
+            selectedUsername === "wybierz użytkownika" ||
+            cardUsername.startsWith(selectedUsername)
+
+          card.style.display = matchesUsername ? "" : "none"
+        })
+      }
+
+      // ---- Option list helpers -------------------------------------------
+
+      const GROUP = '[data-slot="combobox-group"]'
+      const GROUP_LABEL = '[data-slot="combobox-group-label"]'
+      const SEPARATOR = '[data-slot="combobox-separator"]'
+      const LIST = '[data-slot="combobox-list"]'
+      const OPTION = '[role="option"]'
+
+      const removedOptions = new Map<string, HTMLElement>()
+      const removedGroups = new Map<string, HTMLElement>()
+
+      let templateOption: HTMLElement | null = null
+      let templateGroup: HTMLElement | null = null
+      let templateSeparator: HTMLElement | null = null
+
+      const getPopup = () => {
+        const popupId = input.getAttribute("aria-controls")
+        return popupId ? document.getElementById(popupId) : null
+      }
+
+      const optionName = (option: Element) =>
+        option.textContent?.trim().toLowerCase() ?? ""
+
+      const groupLetter = (group: Element) =>
+        group.querySelector(GROUP_LABEL)?.textContent?.trim().toUpperCase() ??
+        ""
+
+      const setText = (element: HTMLElement, text: string) => {
+        const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT)
+        let node = walker.nextNode()
+
+        while (node) {
+          if (node.textContent?.trim()) {
+            node.textContent = text
+            return
+          }
+          node = walker.nextNode()
+        }
+
+        element.textContent = text
+      }
+
+      const captureTemplates = () => {
+        const popup = getPopup()
+
+        if (!popup) {
+          return
+        }
+
+        const option = popup.querySelector<HTMLElement>(`${GROUP} ${OPTION}`)
+        const group = popup.querySelector<HTMLElement>(GROUP)
+        const separator = popup.querySelector<HTMLElement>(SEPARATOR)
+
+        if (!templateOption && option) {
+          templateOption = option.cloneNode(true) as HTMLElement
+        }
+
+        if (!templateGroup && group) {
+          templateGroup = group.cloneNode(true) as HTMLElement
+        }
+
+        if (!templateSeparator && separator) {
+          templateSeparator = separator.cloneNode(true) as HTMLElement
+        }
+      }
+
+      const makeSeparator = () => {
+        if (templateSeparator) {
+          return templateSeparator.cloneNode(true) as HTMLElement
+        }
+
+        const separator = document.createElement("div")
+        separator.setAttribute("data-slot", "combobox-separator")
+        separator.setAttribute("role", "separator")
+        separator.className = "bg-border -mx-1 my-1 h-px"
+        return separator
+      }
+
+      // Add separators only between visible groups.
+      const normalizeSeparators = (list: Element) => {
+        list
+          .querySelectorAll(SEPARATOR)
+          .forEach((separator) => separator.remove())
+
+        const visibleGroups = Array.from(
+          list.querySelectorAll<HTMLElement>(GROUP),
+        ).filter((group) => group.style.display !== "none")
+
+        visibleGroups.forEach((group, index) => {
+          if (index > 0) {
+            group.before(makeSeparator())
+          }
+        })
+      }
+
+      // Hide letter groups that contain no matching suggestions.
+      const updateGroupVisibility = () => {
+        const popup = getPopup()
+
+        if (!popup) {
+          return
+        }
+
+        const query = input.value.trim().toLowerCase()
+        const list = popup.querySelector<HTMLElement>(LIST) ?? popup
+
+        list.querySelectorAll<HTMLElement>(GROUP).forEach((group) => {
+          const options = Array.from(
+            group.querySelectorAll<HTMLElement>(OPTION),
+          )
+
+          const hasMatchingUser =
+            query === "" ||
+            options.some((option) => optionName(option).startsWith(query))
+
+          group.style.display = hasMatchingUser ? "" : "none"
+        })
+
+        normalizeSeparators(list)
+      }
+
+      const refreshFilters = () => {
+        applyFilters()
+        updateGroupVisibility()
+      }
+
+      const cloneOption = (name: string) => {
+        if (!templateOption) {
+          return null
+        }
+
+        const oldName = optionName(templateOption)
+        const clone = templateOption.cloneNode(true) as HTMLElement
+
+        setText(clone, name)
+        clone.removeAttribute("id")
+        clone.removeAttribute("data-highlighted")
+
+        Array.from(clone.attributes).forEach((attribute) => {
+          if (attribute.value.trim().toLowerCase() === oldName) {
+            clone.setAttribute(attribute.name, name.toLowerCase())
+          }
+        })
+
+        return clone
+      }
+
+      const cloneGroup = (letter: string) => {
+        if (!templateGroup) {
+          return null
+        }
+
+        const clone = templateGroup.cloneNode(true) as HTMLElement
+
+        clone.querySelectorAll(OPTION).forEach((option) => option.remove())
+
+        const label = clone.querySelector<HTMLElement>(GROUP_LABEL)
+
+        if (label) {
+          setText(label, letter)
+        }
+
+        return clone
+      }
+
+      // ---- Events ---------------------------------------------------------
+
+      document.addEventListener("click", (e) => {
+        const option = (e.target as HTMLElement).closest<HTMLElement>(OPTION)
+
+        if (!option) {
+          return
+        }
+
+        const popupId = input.getAttribute("aria-controls")
+
+        if (!popupId || !document.getElementById(popupId)?.contains(option)) {
+          return
+        }
+
+        requestAnimationFrame(refreshFilters)
+      })
+
+      input.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          requestAnimationFrame(refreshFilters)
+        }
+      })
+
+      input.addEventListener("input", refreshFilters)
+
+      document.addEventListener("user:soft-deleted", (e) => {
+        const username = (
+          e as CustomEvent<{ username?: string }>
+        ).detail?.username
+          ?.trim()
+          .toLowerCase()
+
+        const popup = getPopup()
+
+        if (!username || !popup) {
+          return
+        }
+
+        captureTemplates()
+
+        const list = popup.querySelector<HTMLElement>(LIST) ?? popup
+
+        popup.querySelectorAll<HTMLElement>(OPTION).forEach((option) => {
+          if (optionName(option) !== username) {
+            return
+          }
+
+          const group = option.closest<HTMLElement>(GROUP)
+
+          option.remove()
+          removedOptions.set(username, option)
+
+          if (group && !group.querySelector(OPTION)) {
+            removedGroups.set(groupLetter(group), group)
+            group.remove()
+          }
+        })
+
+        normalizeSeparators(list)
+
+        if (input.value.trim().toLowerCase() === username) {
+          input.value = ""
+          input.dispatchEvent(new Event("input", { bubbles: true }))
+        }
+
+        refreshFilters()
+      })
+
+      document.addEventListener("user:restored", (e) => {
+        const name = (
+          e as CustomEvent<{ username?: string }>
+        ).detail?.username?.trim()
+
+        const popup = getPopup()
+
+        if (!name || !popup) {
+          return
+        }
+
+        const key = name.toLowerCase()
+
+        const alreadyListed = Array.from(
+          popup.querySelectorAll<HTMLElement>(OPTION),
+        ).some((option) => optionName(option) === key)
+
+        if (alreadyListed) {
+          return
+        }
+
+        captureTemplates()
+
+        const list = popup.querySelector<HTMLElement>(LIST)
+
+        const option = removedOptions.get(key) ?? cloneOption(name)
+
+        if (!list || !option) {
+          return
+        }
+
+        removedOptions.delete(key)
+
+        const letter = name.charAt(0).toUpperCase()
+
+        let group =
+          Array.from(list.querySelectorAll<HTMLElement>(GROUP)).find(
+            (existing) => groupLetter(existing) === letter,
+          ) ?? null
+
+        if (!group) {
+          group = removedGroups.get(letter) ?? cloneGroup(letter)
+
+          if (!group) {
+            return
+          }
+
+          removedGroups.delete(letter)
+
+          const nextGroup = Array.from(
+            list.querySelectorAll<HTMLElement>(GROUP),
+          ).find(
+            (existing) => groupLetter(existing).localeCompare(letter, "pl") > 0,
+          )
+
+          if (nextGroup) {
+            nextGroup.before(group)
+          } else {
+            list.append(group)
+          }
+        }
+
+        const nextOption = Array.from(
+          group.querySelectorAll<HTMLElement>(OPTION),
+        ).find((existing) => optionName(existing).localeCompare(key, "pl") > 0)
+
+        if (nextOption) {
+          nextOption.before(option)
+        } else {
+          group.append(option)
+        }
+
+        refreshFilters()
+      })
+
+      refreshFilters()
+
+      document.addEventListener("user-cards-moved", refreshFilters)
+    })
+</script>

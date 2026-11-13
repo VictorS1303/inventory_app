@@ -4,6 +4,11 @@ export type BaseButton =
     id?: string
 }
 
+// GLOBAL BACK BUTTON //
+export type GlobalBackButton = BaseButton &
+{
+    href: string
+}
 
 // DIALOG BUTTONS //
 export type DialogCloseButton = BaseButton &

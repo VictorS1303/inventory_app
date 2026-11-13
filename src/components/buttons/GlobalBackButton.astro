@@ -1,0 +1,13 @@
+---
+import Button from '@/components/starwind/button/Button.astro'
+import type { GlobalBackButton as GlobalBackButtonProps } from '@/types/ui/buttons/buttons'
+
+const { href } = Astro.props as GlobalBackButtonProps
+---
+
+<Button as="a" href={href} variant="back_button" size="xs">
+   Back
+   <span class="hidden md:flex">
+    to <slot />
+  </span>
+</Button>

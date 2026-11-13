@@ -1,4 +1,4 @@
-import type { DashboardOverviewCard } from '@/types/ui/cards/cards'
+import type { DashboardOverviewCard, UserOverviewCard } from '@/types/ui/cards/cards'
 
 export type BaseContainer =
 {
@@ -10,4 +10,11 @@ export type DashboardOverviewCardsContainer = BaseContainer &
 {
     href: string
     cards: DashboardOverviewCard[]
+}
+
+export type UserOverviewCardsContainer = BaseContainer &
+{
+    image_src: string
+    href: string
+    cards: UserOverviewCard[]
 }
