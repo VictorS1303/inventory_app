@@ -28,7 +28,7 @@ const {
 
 const sortedUsers = [
   ...new Set(usernames.filter((username): username is string => !!username)),
-].sort((a, b) => a.localeCompare(b, "pl"))
+].sort((a, b) => a.localeCompare(b, "en"))
 
 const groupedUsers = sortedUsers.reduce<Record<string, string[]>>(
   (acc, username) => {
@@ -41,7 +41,7 @@ const groupedUsers = sortedUsers.reduce<Record<string, string[]>>(
 )
 
 const letters = Object.keys(groupedUsers).sort((a, b) =>
-  a.localeCompare(b, "pl"),
+  a.localeCompare(b, "en"),
 )
 ---
 
@@ -53,7 +53,7 @@ const letters = Object.keys(groupedUsers).sort((a, b) =>
 >
   <Combobox
     filterMode="startsWith"
-    locale="pl"
+    locale="en"
     name={`${inputId}_name`}
     defaultValue="select_user"
     class="author-filter-select-input"
@@ -420,7 +420,7 @@ const letters = Object.keys(groupedUsers).sort((a, b) =>
           const nextGroup = Array.from(
             list.querySelectorAll<HTMLElement>(GROUP),
           ).find(
-            (existing) => groupLetter(existing).localeCompare(letter, "pl") > 0,
+            (existing) => groupLetter(existing).localeCompare(letter, "en") > 0,
           )
 
           if (nextGroup) {
@@ -432,7 +432,7 @@ const letters = Object.keys(groupedUsers).sort((a, b) =>
 
         const nextOption = Array.from(
           group.querySelectorAll<HTMLElement>(OPTION),
-        ).find((existing) => optionName(existing).localeCompare(key, "pl") > 0)
+        ).find((existing) => optionName(existing).localeCompare(key, "en") > 0)
 
         if (nextOption) {
           nextOption.before(option)

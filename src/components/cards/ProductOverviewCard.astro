@@ -7,19 +7,19 @@ const { id, className, image, product_name, product_type, ...rest } = Astro.prop
 
 
 <Card
-    class={`relative bg-(--primary-color) shadow-md h-[190px] w-[320px] ${className ?? ""}`}
+    class={`grid place-content-center relative bg-(--primary-color) shadow-md h-[190px] w-full md:w-[320px] ${className ?? ""}`}
     id={id}
     {...rest}
 >
     <div class="absolute top-[16px] left-[16px] z-[1000]">
-        <slot name="profile_image" />
+        <slot name="product_image" />
     </div>
 
     <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col gap-1">
-        <slot name="user_profile_card_user_name" />
+        <slot name="product_card_product_name" />
 
-        <div>
-            <slot name="user_profile_card_user_position" />
+         <div>
+            <slot name="product_card_product_type" />
         </div>
     </div>
 </Card>

@@ -15,9 +15,10 @@ export type DashboardOverviewCard = BaseCard &
 // For the products' overview page
 export type ProductOverviewCard = BaseCard &
 {
-    image: string
+    image_src: string
     product_name: string
     product_type: string
+    slug: string
 }
 
 // For the cards on the product's single view page
