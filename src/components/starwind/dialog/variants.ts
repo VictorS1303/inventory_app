@@ -18,6 +18,12 @@ export const dialogContent = tv({
     "fade-in zoom-in-95 slide-in-from-bottom-2",
     "fade-out zoom-out-95 slide-out-to-bottom-2",
   ],
+  variants:
+  {
+    variant: {
+      mobile_menu_dialog_content: "relative flex flex-col gap-8 justify-center items-center w-full h-full border-0 bg-transparent p-0 shadow-none",
+    }
+  }
 });
 
 export const dialogCloseButton = tv({

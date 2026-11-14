@@ -4,8 +4,8 @@ import Button from "../starwind/button/Button.astro"
 import DialogCloseXButton from "../buttons/DialogCloseXButton.astro"
 ---
 
-<Dialog class="z-[10000000000]" id="menu-dialog" defaultOpen>
-  <DialogContent class="relative flex flex-col gap-8 justify-center items-center w-full h-full border-0 bg-transparent p-0 shadow-none">
+<Dialog class="z-[10000000000]" id="menu-dialog">
+  <DialogContent variant="mobile_menu_dialog_content">
   <DialogCloseXButton variant="menu_close_button" />
 
   <Button variant="menu_link_lg" as="a" href="/profile">
