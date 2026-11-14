@@ -1,14 +1,14 @@
 import { tv } from "tailwind-variants";
 
 export const button = tv({
-  base: [
-    "inline-flex items-center justify-center gap-1.5 rounded-md font-medium whitespace-nowrap",
-    "[&_svg]:pointer-events-none [&_svg]:shrink-0",
-    "transition-all outline-none focus-visible:ring-3",
-    "disabled:pointer-events-none disabled:opacity-50",
-    "data-disabled:pointer-events-none data-disabled:opacity-50",
-    "aria-invalid:border-error aria-invalid:focus-visible:ring-error/40",
-  ],
+  // base: [
+  //   "inline-flex items-center justify-center gap-1.5 rounded-md font-medium whitespace-nowrap",
+  //   "[&_svg]:pointer-events-none [&_svg]:shrink-0",
+  //   "transition-all outline-none focus-visible:ring-3",
+  //   "disabled:pointer-events-none disabled:opacity-50",
+  //   "data-disabled:pointer-events-none data-disabled:opacity-50",
+  //   "aria-invalid:border-error aria-invalid:focus-visible:ring-error/40",
+  // ],
   variants: {
     variant: {
       default: "bg-foreground text-background hover:bg-foreground/90 focus-visible:ring-outline/50",
@@ -25,7 +25,12 @@ export const button = tv({
       dialog_action_button_secondary: 'bg-(--secondary-color) text-(--primary-color) h-[35px] w-full p-3',
       text_link: 'text-(--secondary-color) bg-transparent m-0 w-fit border-b-1 border-(--secondary-color) rounded-none',
       back_button: 'text-(--tertiary-color) border-b-1 border-(--tertiary-color) rounded-none p-0 px-0 py-0 m-0 mx-0 my-0 w-fit h-fit',
-      action_button: 'text-(--primary-color) bg-(--secondary-color) h-fit w-fit'
+      action_button: 'text-(--primary-color) bg-(--secondary-color) h-fit w-fit',
+      menu_open_button: 'cursor-pointer bg-transparent',
+      menu_link: 'text-(--secondary-color) uppercase font-semibold tracking-wide',
+      menu_link_lg: 'text-(--secondary-color) uppercase font-semibold tracking-wide',
+      menu_link_xl: 'text-(--secondary-color) uppercase font-semibold tracking-wide',
+      close_x_button: 'absolute top-4 right-4 bg-(--secondary-color)',
     },
     size: {
       xs: 'h-fit w-fit text-sm',
@@ -35,14 +40,25 @@ export const button = tv({
       "icon-sm": "size-9 [&_svg:not([class*='size-'])]:size-3.5",
       icon: "size-11 [&_svg:not([class*='size-'])]:size-4.5",
       "icon-lg": "size-12 [&_svg:not([class*='size-'])]:size-5",
+      menu_link: 'text-(--secondary-color) uppercase text-3xl',
+      menu_link_lg: 'text-(--secondary-color) uppercase text-4xl',
+      menu_link_xl: 'text-(--secondary-color) uppercase text-5xl',
     },
   },
   compoundVariants: [
-    {
-      variant: "text_link",
-      class: "h-fit p-0 px-0 has-[>svg]:px-0",
-    },
-  ],
+  {
+    variant: ["menu_link", "menu_link_lg", "menu_link_xl"],
+    class: "h-fit w-fit p-0 text-3xl",
+  },
+  {
+    variant: "menu_link_lg",
+    class: "text-4xl",
+  },
+  {
+    variant: "menu_link_xl",
+    class: "text-5xl",
+  },
+],
   defaultVariants: {
     variant: "default",
     size: "md",

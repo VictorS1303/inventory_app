@@ -9,8 +9,9 @@ const { id, className, icon = "fas fa-xmark text-(--primary-color) text-lg" } = 
 <DialogClose asChild>
   <Button
       id={id}
-      class={className}
-      variant="button_secondary"
+      class={`${className ?? ''} rounded-md`}
+      
+      variant="close_x_button"
       size="sm"
   >
       <i class={icon} />

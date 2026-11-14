@@ -47,3 +47,9 @@ export type FormSubmitButton = BaseFormButton &
 {
     type: 'submit'
 }
+
+// MENU BUTTON //
+export type MenuButton = BaseButton &
+{
+    image_src: string
+}

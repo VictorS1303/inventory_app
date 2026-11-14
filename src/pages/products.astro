@@ -4,6 +4,7 @@ import Heading from '@/components/headings/Heading.astro'
 import GlobalBackButton from '@/components/buttons/GlobalBackButton.astro'
 import ProductsFilter from '@/components/filters/ProductsFilter.astro'
 import ProductsOverviewCardsContainer from '@/components/containers/ProductsOverviewCardsContainer.astro'
+import MenuButton from '@/components/buttons/MenuButton.astro'
 
 const { isUserLoggedIn = true } = Astro.props
 
@@ -24,10 +25,9 @@ const cards = [
   },
 ]
 
-
-
-
 const products = cards.map((card) => card.product_name)
+
+const menuButtonImage: string = 'images/john_doe.jpg'
 ---
 
 <Layout title="Products">
@@ -38,7 +38,7 @@ const products = cards.map((card) => card.product_name)
     </Heading>
 
     {
-      isUserLoggedIn && <p>User</p>
+      isUserLoggedIn && <MenuButton image_src={menuButtonImage} />
     }
   </div>
 
