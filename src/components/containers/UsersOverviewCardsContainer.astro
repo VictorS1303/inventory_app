@@ -1,3 +1,4 @@
+
 ---
 import BaseContainer from './BaseContainer.astro'
 import UserOverviewCard from '../cards/UserOverviewCard.astro'
@@ -13,30 +14,31 @@ const { class: className, id, cards = [] } = Astro.props as UsersOverviewCardsCo
         {
             cards.map((card) => (
                 <a
-                    href={`/users/${card.slug}`}
-                    data-user-card
-                    data-username={card.name}
-                    class="block rounded-xl transition-transform outline-none hover:scale-[1.02] focus-visible:ring-3 focus-visible:ring-(--secondary-color)"
+                  href={`/users/${card.slug}`}
+                  data-user-card
+                  data-username={card.username}
+                  class="block rounded-xl transition-transform outline-none hover:scale-[1.02] focus-visible:ring-3 focus-visible:ring-(--secondary-color)"
                 >
                     <UserOverviewCard>
                         <img src={card.image_src} class="h-[40px] w-[40px] object-fit rounded-full" slot="profile_image" />
+                        <Paragraph
+                            class="font-semibold text-(--tertiary-color)"
+                            slot="user_profile_card_user_name"
+                        >
+                            {card.position}
+                        </Paragraph>
 
                         <Heading
                             size="2xl"
                             as="h3"
                             class="text-(--secondary-color)"
                             variant="overview_card_heading"
-                            slot="user_profile_card_user_name"
-                        >
-                            {card.name}
-                        </Heading>
-
-                        <Paragraph
-                            class="text-(--tertiary-color)"
                             slot="user_profile_card_user_position"
                         >
-                            {card.position}
-                        </Paragraph>
+                            {card.username}
+                        </Heading>
+
+                        
                     </UserOverviewCard>
                 </a>
             ))

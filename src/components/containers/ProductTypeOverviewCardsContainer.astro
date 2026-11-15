@@ -14,11 +14,15 @@ const { class: className, category, id, product_item_image, product_item_name, c
     cards.length > 0 ? (
       cards.map((card) => (
         <a class="relative" href={`/products/${card.category ?? category}/${card.slug}`}>
-          <ProductTypeOverviewCard>
+          <ProductTypeOverviewCard
+            data-product-card
+            data-product-name={card.product_item_name}
+          >
             <img
               src={card.product_item_image}
               class="h-[40px] w-[40px] object-cover rounded-full"
               slot="product_image"
+           
               alt={`${card.product_item_name} image`}
             />
 

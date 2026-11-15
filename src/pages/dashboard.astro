@@ -4,6 +4,7 @@ import BaseContainer from '@/components/containers/BaseContainer.astro'
 import OverviewCardsContainer from '@/components/containers/OverviewCardsContainer.astro'
 import Heading from '@/components/headings/Heading.astro'
 import MainLayout from '@/layouts/MainLayout.astro'
+import MenuButton from '@/components/buttons/MenuButton.astro'
 
 const { isUserLoggedIn = true } = Astro.props
 
@@ -17,6 +18,9 @@ const cards = [
     href: '/products'
   },
 ]
+
+
+const menuButtonImage: string = 'images/john_doe.jpg'
 ---
 
 <MainLayout title="Dashboard">
@@ -27,7 +31,7 @@ const cards = [
     </Heading>
 
     {
-      isUserLoggedIn && <p>User</p>
+      isUserLoggedIn && <MenuButton image_src={menuButtonImage} />
     }
   </div>
 

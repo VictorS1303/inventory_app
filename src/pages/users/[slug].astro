@@ -1,0 +1,73 @@
+---
+import GlobalBackButton from '@/components/buttons/GlobalBackButton.astro'
+import UserSingleViewInfoCardsContainer from '@/components/containers/UserSingleViewInfoCardsContainer.astro'
+import Heading from '@/components/headings/Heading.astro'
+import Button from '@/components/starwind/button/Button.astro'
+import UserSingleViewPageLayout from '@/layouts/UserSingleViewPageLayout.astro'
+
+
+import { testUsers as users } from '@/lib/utils/test_users/test_users'
+
+export function getStaticPaths()
+{
+  return users.map((user) => ({
+    params: {
+      username: user.username.toLowerCase(),  
+      slug: user.slug
+    }
+  }))
+}
+
+const { username, slug } = Astro.params
+
+const user = users.find((user) => user.slug === slug)
+
+
+const cards = user
+    ? [
+        {
+            topic: user.topic,
+            information: user.email
+        },
+        {
+            topic: user.topic,
+            information: user.phone
+        },
+    ]
+    : []
+---
+
+<UserSingleViewPageLayout title={`Welcome, ${user?.username}!`}>
+  <div class="flex items-center justify-between" slot="head">
+    
+    <div class="flex gap-3 align-center h-full">
+      <img src={user?.image_src} class="rounded-full h-[65px] w-[65px] object-cover" />
+
+      <div class="self-center">
+        <Heading as="h3" size="xl" variant="product_stock_page_heading">
+          {user?.username}
+        </Heading>
+
+        <div class="product-action-buttons-container flex gap-3">
+          <Button size="edit_button_sm" variant="edit_button">
+            {`Edit ${user?.username}`}
+          </Button>
+
+          <Button size="delete_button_sm" variant="edit_button">
+            {`Delete ${user?.username}`}
+          </Button>
+        </div>
+      </div>
+    </div>
+
+    <GlobalBackButton as="a" href="/users">
+      users
+    </GlobalBackButton>
+  </div>
+
+  <div class="mt-12" slot="user_info_overview">
+    <Heading as="h3" size="xl" variant="product_stock_page_heading">Get in touch</Heading>
+
+    <UserSingleViewInfoCardsContainer cards={cards} />
+  </div>
+</UserSingleViewPageLayout>

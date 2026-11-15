@@ -44,6 +44,11 @@ export type UserOverviewCard = BaseCard &
     slug: string
 }
 
+export type UserSingleViewOverviewCard = BaseCard &
+{
+    information: string
+}
+
 // For the cards on the user's single view page
 export type UserSingleViewCard = BaseCard &
 {

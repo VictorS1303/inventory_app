@@ -6,27 +6,28 @@ import MenuButton from '@/components/buttons/MenuButton.astro'
 import GlobalBackButton from '@/components/buttons/GlobalBackButton.astro'
 import Button from '@/components/starwind/button/Button.astro'
 import UsersFilter from '@/components/filters/UsersFilter.astro'
+import { testUsers as users } from '@/lib/utils/test_users/test_users'
 
 const { isUserLoggedIn = true } = Astro.props
 
-const cards = [
-  {
-    name: 'John Doe',
-    position: 'CEO',
-    id: '1',
-    image_src: 'images/john_doe.jpg',
-    slug: 'john-doe'
-  },
-  {
-    name: 'Jane Doe',
-    position: 'COO',
-    id: '2',
-    image_src: 'images/john_doe.jpg',
-    slug: 'jane-doe'
-  },
-]
+// const cards = [
+//   {
+//     name: 'John Doe',
+//     position: 'CEO',
+//     id: '1',
+//     image_src: 'images/john_doe.jpg',
+//     slug: 'john-doe'
+//   },
+//   {
+//     name: 'Jane Doe',
+//     position: 'COO',
+//     id: '2',
+//     image_src: 'images/john_doe.jpg',
+//     slug: 'jane-doe'
+//   },
+// ]
 
-const usernames = cards.map((card) => card.name)
+const usernames = users.map((user) => user.username)
 
 const menuButtonImage: string = 'images/john_doe.jpg'
 ---
@@ -61,7 +62,7 @@ const menuButtonImage: string = 'images/john_doe.jpg'
   <UsersOverviewCardsContainer
     slot="body"
     id="users-overview-cards"
-    cards={cards}
+    cards={users}
   />
 
 </Layout>
