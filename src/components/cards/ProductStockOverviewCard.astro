@@ -1,0 +1,17 @@
+---
+import { Card } from '@/components/starwind/card'
+
+const { class: className, id, value, stock_card_title, ...rest } = Astro.props
+---
+
+<Card
+  class={`grid place-content-center relative text-center bg-(--primary-color) shadow-md h-[190px] w-full md:w-[320px] ${className ?? ""}`}
+  id={id}
+  data-stock-card-title={stock_card_title}
+  data-stock-card-value={value}
+>
+  <div class="flex flex-col gap-4">
+    <slot name="stock_card_title" />
+    <slot name="stock_card_number" />
+  </div>
+</Card>

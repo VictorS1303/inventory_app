@@ -1,0 +1,21 @@
+---
+import { Card } from '@/components/starwind/card'
+
+import type { ProductOverviewCard as ProductOverviewCardProps } from '@/types/ui/cards/cards'
+
+const { class: className, id, image_src, product_item_name, product_item_image, ...rest } = Astro.props as ProductOverviewCardProps
+---
+
+<Card
+  class={`relative bg-(--primary-color) shadow-md h-[190px] w-full md:w-[320px] ${className ?? ''}`}
+  id={id}
+  {...rest}
+>
+  <div class="absolute top-[16px] left-[16px]">
+    <slot name="product_image" />
+  </div>
+
+  <div class="absolute inset-0 flex flex-col items-center justify-center gap-1 text-center">
+    <slot name="product_card_product_name" />
+  </div>
+</Card>

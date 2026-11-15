@@ -31,6 +31,7 @@ export const button = tv({
       menu_link_lg: 'text-(--secondary-color) uppercase font-semibold tracking-wide',
       menu_link_xl: 'text-(--secondary-color) uppercase font-semibold tracking-wide',
       close_x_button: 'absolute top-4 right-4 bg-(--secondary-color)',
+      edit_button: 'bg-transparent text-(--tertiary-color) border-b-1 border-(--tertiary-color) h-fit w-fit p-0 px-0 py-0 m-0 mx-0 my-0 min-h-0 min-w-0'
     },
     size: {
       xs: 'h-fit w-fit text-sm',
@@ -43,6 +44,8 @@ export const button = tv({
       menu_link: 'text-(--secondary-color) uppercase text-3xl',
       menu_link_lg: 'text-(--secondary-color) uppercase text-4xl',
       menu_link_xl: 'text-(--secondary-color) uppercase text-5xl',
+      edit_button_sm: 'p-0 m-0 text-sm',
+      delete_button_sm: 'p-0 m-0 text-sm',
     },
   },
   compoundVariants: [

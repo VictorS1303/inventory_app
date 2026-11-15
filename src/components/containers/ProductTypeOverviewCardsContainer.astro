@@ -1,0 +1,42 @@
+---
+import BaseContainer from './BaseContainer.astro'
+import ProductTypeOverviewCard from '../cards/ProductTypeOverviewCard.astro'
+import Heading from '../headings/Heading.astro'
+
+import type { ProductTypeOverviewCardsContainer as ProductTypeOverviewCardsContainerProps } from '@/types/ui/containers/containers'
+
+const { class: className, category, id, product_item_image, product_item_name, cards = [] } = Astro.props as ProductTypeOverviewCardsContainerProps
+---
+
+<BaseContainer id={id} class={className}>
+  <div class="flex flex-col gap-4 md:flex-row">
+  {
+    cards.length > 0 ? (
+      cards.map((card) => (
+        <a class="relative" href={`/products/${card.category ?? category}/${card.slug}`}>
+          <ProductTypeOverviewCard>
+            <img
+              src={card.product_item_image}
+              class="h-[40px] w-[40px] object-cover rounded-full"
+              slot="product_image"
+              alt={`${card.product_item_name} image`}
+            />
+
+            <Heading
+              size="2xl"
+              as="h3"
+              class="text-(--secondary-color)"
+              variant="overview_card_heading"
+              slot="product_card_product_name"
+            >
+              {card.product_item_name}
+            </Heading>
+          </ProductTypeOverviewCard>
+        </a>
+      ))
+    ) : (
+      <p>No products found.</p>
+    )
+  }
+  </div>
+</BaseContainer>

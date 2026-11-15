@@ -7,7 +7,7 @@ const { href } = Astro.props as GlobalBackButtonProps
 
 <Button as="a" href={href} variant="back_button" size="xs">
    Back
-   <span class="hidden md:flex">
+   <span class="hidden md:inline-flex">
     to <slot />
   </span>
 </Button>

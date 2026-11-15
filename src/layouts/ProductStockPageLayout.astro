@@ -1,0 +1,9 @@
+---
+import MainLayout from '@/layouts/MainLayout.astro'
+const { title } = Astro.props
+---
+
+<MainLayout title={title}>
+  <slot name="head" slot="head" />
+  <slot name="product_stock_overview" slot="body" />
+</MainLayout>

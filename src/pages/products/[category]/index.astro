@@ -1,0 +1,45 @@
+---
+import ProductPageLayout from '@/layouts/ProductPageLayout.astro'
+import GlobalBackButton from '@/components/buttons/GlobalBackButton.astro'
+import Heading from '@/components/headings/Heading.astro'
+import ProductTypeOverviewCardsContainer from '@/components/containers/ProductTypeOverviewCardsContainer.astro'
+
+import { testProducts } from '@/lib/utils/test_products/test_products'
+
+
+export function getStaticPaths()
+{
+  const categories = [...new Set(testProducts.map((product) => product.product_category))]
+
+  return categories.map((category) => ({
+    params: { category },
+    props: {
+      products: testProducts.filter((product) => product.product_category === category)
+    }
+  }))
+}
+
+
+const { category } = Astro.params
+const { products } = Astro.props
+
+const titleUppercased = category.charAt(0).toUpperCase() + category.slice(1)
+---
+
+<ProductPageLayout title={titleUppercased}>
+  <div class="flex justify-between items-center" slot="head">
+    <Heading class="uppercase font-semibold text-(--secondary-color)" as="h1" size="3xl">
+      {category}
+    </Heading>
+
+    <GlobalBackButton as="a" href="/products">
+      products
+    </GlobalBackButton>
+  </div>
+
+  <ProductTypeOverviewCardsContainer
+    slot="product_overview"
+    category={category}
+    cards={products}
+  />
+</ProductPageLayout>

@@ -1,0 +1,11 @@
+---
+import Heading from '@/components/headings/Heading.astro'
+import MainLayout from '@/layouts/MainLayout.astro'
+
+const { title } = Astro.props
+---
+
+<MainLayout title={title ?? 'Product Information Page'}>
+  <slot name="head" slot="head" />
+  <slot name="product_overview" slot="body" />
+</MainLayout>

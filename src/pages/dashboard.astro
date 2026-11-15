@@ -3,6 +3,7 @@ import Layout from '@/layouts/Layout.astro'
 import BaseContainer from '@/components/containers/BaseContainer.astro'
 import OverviewCardsContainer from '@/components/containers/OverviewCardsContainer.astro'
 import Heading from '@/components/headings/Heading.astro'
+import MainLayout from '@/layouts/MainLayout.astro'
 
 const { isUserLoggedIn = true } = Astro.props
 
@@ -18,7 +19,7 @@ const cards = [
 ]
 ---
 
-<Layout title="Dashboard">
+<MainLayout title="Dashboard">
   
   <div class="flex justify-between items-center" slot="head">
     <Heading class="uppercase font-semibold" as="h1" size="3xl">
@@ -33,4 +34,4 @@ const cards = [
   <OverviewCardsContainer slot="body" cards={cards} />
 
 
-</Layout>
+</MainLayout>

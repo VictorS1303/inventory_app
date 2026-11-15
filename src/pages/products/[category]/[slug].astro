@@ -1,0 +1,69 @@
+---
+import GlobalBackButton from '@/components/buttons/GlobalBackButton.astro'
+import ProductStockCard from '@/components/cards/ProductStockCard.astro'
+import Heading from '@/components/headings/Heading.astro'
+import Button from '@/components/starwind/button/Button.astro'
+import ProductStockPageLayout from '@/layouts/ProductStockPageLayout.astro'
+import { testProducts } from '@/lib/utils/test_products/test_products'
+import { productStockCards } from '@/lib/utils/product_stock_cards/product_stock_cards'
+import ProductStockCardsContainer from '@/components/containers/ProductStockCardsContainer.astro'
+
+export function getStaticPaths()
+{
+    return testProducts.map((product) => ({
+        params: {
+            category: product.product_category.toLowerCase(),
+            slug: product.slug
+        },
+    }))
+}
+
+const { category, slug } = Astro.params
+
+const product = testProducts.find((product) =>
+    product.product_category.toLowerCase() === category &&
+    product.slug === slug
+)
+
+const cards = product
+    ? productStockCards.map((card) => ({
+        ...card,
+        value: product.stock[card.id],
+    }))
+    : []
+---
+
+<ProductStockPageLayout title={product?.product_item_name}>
+  <div class="flex items-center justify-between" slot="head">
+    <div class="flex gap-3 align-center h-full">
+      <img src={product?.product_item_image} class="rounded-full h-[65px] w-[65px] object-cover" />
+
+      <div class="self-center">
+        <Heading as="h3" size="xl" variant="product_stock_page_heading">
+          {product?.product_item_name}
+        </Heading>
+
+        <div class="product-action-buttons-container flex gap-3">
+          <Button size="edit_button_sm" variant="edit_button">
+            {`Edit ${product?.product_item_name?.toLowerCase()}`}
+          </Button>
+
+          <Button size="delete_button_sm" variant="edit_button">
+            {`Delete ${product?.product_item_name?.toLowerCase()}`}
+          </Button>
+        </div>
+      </div>
+    </div>
+
+    <GlobalBackButton as="a" href={`/products/${product?.product_category.toLowerCase()}`}>
+      {`${product?.product_category.toLowerCase()}`}
+    </GlobalBackButton>
+  </div>
+
+  <div class="mt-12" slot="product_stock_overview">
+    <Heading as="h3" size="xl" variant="product_stock_page_heading">Overview</Heading>
+
+    <ProductStockCardsContainer cards={cards} />
+  </div>
+
+</ProductStockPageLayout>

@@ -1,5 +1,6 @@
 ---
-import Layout from '@/layouts/Layout.astro'
+import { testProducts } from '@/lib/utils/test_products/test_products'
+import MainLayout from '@/layouts/MainLayout.astro'
 import Heading from '@/components/headings/Heading.astro'
 import GlobalBackButton from '@/components/buttons/GlobalBackButton.astro'
 import ProductsFilter from '@/components/filters/ProductsFilter.astro'
@@ -8,29 +9,16 @@ import MenuButton from '@/components/buttons/MenuButton.astro'
 
 const { isUserLoggedIn = true } = Astro.props
 
-const cards = [
-  {
-    id: '1',
-    slug: 'chicken',
-    image_src: 'images/john_doe.jpg',
-    product_name: 'Chicken',
-    product_type: 'Meat',
-  },
-  {
-    id: '2',
-    slug: 'veal',
-    image_src: 'images/john_doe.jpg',
-    product_name: 'Veal',
-    product_type: 'Meat',
-  },
-]
+const uniqueCards = testProducts.filter((product, index) =>
+  testProducts.findIndex((item) => item.product_type === product.product_type) === index
+)
 
-const products = cards.map((card) => card.product_name)
+const productNames = uniqueCards.map((product) => product.product_type)
 
 const menuButtonImage: string = 'images/john_doe.jpg'
 ---
 
-<Layout title="Products">
+<MainLayout title="Products">
 
   <div class="flex justify-between items-center" slot="head">
     <Heading class="uppercase font-semibold text-(--secondary-color)" as="h1" size="3xl">
@@ -47,7 +35,7 @@ const menuButtonImage: string = 'images/john_doe.jpg'
     slot="body"
   >
     <ProductsFilter
-      productNames={products}
+      productNames={productNames}
       containerId="products-overview-cards"
       inputId="products-filter"
     />
@@ -60,7 +48,7 @@ const menuButtonImage: string = 'images/john_doe.jpg'
   <ProductsOverviewCardsContainer
     slot="body"
     id="products-overview-cards"
-    cards={cards}
+    cards={uniqueCards}
   />
 
-</Layout>
+</MainLayout>

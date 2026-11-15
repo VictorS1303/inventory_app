@@ -17,22 +17,21 @@ export type DashboardOverviewCard = BaseCard &
 // For the products' overview page
 export type ProductOverviewCard = BaseCard &
 {
-    image_src: string
-    product_name: string
+    product_item_image: string | null
+    product_item_name: string | null
     product_type: string
+    product_category: string
+    category: string
     slug: string
     buttons: ProductOverviewCardActionButton[]
 }
 
+
 // For the cards on the product's single view page
-export type ProductSingleViewCard = BaseCard &
+export type ProductStockOverviewCard = BaseCard &
 {
-    opening_stock_amount: number
-    closing_stock_amount: number
-    amount_sold: number
-    earnings: number
-    unit_purchase_price: number
-    unit_sales_price: number
+    stock_card_title: string
+    value: number
 }
 
 // For the users' overview page
@@ -41,6 +40,7 @@ export type UserOverviewCard = BaseCard &
     image_src: string
     name: string
     position: string
+    category?: string
     slug: string
 }
 
