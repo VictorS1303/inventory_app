@@ -32,6 +32,8 @@ const { title } = Astro.props
     <MenuDialog />
 
     <main class="mx-auto flex min-h-screen w-full flex-col gap-6 px-8 py-10 md:px-14">
+      <slot name="head" />
+      <slot name="body" />
       <slot />
     </main>
 

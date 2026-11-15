@@ -2,6 +2,7 @@
 import Layout from '@/layouts/Layout.astro'
 import Heading from '@/components/headings/Heading.astro'
 import UsersOverviewCardsContainer from '@/components/containers/UsersOverviewCardsContainer.astro'
+import MenuButton from '@/components/buttons/MenuButton.astro'
 import GlobalBackButton from '@/components/buttons/GlobalBackButton.astro'
 import Button from '@/components/starwind/button/Button.astro'
 import UsersFilter from '@/components/filters/UsersFilter.astro'
@@ -26,6 +27,8 @@ const cards = [
 ]
 
 const usernames = cards.map((card) => card.name)
+
+const menuButtonImage: string = 'images/john_doe.jpg'
 ---
 
 <Layout title="Users">
@@ -36,7 +39,7 @@ const usernames = cards.map((card) => card.name)
     </Heading>
 
     {
-      isUserLoggedIn && <p>User</p>
+      isUserLoggedIn && <MenuButton image_src={menuButtonImage} />
     }
   </div>
 
