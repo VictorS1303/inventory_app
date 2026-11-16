@@ -3,12 +3,12 @@ import { Input } from '@/components/starwind/input'
 import Label from '../starwind/label'
 import SubmitButton from '@/components/buttons/SubmitButton.astro'
 
-import type { EditUserNameForm as EditUserNameFormProps } from '@/types/ui/forms/forms'
+import type { UpdateUserNameForm as UpdateUserNameFormProps } from '@/types/ui/forms/forms'
 import Heading from '../headings/Heading.astro'
 import CharacterCounter from '../counters/CharacterCounter.astro'
 import { USER_PASSWORD_MAX_LENGTH } from '@/lib/utils/validators/regex_validators'
 
-const { id, class: className, userId, ...rest } = Astro.props as EditUserNameFormProps
+const { id, class: className, userId, ...rest } = Astro.props as UpdateUserNameFormProps
 ---
 
 <form
@@ -24,11 +24,9 @@ const { id, class: className, userId, ...rest } = Astro.props as EditUserNameFor
 
     <div class="flex flex-col gap-4">
         <div class="flex flex-col">
-            <div class="mb-1 flex items-center justify-between gap-2">
-                <Label for="password_input" class="text-sm leading-none text-(--tertiary-color)">
-                    Current username
-                </Label>
-            </div>
+            <Label class="text-sm leading-none text-(--tertiary-color)">
+                Current username
+            </Label>
             <Input
                 id="current_username_input"
                 name="current_username_input"

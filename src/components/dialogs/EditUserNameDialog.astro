@@ -6,15 +6,15 @@ import {
     DialogTitle,
     DialogDescription
 } from "@/components/starwind/dialog"
-import UpdateUserNameForm from "../forms/UpdateUserNameForm.astro"
+import EditUserNameForm from "../forms/EditUserNameForm.astro"
 import DialogCloseXButton from "../buttons/DialogCloseXButton.astro"
 
 const { targetId } = Astro.props
 ---
 
-<Dialog id="edit_username_dialog">
+<Dialog id="edit_user_name_dialog">
   <DialogContent class="fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-md w-[80vw] max-w-[400px] h-fit max-h-[90vh] overflow-visible bg-transparent p-0 bg-white rounded-md bg-white p-4">
     <DialogCloseXButton variant="close_x_button" />
-    <UpdateUserNameForm />
+    <EditUserNameForm />
   </DialogContent>
 </Dialog>
