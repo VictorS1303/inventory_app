@@ -13,6 +13,7 @@ import UserSingleViewPageLayout from '@/layouts/UserSingleViewPageLayout.astro'
 import { testUsers as users } from '@/lib/utils/test_users/test_users'
 import EditUserNameDialog from "@/components/dialogs/EditUserNameDialog.astro"
 import DeleteUserDialog from "@/components/dialogs/DeleteUserDialog.astro"
+import EditUserEmailDialog from "@/components/dialogs/EditUserEmailDialog.astro"
 
 export function getStaticPaths()
 {
@@ -63,7 +64,18 @@ const cards = user
               data-user-id={user?.id}
               data-current-user-name={user?.username}
             >
-              {`Edit ${user?.username}`}
+              Edit username
+            </Button>
+          </DialogTrigger>
+
+          <DialogTrigger targetId="edit_user_email_dialog" asChild>
+            <Button
+              size="edit_button_sm" variant="edit_button"
+              id="edit_user_email_button"
+              data-user-id={user?.id}
+              data-current-user-email={user?.email}
+            >
+              Edit E-mail
             </Button>
           </DialogTrigger>
           
@@ -75,7 +87,7 @@ const cards = user
                 data-user-id={user?.id}
                 data-username={user?.username}
             >
-              {`Delete ${user?.username}`}
+              Delete user
             </Button>
           </DialogTrigger>
         </div>
@@ -95,5 +107,7 @@ const cards = user
 
   <!-- Dialogs -->
   <EditUserNameDialog />
+  <EditUserEmailDialog />
+
   <DeleteUserDialog />
 </UserSingleViewPageLayout>

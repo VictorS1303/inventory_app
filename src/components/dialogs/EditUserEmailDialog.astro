@@ -1,0 +1,20 @@
+---
+import {
+    Dialog,
+    DialogContent,
+    DialogHeader,
+    DialogTitle,
+    DialogDescription
+} from "@/components/starwind/dialog"
+import DialogCloseXButton from "../buttons/DialogCloseXButton.astro"
+import EditUserEmailForm from "../forms/EditUserEmailForm.astro"
+
+const { targetId } = Astro.props
+---
+
+<Dialog id="edit_user_email_dialog">
+  <DialogContent class="fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-md w-[80vw] max-w-[400px] h-fit max-h-[90vh] overflow-visible bg-transparent p-0 bg-white rounded-md bg-white p-4">
+    <DialogCloseXButton variant="close_x_button" />
+    <EditUserEmailForm />
+  </DialogContent>
+</Dialog>

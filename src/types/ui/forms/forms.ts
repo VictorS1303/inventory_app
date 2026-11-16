@@ -14,10 +14,16 @@ export type LoginForm = BaseForm
 export type ResetPasswordForm = BaseForm
 
 
-export type UpdateUserNameForm = BaseForm
+export type UpdateUserNameForm = BaseForm &
+{
+    userId: string
+}
 
 
-export type UpdateEmailForm = BaseForm
+export type EditUserEmailForm = BaseForm &
+{
+    userId: string,
+}
 
 
 // INVENTORY FORMS //
