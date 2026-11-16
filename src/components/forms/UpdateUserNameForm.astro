@@ -3,35 +3,31 @@ import { Input } from '@/components/starwind/input'
 import Label from '../starwind/label'
 import SubmitButton from '@/components/buttons/SubmitButton.astro'
 
-import type { LoginForm as LoginFormProps } from '@/types/ui/forms/forms'
+import type { EditUserNameForm as EditUserNameFormProps } from '@/types/ui/forms/forms'
 import Heading from '../headings/Heading.astro'
 import CharacterCounter from '../counters/CharacterCounter.astro'
 import { USER_PASSWORD_MAX_LENGTH } from '@/lib/utils/validators/regex_validators'
 
-const { id, class: className, ...rest } = Astro.props as LoginFormProps
+const { id, class: className, userId, ...rest } = Astro.props as EditUserNameFormProps
 ---
 
 <form
     id={id}
-    class={`flex h-full w-full flex-1 flex-col ${className ?? ""}`}
+    data-user-id={userId}
+    class={`edit-username-form flex h-full w-full flex-1 flex-col ${className ?? ""}`}
     {...rest}
     novalidate
 >
-    <Heading class="mb-4" variant="form_heading" size="2xl" as="h4">
-        Reset Password
+    <Heading variant="form_heading" size="2xl" as="h4">
+      Update Username
     </Heading>
 
     <div class="flex flex-col gap-4">
         <div class="flex flex-col">
             <div class="mb-1 flex items-center justify-between gap-2">
-                <Label for="password_input" class="text-sm leading-none text-(--secondary-color)">
+                <Label for="password_input" class="text-sm leading-none text-(--tertiary-color)">
                     Current username
                 </Label>
-                <CharacterCounter
-                    targetInputId="password_input"
-                    maxLength={USER_PASSWORD_MAX_LENGTH}
-                    class="text-xs leading-none"
-                />
             </div>
             <Input
                 id="current_username_input"
@@ -39,7 +35,7 @@ const { id, class: className, ...rest } = Astro.props as LoginFormProps
                 type="text"
                 placeholder="Current username"
                 variant="default_input"
-                required
+                disabled
             />
         </div>
 
@@ -87,7 +83,37 @@ const { id, class: className, ...rest } = Astro.props as LoginFormProps
 
     </div>
 
-    <SubmitButton class="mt-auto w-full pt-4 text-(--primary-color) uppercase font-semibold tracking-wide">
-        Reset username
+    <SubmitButton variant="submit_button">
+      Update
     </SubmitButton>
 </form>
+
+<script>
+  const editUserNameButton = document.querySelector<HTMLButtonElement>('#edit_user_name_button')
+  const editUserNameForm = document.querySelector<HTMLFormElement>('.edit-username-form')
+
+  console.log("Edit user name form: ", editUserNameForm)
+  
+  
+  editUserNameButton?.addEventListener('click', populateUpdateUserNameForm)
+
+  function populateUpdateUserNameForm(e: MouseEvent)
+  {
+    const currentUserNameInput = document.querySelector<HTMLInputElement>('#current_username_input')
+    
+    if(!editUserNameForm)  
+    {
+      return
+    }
+
+    if(editUserNameForm)
+    {
+     editUserNameForm.dataset.id = editUserNameButton?.dataset.userId ?? ''
+    }
+
+    if(currentUserNameInput)
+    {
+      currentUserNameInput.value = editUserNameButton?.dataset.currentUserName ?? ''
+    }
+  }
+</script>

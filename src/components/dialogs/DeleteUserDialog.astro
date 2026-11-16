@@ -1,0 +1,74 @@
+---
+import {
+    Dialog,
+    DialogContent,
+    DialogHeader,
+    DialogTitle,
+    DialogDescription,
+    DialogClose
+} from "@/components/starwind/dialog"
+
+import DialogCloseXButton from "../buttons/DialogCloseXButton.astro"
+import Heading from "../headings/Heading.astro"
+import Paragraph from "../paragraphs/Paragraph.astro"
+import Button from "../starwind/button/Button.astro"
+---
+
+<Dialog id="delete_user_dialog">
+  <DialogContent class="fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-md w-[80vw] max-w-[400px] h-fit max-h-[90vh] overflow-visible bg-transparent p-0 bg-white rounded-md bg-white p-4">
+    <DialogCloseXButton variant="close_x_button" />
+    <Heading as="h3" size="xl" variant="form_heading">
+      Delete <span data-user-name-heading />
+    </Heading>
+    <Paragraph size="base" variant="confirm_dialog_text">
+      Are you sure you want to delete your account, <span data-user-name-text />?
+      This cannot be undone!
+    </Paragraph>
+
+    <div class="action-buttons-container mt-10 flex justify-center gap-4">
+      <DialogClose asChild>
+        <Button class="w-full uppercase font-semibold" variant="button_secondary">
+          Cancel
+        </Button>
+      </DialogClose>
+
+      <Button class="w-full uppercase font-semibold" id="confirm_delete_user_button" variant="button_secondary">
+        Delete
+      </Button>
+    </div>
+  </DialogContent>
+</Dialog>
+
+<script>
+  const deleteUserDialogOpenButton = document.querySelector<HTMLButtonElement>('#delete_user_dialog_button')
+  const confirmDeleteUserDialogHeading = document.querySelector<HTMLElement>('[data-user-name-heading]')
+  const confirmDeleteUserDialogText = document.querySelector<HTMLElement>('[data-user-name-text]')
+  const confirmDeleteUserButton = document.querySelector<HTMLButtonElement>('#confirm_delete_user_button')
+  const deleteUserDialog = document.querySelector<HTMLDialogElement>('#delete_user_dialog')
+  
+  deleteUserDialogOpenButton?.addEventListener('click', populateDeleteUserDialog)
+
+  function populateDeleteUserDialog(e: MouseEvent)
+  {
+    if(!deleteUserDialog)
+    {
+      return
+    }
+
+    if(confirmDeleteUserButton)
+    {
+      confirmDeleteUserButton.id = deleteUserDialogOpenButton?.dataset.userId
+    }
+
+    if(confirmDeleteUserDialogHeading)
+    {
+      confirmDeleteUserDialogHeading.textContent = deleteUserDialogOpenButton?.dataset.username
+    }
+
+    if(confirmDeleteUserDialogText)
+    {
+      confirmDeleteUserDialogText.textContent = deleteUserDialogOpenButton?.dataset.username
+    }
+  }
+  
+</script>

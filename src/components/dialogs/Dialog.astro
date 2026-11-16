@@ -9,18 +9,15 @@ import {
 
 interface Props {
     class?: string
+    id?: string
     contentClass?: string
 }
 
-const { class: className, contentClass } = Astro.props
+const { class: className, contentClass, id } = Astro.props
 ---
 
-<Dialog class:list={["my-4", className]}>
-    <DialogContent
-        class:list={[
-            "relative flex min-h-[425px] flex-col items-center justify-between gap-4 !py-0",
-            contentClass,
-        ]}
+<Dialog class:list={["my-4", className]} id={id}>
+    <DialogContent class={`${className ?? ''} relative flex min-h-[425px] flex-col items-center justify-between gap-4 !py-0"`}
     >
         <div class="absolute top-3 left-3">
             <slot name="back_button" />

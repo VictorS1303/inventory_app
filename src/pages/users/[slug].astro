@@ -1,4 +1,8 @@
 ---
+import {
+    DialogTrigger
+} from "@/components/starwind/dialog"
+
 import GlobalBackButton from '@/components/buttons/GlobalBackButton.astro'
 import UserSingleViewInfoCardsContainer from '@/components/containers/UserSingleViewInfoCardsContainer.astro'
 import Heading from '@/components/headings/Heading.astro'
@@ -7,6 +11,8 @@ import UserSingleViewPageLayout from '@/layouts/UserSingleViewPageLayout.astro'
 
 
 import { testUsers as users } from '@/lib/utils/test_users/test_users'
+import EditUserNameDialog from "@/components/dialogs/EditUserNameDialog.astro"
+import DeleteUserDialog from "@/components/dialogs/DeleteUserDialog.astro"
 
 export function getStaticPaths()
 {
@@ -22,6 +28,7 @@ const { username, slug } = Astro.params
 
 const user = users.find((user) => user.slug === slug)
 
+console.log('USER', Object.entries({user}))
 
 const cards = user
     ? [
@@ -49,13 +56,28 @@ const cards = user
         </Heading>
 
         <div class="product-action-buttons-container flex gap-3">
-          <Button size="edit_button_sm" variant="edit_button">
-            {`Edit ${user?.username}`}
-          </Button>
-
-          <Button size="delete_button_sm" variant="edit_button">
-            {`Delete ${user?.username}`}
-          </Button>
+          <DialogTrigger targetId="edit_username_dialog" asChild>
+            <Button
+              size="edit_button_sm" variant="edit_button"
+              id="edit_user_name_button"
+              data-user-id={user?.id}
+              data-current-user-name={user?.username}
+            >
+              {`Edit ${user?.username}`}
+            </Button>
+          </DialogTrigger>
+          
+          <DialogTrigger targetId="delete_user_dialog" asChild>
+            <Button
+                size="delete_button_sm"
+                variant="edit_button"
+                id="delete_user_dialog_button"
+                data-user-id={user?.id}
+                data-username={user?.username}
+            >
+              {`Delete ${user?.username}`}
+            </Button>
+          </DialogTrigger>
         </div>
       </div>
     </div>
@@ -70,4 +92,8 @@ const cards = user
 
     <UserSingleViewInfoCardsContainer cards={cards} />
   </div>
+
+  <!-- Dialogs -->
+  <EditUserNameDialog />
+  <DeleteUserDialog />
 </UserSingleViewPageLayout>

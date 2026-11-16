@@ -21,7 +21,7 @@ export const button = tv({
       warning: "bg-warning text-warning-foreground hover:bg-warning/90 focus-visible:ring-warning/50",
       error: "bg-error text-error-foreground hover:bg-error/90 focus-visible:ring-error/50",
 
-      button_secondary: 'bg-(--secondary-color) h-[35px] w-[35px] p-3',
+      button_secondary: 'bg-(--secondary-color) h-fit w-fit p-3 rounded-md text-(--primary-color)',
       dialog_action_button_secondary: 'bg-(--secondary-color) text-(--primary-color) h-[35px] w-full p-3',
       text_link: 'text-(--secondary-color) bg-transparent m-0 w-fit border-b-1 border-(--secondary-color) rounded-none',
       back_button: 'text-(--tertiary-color) border-b-1 border-(--tertiary-color) rounded-none p-0 px-0 py-0 m-0 mx-0 my-0 w-fit h-fit',
@@ -30,9 +30,9 @@ export const button = tv({
       menu_link: 'text-(--secondary-color) uppercase font-semibold tracking-wide',
       menu_link_lg: 'text-(--secondary-color) uppercase font-semibold tracking-wide',
       menu_link_xl: 'text-(--secondary-color) uppercase font-semibold tracking-wide',
-      close_x_button: 'absolute top-4 right-4 bg-(--secondary-color)',
+      close_x_button: 'absolute top-4 right-4 bg-(--secondary-color) h-[30px] w-[30px] mb-6',
       edit_button: 'bg-transparent text-(--tertiary-color) border-b-1 border-(--tertiary-color) h-fit w-fit p-0 px-0 py-0 m-0 mx-0 my-0 min-h-0 min-w-0',
-      submit_button: 'bg-(--secondary-color) mt-2 h-fit w-full text-(--primary-color) uppercase font-semibold tracking-wide rounded-md',
+      submit_button: 'bg-(--secondary-color) mt-2 h-fit w-full text-(--primary-color) uppercase font-semibold tracking-wide rounded-md mt-4',
     },
     size: {
       xs: 'h-fit w-fit text-sm',
