@@ -8,13 +8,15 @@ import type { ProductsOverviewCardsContainer as ProductsOverviewCardsContainerPr
 
 const buttons = [
   {
+    id: 'edit_product_category_button',
     icon: 'fas fa-pencil',
-    action_dialog: 'edit_product',
+    action_dialog: 'edit_product'
   },
   {
+    id: 'delete_product_category_button',
     icon: 'fas fa-trash',
-    action_dialog: 'delete_product_category',
-  },
+    action_dialog: 'delete_product_category'
+  }
 ]
 
 const { class: className, id, cards = [] } = Astro.props as ProductsOverviewCardsContainerProps

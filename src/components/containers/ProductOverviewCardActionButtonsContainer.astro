@@ -2,10 +2,12 @@
 import Button from '../starwind/button/Button.astro'
 import DialogTrigger from '../starwind/dialog/DialogTrigger.astro'
 import BaseContainer from './BaseContainer.astro'
+
 import type { ProductOverviewCardActionButtonsContainer as ProductOverviewCardActionButtonsContainerProps } from '@/types/ui/containers/containers'
 
-
 const { class: className, id, category_name: categoryName, buttons = [] } = Astro.props as ProductOverviewCardActionButtonsContainerProps
+
+console.log('Product category action buttons:', buttons)
 ---
 
 <BaseContainer

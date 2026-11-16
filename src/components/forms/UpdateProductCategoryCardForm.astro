@@ -12,7 +12,7 @@ const { id, class: className, ...rest } = Astro.props as AddProductFormProps
 
 <form
     id={id}
-    class={`flex h-full w-full flex-1 flex-col ${className ?? ""}`}
+    class={`update-product-category-form flex h-full w-full flex-1 flex-col ${className ?? ""}`}
     {...rest}
     novalidate
     autocomplete="off"
@@ -49,3 +49,25 @@ const { id, class: className, ...rest } = Astro.props as AddProductFormProps
     Update Category Card
   </SubmitButton>
 </form>
+
+<script>
+  const updateCategoryCardForm = document.querySelector<HTMLFormElement>('.update-product-category-form')
+  const updateCategoryCardDialogButton = document.querySelector<HTMLButtonElement>('#edit_product_category_button')
+
+  updateCategoryCardDialogButton?.addEventListener('click', populateUpdateProductCardForm)
+
+  function populateUpdateProductCardForm(e: MouseEvent)
+  {
+    const productCardTitleInput = document.querySelector<HTMLInputElement>('#product_category_name') as string | null
+
+    if(!updateCategoryCardForm)
+    {
+      return
+    }
+
+    if(productCardTitleInput)
+    {
+      productCardTitleInput.value = updateCategoryCardDialogButton?.dataset.productCategory
+    }
+  }
+</script>
