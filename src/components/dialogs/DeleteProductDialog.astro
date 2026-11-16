@@ -1,0 +1,68 @@
+---
+import {
+    Dialog,
+    DialogContent,
+    DialogHeader,
+    DialogTitle,
+    DialogDescription,
+    DialogClose
+} from "@/components/starwind/dialog"
+
+import DialogCloseXButton from "../buttons/DialogCloseXButton.astro"
+import Heading from "../headings/Heading.astro"
+import Paragraph from "../paragraphs/Paragraph.astro"
+import Button from "../starwind/button/Button.astro"
+---
+
+<Dialog id="delete_product_dialog">
+  <DialogContent variant="default">
+    <DialogCloseXButton />
+    <Heading as="h3" size="xl" variant="form_heading">
+      Delete <span data-product-name-heading />
+    </Heading>
+
+    <Paragraph size="base" variant="confirm_dialog_text">
+      Are you sure you want to delete <span data-product-name-text />?
+      This cannot be undone!
+    </Paragraph>
+
+    <div class="action-buttons-container mt-10 flex justify-center gap-4">
+      <DialogClose asChild>
+        <Button class="w-full uppercase font-semibold" variant="button_secondary">
+          Cancel
+        </Button>
+      </DialogClose>
+
+      <Button class="w-full uppercase font-semibold" id="confirm_delete_product_button" variant="button_secondary">
+        Delete
+      </Button>
+    </div>
+  </DialogContent>
+</Dialog>
+
+<script>
+  const deleteProductDialogOpenButton = document.querySelector<HTMLButtonElement>('#delete_product_button')
+
+  const confirmDeleteProductDialogHeading = document.querySelector<HTMLElement>('[data-product-name-heading]')
+  const confirmDeleteProductDialogText = document.querySelector<HTMLElement>('[data-product-name-text]')
+
+  deleteProductDialogOpenButton?.addEventListener('click', populateDeleteProductDialog)
+
+  function populateDeleteProductDialog(e: MouseEvent)
+  {
+    if(!deleteProductDialogOpenButton)
+    {
+      return
+    }
+
+    if(confirmDeleteProductDialogHeading)
+    {
+      confirmDeleteProductDialogHeading.textContent = deleteProductDialogOpenButton.dataset.productName ?? ''
+    }
+
+    if(confirmDeleteProductDialogText)
+    {
+      confirmDeleteProductDialogText.textContent = deleteProductDialogOpenButton.dataset.productName?.toLowerCase() ?? ''
+    }
+  }
+</script>

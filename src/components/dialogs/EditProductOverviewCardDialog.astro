@@ -1,0 +1,19 @@
+---
+import {
+    Dialog,
+    DialogContent,
+    DialogHeader,
+    DialogTitle,
+    DialogDescription
+} from "@/components/starwind/dialog"
+
+import UpdateProductCategoryCardForm from "../forms/UpdateProductCategoryCardForm.astro"
+import DialogCloseXButton from "../buttons/DialogCloseXButton.astro"
+---
+
+<Dialog id="edit_product">
+  <DialogContent variant="default">
+    <DialogCloseXButton variant="close_x_button" />
+    <UpdateProductCategoryCardForm />
+  </DialogContent>
+</Dialog>

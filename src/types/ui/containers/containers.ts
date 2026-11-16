@@ -51,6 +51,7 @@ export type ProductStockOverviewCardsContainer = BaseContainer &
 
 export type ProductOverviewCardActionButtonsContainer = BaseContainer &
 {
+    category_name: string
     buttons: ProductOverviewCardActionButton[]
 }
 

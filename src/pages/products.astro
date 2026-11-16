@@ -6,6 +6,8 @@ import GlobalBackButton from '@/components/buttons/GlobalBackButton.astro'
 import ProductsFilter from '@/components/filters/ProductsFilter.astro'
 import ProductsOverviewCardsContainer from '@/components/containers/ProductsOverviewCardsContainer.astro'
 import MenuButton from '@/components/buttons/MenuButton.astro'
+import EditProductOverviewCardDialog from '@/components/dialogs/EditProductOverviewCardDialog.astro'
+import ConfirmDeleteProductCategoryDialog from '@/components/dialogs/ConfirmDeleteProductCategoryDialog.astro'
 
 const { isUserLoggedIn = true } = Astro.props
 
@@ -51,4 +53,7 @@ const menuButtonImage: string = 'images/john_doe.jpg'
     cards={uniqueCards}
   />
 
+  <!-- Dialogs -->
+  <EditProductOverviewCardDialog />
+  <ConfirmDeleteProductCategoryDialog />
 </MainLayout>

@@ -5,7 +5,7 @@ import BaseContainer from './BaseContainer.astro'
 import type { ProductOverviewCardActionButtonsContainer as ProductOverviewCardActionButtonsContainerProps } from '@/types/ui/containers/containers'
 
 
-const { class: className, id,buttons = [] } = Astro.props as ProductOverviewCardActionButtonsContainerProps
+const { class: className, id, category_name: categoryName, buttons = [] } = Astro.props as ProductOverviewCardActionButtonsContainerProps
 ---
 
 <BaseContainer
@@ -15,10 +15,12 @@ const { class: className, id,buttons = [] } = Astro.props as ProductOverviewCard
     {
       buttons && buttons.length > 0 ? (
         buttons.map((button) => (
-          <DialogTrigger for={button.action_dialog} asChild>
+          <DialogTrigger targetId={button.action_dialog} asChild>
             <Button
               class="action-button h-[35px] w-[35px] rounded-full"
               variant="action_button"
+              data-product-category={categoryName}
+              data-delete-product-category={button.action_dialog === 'delete_product_category' ? '' : undefined}
               id={button.id}
             >
               <i class={button.icon} />

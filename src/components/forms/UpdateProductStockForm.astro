@@ -12,13 +12,13 @@ const { id, class: className, ...rest } = Astro.props as UpdateProductFormProps
 
 <form
     id={id}
-    class={`flex h-full w-full flex-1 flex-col ${className ?? ""}`}
+    class={`update-product-stock-form flex h-full w-full flex-1 flex-col ${className ?? ""}`}
     {...rest}
     novalidate
     autocomplete="off"
 >
     <Heading variant="form_heading" size="2xl" as="h4">
-        Update Product
+      Update <span data-product-heading></span> Stock
     </Heading>
 
     <div class="inputs-wrapper mt-4 flex w-full flex-col gap-4">
@@ -62,7 +62,6 @@ const { id, class: className, ...rest } = Astro.props as UpdateProductFormProps
                     name="unit_sales_price"
                     type="number"
                     placeholder="Unit sales price"
-                    
                     variant="default_input"
                     
                 />
@@ -75,7 +74,7 @@ const { id, class: className, ...rest } = Astro.props as UpdateProductFormProps
             </Label>
             <Input
                 id="unit_name_input"
-                name="unit_name_input"
+                name="unit_name"
                 type="text"
                 placeholder="Unit name"
                 variant="default_input"
@@ -92,7 +91,52 @@ const { id, class: className, ...rest } = Astro.props as UpdateProductFormProps
         </div>
     </div>
 
-    <SubmitButton class="mt-auto w-full pt-4 text-(--primary-color) uppercase font-semibold tracking-wide">
+    <SubmitButton variant="submit_button">
         Update Product
     </SubmitButton>
 </form>
+
+<script>
+  const editProductStockForm = document.querySelector<HTMLFormElement>('.update-product-stock-form')
+  const editProductStockButton = document.querySelector<HTMLButtonElement>('#edit_product_stock_button')
+
+  const openingStockAmountInput = editProductStockForm?.querySelector<HTMLInputElement>('#opening_stock_amount_input')
+  const unitPurchasePriceInput = editProductStockForm?.querySelector<HTMLInputElement>('#unit_purchase_price_input')
+  const unitSalesPriceInput = editProductStockForm?.querySelector<HTMLInputElement>('#unit_sales_price_input')
+  const unitNameInput = editProductStockForm?.querySelector<HTMLInputElement>('#unit_name_input')
+
+  editProductStockButton?.addEventListener('click', populateEditProductForm)
+
+  function populateEditProductForm(e: MouseEvent)
+  {
+    if(!editProductStockButton || !editProductStockForm)
+    {
+      return
+    }
+
+    if(editProductStockForm)
+    {
+      editProductStockForm.id = editProductStockButton.dataset.productId
+    }
+
+    if(openingStockAmountInput)
+    {
+      openingStockAmountInput.value = editProductStockButton.dataset.openingStock ?? ''
+    }
+
+    if(unitPurchasePriceInput)
+    {
+      unitPurchasePriceInput.value = editProductStockButton.dataset.unitPurchasePrice ?? ''
+    }
+
+    if(unitSalesPriceInput)
+    {
+      unitSalesPriceInput.value = editProductStockButton.dataset.unitSalesPrice ?? ''
+    }
+
+    if(unitNameInput)
+    {
+      unitNameInput.value = editProductStockButton.dataset.unitName ?? ''
+    }
+  }
+</script>

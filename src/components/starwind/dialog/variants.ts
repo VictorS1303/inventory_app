@@ -21,6 +21,7 @@ export const dialogContent = tv({
   variants:
   {
     variant: {
+      default: 'class="fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-md w-[80vw] max-w-[400px] h-fit max-h-[90vh] overflow-visible bg-transparent p-0 bg-white rounded-md bg-white p-4',
       mobile_menu_dialog_content: "relative flex flex-col gap-8 justify-center items-center w-full h-full border-0 bg-transparent p-0 shadow-none",
     }
   }

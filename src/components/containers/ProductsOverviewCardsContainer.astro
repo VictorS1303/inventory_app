@@ -13,7 +13,7 @@ const buttons = [
   },
   {
     icon: 'fas fa-trash',
-    action_dialog: 'delete_product',
+    action_dialog: 'delete_product_category',
   },
 ]
 
@@ -35,7 +35,7 @@ const { class: className, id, cards = [] } = Astro.props as ProductsOverviewCard
             <img src={card.product_item_image} class="h-[40px] w-[40px] object-fit rounded-full" slot="product_image" />
 
             <div slot="product_action_buttons" class="relative z-10">
-              <ProductOverviewCardActionButtonsContainer id={card.id} buttons={buttons} />
+              <ProductOverviewCardActionButtonsContainer category_name={card.product_type} id={card.id} buttons={buttons} />
             </div>
 
             <Heading

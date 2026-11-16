@@ -8,6 +8,11 @@ import { testProducts } from '@/lib/utils/test_products/test_products'
 import { productStockCards } from '@/lib/utils/product_stock_cards/product_stock_cards'
 import ProductStockCardsContainer from '@/components/containers/ProductStockCardsContainer.astro'
 import CategoriesFilter from '@/components/filters/CategoriesFilter.astro'
+import EditProductStockDialog from '@/components/dialogs/EditProductStockDialog.astro'
+import {
+    DialogTrigger
+} from "@/components/starwind/dialog"
+import DeleteProductDialog from '@/components/dialogs/DeleteProductDialog.astro'
 
 export function getStaticPaths()
 {
@@ -51,13 +56,35 @@ const cards = product
         </Heading>
 
         <div class="product-action-buttons-container flex gap-3">
-          <Button size="edit_button_sm" variant="edit_button">
-            {`Edit ${product?.product_item_name?.toLowerCase()}`}
-          </Button>
+          <DialogTrigger targetId="edit_product_stock_dialog" asChild>
+            <Button
+              size="edit_button_sm" variant="edit_button"
+              id="edit_product_stock_button"
+              data-product-id={product?.id}
+              data-product-item-name={product?.product_item_name}
+              data-opening-stock={product?.stock.opening_stock}
+              data-current-stock={product?.stock.current_stock}
+              data-minimum-stock={product?.stock.minimum_stock}
+              data-unit-purchase-price={product?.stock.unit_purchase_price}
+              data-unit-sales-price={product?.stock.unit_sales_price}
+              data-unit-name={product?.product_item_name}
+              data-current-product-item-name={product?.product_item_name}
+            >
+              {`Edit ${product?.product_item_name?.toLowerCase()}`}
+            </Button>
+          </DialogTrigger>
 
-          <Button size="delete_button_sm" variant="edit_button">
-            {`Delete ${product?.product_item_name?.toLowerCase()}`}
-          </Button>
+          <DialogTrigger targetId="delete_product_dialog" asChild>
+            <Button
+              id="delete_product_button"
+              size="delete_button_sm"
+              variant="edit_button"
+              data-product-id={product?.id}
+              data-product-name={product?.product_item_name}
+            >
+              {`Delete ${product?.product_item_name?.toLowerCase()}`}
+            </Button>
+          </DialogTrigger>
         </div>
       </div>
     </div>
@@ -72,4 +99,7 @@ const cards = product
       <ProductStockCardsContainer cards={cards} />
   </div>
 
+  <!-- Dialogs -->
+  <EditProductStockDialog />
+  <DeleteProductDialog />
 </ProductStockPageLayout>
