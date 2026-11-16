@@ -1,7 +1,26 @@
 ---
-import Layout from '../layouts/Layout.astro';
+import { Dialog, DialogContent } from "@/components/starwind/dialog"
+import Layout from '../layouts/Layout.astro'
+import LoginUserForm from "@/components/forms/LoginUserForm.astro"
+import Paragraph from "@/components/paragraphs/Paragraph.astro"
+import Button from "@/components/starwind/button/Button.astro"
 ---
 
-<Layout>
+<Layout title="Login">
+  
+  <Dialog closeOnEscape={false} closeOnOutsideInteract={false} defaultOpen>
+    <DialogContent class="fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-md w-[80vw] max-w-[400px] h-fit max-h-[90vh] overflow-visible bg-transparent p-0">
 
+      <div class="max-h-[400px] overflow-y-auto rounded-md bg-white p-4">
+        <div class="flex flex-col gap-2 justify-center items-center">
+          <LoginUserForm />
+        </div>
+      </div>
+
+      <Paragraph size="sm" variant="auth_paragraph_text">
+        Don't have an account? Register <Button size="base" as="a" href="/register-user" variant="text_link">here</Button>.
+      </Paragraph>
+
+    </DialogContent>
+</Dialog>
 </Layout>

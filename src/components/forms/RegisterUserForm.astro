@@ -22,7 +22,7 @@ const {
 
 <form
     id={id}
-    class={`flex h-full w-full flex-1 flex-col ${className ?? ""}`}
+    class={`flex h-full w-full min-w-0 flex-1 flex-col ${className ?? ""}`}
     {...rest}
     novalidate
     autocomplete="off"
@@ -31,9 +31,9 @@ const {
         Register
     </Heading>
 
-    <div class="inputs-wrapper mt-4 flex w-full flex-col gap-4">
-        <div class="flex flex-col gap-4 md:flex-row">
-            <div class="flex flex-col">
+    <div class="inputs-wrapper mt-4 flex w-full min-w-0 flex-col gap-4">
+        <div class="flex min-w-0 flex-col gap-4 md:flex-row">
+            <div class="flex min-w-0 flex-1 flex-col">
                 <div class="mb-1 flex items-center justify-between gap-2">
                     <Label for="first_name_input" class="text-sm leading-none text-(--secondary-color)">
                         First name
@@ -50,11 +50,12 @@ const {
                     type="text"
                     placeholder="First name"
                     variant="default_input"
+                    class="w-full min-w-0"
                     required
                 />
             </div>
 
-            <div class="flex flex-col">
+            <div class="flex min-w-0 flex-1 flex-col">
                 <div class="mb-1 flex items-center justify-between gap-2">
                     <Label for="last_name_input" class="text-sm leading-none text-(--secondary-color)">
                         Last name
@@ -71,12 +72,13 @@ const {
                     type="text"
                     placeholder="Last name"
                     variant="default_input"
+                    class="w-full min-w-0"
                     required
                 />
             </div>
         </div>
 
-        <div class="flex flex-col">
+        <div class="flex w-full min-w-0 flex-col">
             <Label for="email_input" class="mb-1 text-sm leading-none text-(--secondary-color)">
                 E-mail
             </Label>
@@ -86,11 +88,12 @@ const {
                 type="email"
                 placeholder="E-mail"
                 variant="default_input"
+                class="w-full min-w-0"
             />
         </div>
 
-        <div class="flex flex-col gap-4 md:flex-row">
-            <div class="flex flex-col">
+        <div class="flex min-w-0 flex-col gap-4 md:flex-row">
+            <div class="flex min-w-0 flex-1 flex-col">
                 <div class="mb-1 flex items-center justify-between gap-2">
                     <Label for="password_input" class="text-sm leading-none text-(--secondary-color)">
                         Password
@@ -107,11 +110,12 @@ const {
                     type="password"
                     placeholder="Password"
                     variant="default_input"
+                    class="w-full min-w-0"
                     required
                 />
             </div>
 
-            <div class="flex flex-col">
+            <div class="flex min-w-0 flex-1 flex-col">
                 <div class="mb-1 flex items-center justify-between gap-2">
                     <Label for="repeat_password_input" class="text-sm leading-none text-(--secondary-color)">
                         Repeat password
@@ -128,22 +132,23 @@ const {
                     type="password"
                     placeholder="Repeat password"
                     variant="default_input"
+                    class="w-full min-w-0"
                     required
                 />
             </div>
         </div>
 
-        <div class="flex flex-col">
+        <div class="flex min-w-0 flex-col">
             <Label for="password_input" class="mb-1 text-sm leading-none text-(--secondary-color)">
                 Upload profile image
             </Label>
             <Dropzone
-                class="mb-5 h-[100px] border-2 border-(--tertiary-color) md:h-[200px]"
+                class="mb-5 h-[100px] w-full min-w-0 border-2 border-(--tertiary-color) md:h-[200px]"
             />
         </div>
     </div>
 
-    <SubmitButton class="mt-auto w-full pt-4 text-(--primary-color) uppercase font-semibold tracking-wide">
+    <SubmitButton class="mt-4 h-11 w-full p-0 text-(--primary-color) uppercase font-semibold tracking-wide">
         Register
     </SubmitButton>
 </form>

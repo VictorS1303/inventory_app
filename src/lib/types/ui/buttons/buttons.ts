@@ -34,6 +34,7 @@ export type BaseFormButton = BaseButton &
 
 export type FormSubmitButton = BaseFormButton &
 {
+    variant?: string
     type: 'submit'
 }
 
