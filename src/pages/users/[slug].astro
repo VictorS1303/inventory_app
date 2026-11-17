@@ -46,17 +46,16 @@ const cards = user
 ---
 
 <UserSingleViewPageLayout title={`Welcome, ${user?.username}!`}>
-  <div class="flex items-center justify-between" slot="head">
-    
-    <div class="flex gap-3 align-center h-full">
-      <img src={user?.image_src} class="rounded-full h-[65px] w-[65px] object-cover" />
+  <div class="flex items-center gap-3 w-full" slot="head">
+    <img src={user?.image_src} class="rounded-full h-[65px] w-[65px] object-cover" />
 
-      <div class="self-center">
-        <Heading as="h3" size="xl" variant="product_stock_page_heading">
-          {user?.username}
-        </Heading>
+    <div class="flex-1">
+      <Heading as="h3" size="xl" variant="product_stock_page_heading">
+        {user?.username}
+      </Heading>
 
-        <div class="product-action-buttons-container flex gap-3">
+      <div class="flex items-center justify-between w-full">
+        <div class="product-action-buttons-container flex items-center gap-3">
           <DialogTrigger targetId="edit_username_dialog" asChild>
             <Button
               size="edit_button_sm" variant="edit_button"
@@ -75,32 +74,45 @@ const cards = user
               data-user-id={user?.id}
               data-current-user-email={user?.email}
             >
-              Edit E-mail
+              Edit e-mail
             </Button>
           </DialogTrigger>
-          
+
           <DialogTrigger targetId="delete_user_dialog" asChild>
             <Button
-                size="delete_button_sm"
-                variant="edit_button"
-                id="delete_user_dialog_button"
-                data-user-id={user?.id}
-                data-username={user?.username}
+              size="delete_button_sm"
+              variant="edit_button"
+              id="delete_user_dialog_button"
+              data-user-id={user?.id}
+              data-username={user?.username}
             >
               Delete user
             </Button>
           </DialogTrigger>
         </div>
+
+
+        <div class="hidden md:flex">
+          <GlobalBackButton class="hidden md:flex" as="a" href="/users">
+            <span>users</span>
+          </GlobalBackButton>
+        </div>
       </div>
     </div>
-
-    <GlobalBackButton as="a" href="/users">
-      users
-    </GlobalBackButton>
   </div>
 
-  <div class="mt-12" slot="user_info_overview">
-    <Heading as="h3" size="xl" variant="product_stock_page_heading">Get in touch</Heading>
+  <div class="mt-12 flex flex-col gap-2" slot="user_info_overview">
+    <div class="flex items-center justify-between gap-2 mx-2">
+      <Heading as="h3" size="xl" variant="product_stock_page_heading">
+        Get in touch
+      </Heading>
+
+      <div class="flex md:hidden">
+        <GlobalBackButton as="a" href="/users">
+          users
+        </GlobalBackButton>
+      </div>
+    </div>
 
     <UserSingleViewInfoCardsContainer cards={user?.overview} />
   </div>

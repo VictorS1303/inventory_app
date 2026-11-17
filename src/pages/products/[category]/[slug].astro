@@ -1,3 +1,4 @@
+
 ---
 import GlobalBackButton from '@/components/buttons/GlobalBackButton.astro'
 import ProductStockCard from '@/components/cards/ProductStockCard.astro'
@@ -46,16 +47,16 @@ const cards = product
 ---
 
 <ProductStockPageLayout title={product?.product_item_name}>
-  <div class="flex items-center justify-between" slot="head">
-    <div class="flex gap-3 align-center h-full">
-      <img src={product?.product_item_image} class="rounded-full h-[65px] w-[65px] object-cover" />
+  <div class="flex items-center gap-3 w-full" slot="head">
+    <img src={product?.product_item_image} class="rounded-full h-[65px] w-[65px] object-cover" />
 
-      <div class="self-center">
-        <Heading as="h3" size="xl" variant="product_stock_page_heading">
-          {product?.product_item_name}
-        </Heading>
+    <div class="flex-1">
+      <Heading as="h3" size="xl" variant="product_stock_page_heading">
+        {product?.product_item_name}
+      </Heading>
 
-        <div class="product-action-buttons-container flex gap-3">
+      <div class="flex items-center justify-between w-full">
+        <div class="product-action-buttons-container flex items-center gap-3">
           <DialogTrigger targetId="edit_product_stock_dialog" asChild>
             <Button
               size="edit_button_sm" variant="edit_button"
@@ -86,17 +87,35 @@ const cards = product
             </Button>
           </DialogTrigger>
         </div>
+
+        <GlobalBackButton
+          class="hidden md:flex"
+          as="a"
+          href={`/products/${product?.product_category.toLowerCase()}`}
+        >
+          {`${product?.product_category.toLowerCase()}`}
+        </GlobalBackButton>
+      </div>
+    </div>
+  </div>
+
+  <div class="mt-12 flex flex-col gap-2" slot="product_stock_overview">
+    <div class="flex items-center justify-between gap-2 mx-2">
+      <Heading as="h3" size="xl" variant="product_stock_page_heading">
+        Overview
+      </Heading>
+
+      <div class="flex md:hidden">
+        <GlobalBackButton
+          as="a"
+          href={`/products/${product?.product_category.toLowerCase()}`}
+        >
+          {`${product?.product_category.toLowerCase()}`}
+        </GlobalBackButton>
       </div>
     </div>
 
-    <GlobalBackButton as="a" href={`/products/${product?.product_category.toLowerCase()}`}>
-      {`${product?.product_category.toLowerCase()}`}
-    </GlobalBackButton>
-  </div>
-
-  <div class="mt-12" slot="product_stock_overview">
-      <Heading as="h3" size="xl" variant="product_stock_page_heading">Overview</Heading>
-      <ProductStockCardsContainer cards={cards} />
+    <ProductStockCardsContainer cards={cards} />
   </div>
 
   <!-- Dialogs -->

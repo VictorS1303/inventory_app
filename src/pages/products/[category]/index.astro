@@ -1,3 +1,4 @@
+
 ---
 import ProductPageLayout from '@/layouts/ProductPageLayout.astro'
 import GlobalBackButton from '@/components/buttons/GlobalBackButton.astro'
@@ -35,18 +36,20 @@ const titleUppercased = category.charAt(0).toUpperCase() + category.slice(1)
       {category}
     </Heading>
 
-    <GlobalBackButton as="a" href="/products">
+    <GlobalBackButton class="hidden md:flex" as="a" href="/products">
       products
     </GlobalBackButton>
   </div>
 
-  <div slot="product_overview">
-    <div class="flex justify-between items-center mb-3">
+  <div class="flex flex-col gap-2" slot="product_overview">
+    <div class="flex justify-between items-end gap-2 mb-3">
       <CategoriesFilter
         categoryNames={categoryNames}
         containerId="product-overview-cards"
         inputId="product-category-filter"
       />
+
+      <GlobalBackButton class="flex md:hidden" as="a" href="/products" />
     </div>
 
     <ProductTypeOverviewCardsContainer

@@ -31,7 +31,7 @@ export const button = tv({
       menu_link_lg: 'text-(--secondary-color) uppercase font-semibold tracking-wide',
       menu_link_xl: 'text-(--secondary-color) uppercase font-semibold tracking-wide',
       close_x_button: 'absolute top-4 right-4 bg-(--secondary-color) h-[30px] w-[30px] mb-6',
-      edit_button: 'bg-transparent text-(--tertiary-color) border-b-1 border-(--tertiary-color) h-fit w-fit p-0 px-0 py-0 m-0 mx-0 my-0 min-h-0 min-w-0',
+      edit_button: 'bg-transparent text-(--tertiary-color) border-b-1 border-(--tertiary-color) h-fit w-fit p-0 px-0 py-0 m-0 mx-0 my-0 min-h-0 min-w-0 whitespace-nowrap',
       submit_button: 'bg-(--secondary-color) mt-2 h-fit w-full text-(--primary-color) uppercase font-semibold tracking-wide rounded-md mt-4',
     },
     size: {

@@ -9,12 +9,12 @@ const { class: className, id, href, cards = [] } = Astro.props as ProductStockOv
 ---
 
 <BaseContainer id={id} class={className}>
-  <div class="flex flex-col gap-4 md:flex-row h-[80vh] overflow-x-scroll px-2 py-4">
-    {
-      cards && cards.length > 0 ? (
+<div class="grid w-full grid-cols-[repeat(auto-fit,minmax(min(100%,18rem),1fr))] gap-4 px-2 py-4">
+  {
+    cards && cards.length > 0 ? (
         cards.map((card) => (
           <ProductStockOverviewCard>
-            <Heading size="2xl" as="h3" variant="overview_card_heading" slot="stock_card_title">
+            <Heading size="xl" as="h3" variant="overview_card_heading" slot="stock_card_title">
               {card.stock_card_title}
             </Heading>
 

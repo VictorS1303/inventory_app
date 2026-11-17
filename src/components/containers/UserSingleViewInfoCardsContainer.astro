@@ -9,7 +9,7 @@ const { class: className, id, cards = [] } = Astro.props as UserSingleViewOvervi
 ---
 
 <BaseContainer id={id} class={className}>
-  <div class="flex flex-col gap-4 md:flex-row h-[80vh] overflow-x-scroll px-2 py-4">
+  <div class="flex flex-col gap-4 md:flex-row h-[80vh] overflow-x-scroll px-2 py-1">
     {
       cards && cards.length > 0 ? (
         cards.map((card) => (
