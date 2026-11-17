@@ -7,7 +7,7 @@ CREATE TABLE IF NOT EXISTS USERS
     user_name VARCHAR(100) UNIQUE NOT NULL,
     phone_number VARCHAR(30),
     email VARCHAR(255) UNIQUE,
-    is_admin BOOLEAN,
+    is_admin BOOLEAN NOT NULL DEFAULT FALSE,
     password_hash VARCHAR(255) NOT NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     CHECK (phone_number IS NOT NULL OR email IS NOT NULL)
@@ -17,7 +17,7 @@ CREATE TABLE IF NOT EXISTS USERS
 CREATE TABLE IF NOT EXISTS PRODUCT_CATEGORIES
 (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    product_category_name VARCHAR(255) UNIQUE,
+    product_category_name VARCHAR(255) UNIQUE NOT NULL,
     product_category_image VARCHAR(255) UNIQUE
 );
 
@@ -26,18 +26,27 @@ CREATE TABLE IF NOT EXISTS PRODUCTS
 (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     product_category_id UUID REFERENCES PRODUCT_CATEGORIES(id),
-    product_item_image VARCHAR(255) UNIQUE,
-    product_item_name VARCHAR(255) UNIQUE
+    product_item_image VARCHAR(255),
+    product_item_name VARCHAR(255) NOT NULL UNIQUE
 );
 
 -- STOCK --
 CREATE TABLE IF NOT EXISTS STOCK
 (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    product_id UUID NOT NULL REFERENCES PRODUCTS(id),
-    opening_stock INTEGER NOT NULL CHECK (opening_stock >= 0),
-    closing_stock INTEGER NOT NULL CHECK (
-        closing_stock >= 0 AND
-        closing_stock <= opening_stock
-    )
+
+    product_id UUID NOT NULL UNIQUE REFERENCES PRODUCTS(id),
+
+    opening_stock INTEGER NOT NULL DEFAULT 0 CHECK (opening_stock >= 0),
+    closing_stock INTEGER NOT NULL DEFAULT 0 CHECK (closing_stock >= 0),
+
+    minimum_stock INTEGER NOT NULL DEFAULT 0 CHECK (minimum_stock >= 0),
+
+    unit_purchase_price NUMERIC(10, 2) NOT NULL DEFAULT 0 CHECK (unit_purchase_price >= 0),
+    unit_sales_price NUMERIC(10, 2) NOT NULL DEFAULT 0 CHECK (unit_sales_price >= 0),
+
+    amount_sold INTEGER NOT NULL DEFAULT 0 CHECK (amount_sold >= 0),
+
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );

@@ -5,10 +5,10 @@ export interface User
     user_name: string
     phone_number: string | null
     email: string | null
-    is_admin: boolean | null
+    is_admin: boolean
     password_hash: string
     created_at: Date
 }
 
 export type CreateUser =
-    Omit<User, "id" | "created_at">
+    Omit<User, "id" | "created_at" | "admin_id" | "is_admin" | "password_hash">

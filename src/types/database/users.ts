@@ -5,7 +5,7 @@ export interface User
     user_name: string
     phone_number: string | null
     email: string | null
-    is_admin: boolean | null
+    is_admin: boolean
     password_hash: string
     created_at: Date
 }
