@@ -9,6 +9,7 @@ import DialogCloseXButton from "@/components/buttons/DialogCloseXButton.astro"
 import Button from "@/components/starwind/button/Button.astro"
 import UpdateProductForm from '@/components/forms/UpdateProductForm.astro'
 import MenuDialog from "@/components/dialogs/MenuDialog.astro"
+import { Toaster } from "@/components/starwind/toast"
 
 const { isUserAuthenticated } = Astro.props
 
@@ -43,5 +44,11 @@ const { title } = Astro.props
     </main>
 
     <slot name="outside-main" />
+
+    <Toaster
+      class="fixed z-[999999999]"
+      position="bottom-right"
+    />
+    
   </body>
 </html>

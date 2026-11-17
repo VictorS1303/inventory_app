@@ -1,4 +1,7 @@
 ---
+import { pool } from '@/lib/database'
+import type { ProductCategory } from '@/types/database/product_categories'
+
 import { testProducts } from '@/lib/utils/test_products/test_products'
 import MainLayout from '@/layouts/MainLayout.astro'
 import Heading from '@/components/headings/Heading.astro'
@@ -8,8 +11,16 @@ import ProductsOverviewCardsContainer from '@/components/containers/ProductsOver
 import MenuButton from '@/components/buttons/MenuButton.astro'
 import EditProductOverviewCardDialog from '@/components/dialogs/EditProductOverviewCardDialog.astro'
 import ConfirmDeleteProductCategoryDialog from '@/components/dialogs/ConfirmDeleteProductCategoryDialog.astro'
+import AddProductDialogButton from '@/components/buttons/AddProductDialogButton.astro'
+import AddProductDialog from '@/components/dialogs/AddProductDialog.astro'
 
 const { isUserLoggedIn = true } = Astro.props
+
+const { rows: productCategories } = await pool.query<ProductCategory>(
+    'SELECT * FROM product_categories ORDER BY product_category_name ASC'
+)
+
+console.log('Categories: ', productCategories)
 
 const uniqueCards = testProducts.filter((product, index) =>
   testProducts.findIndex((item) => item.product_type === product.product_type) === index
@@ -56,6 +67,10 @@ const menuButtonImage: string = 'images/john_doe.jpg'
   </div>
 
   <!-- Dialogs -->
+  <AddProductDialog productCategories={productCategories} />
   <EditProductOverviewCardDialog />
   <ConfirmDeleteProductCategoryDialog />
+
+  <!-- Add Product Dialog Button -->
+  <AddProductDialogButton />
 </MainLayout>

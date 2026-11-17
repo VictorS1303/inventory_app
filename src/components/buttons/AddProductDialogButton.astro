@@ -1,15 +1,18 @@
 ---
 import { Button } from "@/components/starwind/button"
 import type { CreateInventoryItemButton as CreateInventoryItemButtonProps } from "@/lib/types/ui/buttons/buttons"
+import { DialogTrigger } from "../starwind/dialog"
 
 const { id, className = 'rounded-full shadow-md', icon = 'fas fa-plus text-(--primary-color) text-[20px]'} = Astro.props as CreateInventoryItemButtonProps
 ---
 
-<Button
-    id={id}
-    class={className}
-    variant="button_secondary"
-    size="sm"
->
-    <i class={icon} />
-</Button>
+<DialogTrigger targetId="add_product_dialog" asChild>
+    <Button
+      id={id}
+      class="fixed bottom-6 right-6 h-[45px] w-[45px] bg-(--secondary-color) rounded-full"
+      
+      size="sm"
+  >
+      <i class={icon} />
+  </Button>
+</DialogTrigger>

@@ -1,0 +1,279 @@
+
+import type { APIRoute } from 'astro'
+import { pool } from '@/lib/database'
+
+import {
+    PRODUCT_AMOUNT_MIN,
+    UNIT_PURCHASE_PRICE_MIN,
+    UNIT_SALES_PRICE_MIN,
+    validateProductNameRegex,
+    validateProductCategoryRegex,
+    validateProductOpeningStockAmountRegex,
+    validateUnitPurchasePriceRegex,
+    validateUnitSalesPriceRegex,
+    validateImageRegex
+} from '@/lib/utils/validators/regex_validators'
+
+import type { CreateProduct, CreateProductStock } from '@/types/database/products'
+
+
+const errorResponse = (error: string, status: number) =>
+{
+    return new Response(
+        JSON.stringify({ success: false, error }),
+        {
+            status,
+            headers: { 'Content-Type': 'application/json' }
+        }
+    )
+}
+
+export const POST: APIRoute = async ({ request }) =>
+{
+    // Get form data
+    let formData: FormData
+
+    try
+    {
+        formData = await request.formData()
+    }
+    catch
+    {
+        return errorResponse('Invalid request data.', 400)
+    }
+
+    // Get form fields
+    const productItemName = formData.get('product_item_name') as string | null
+    const productItemCategory = formData.get('product_category_id') as string | null
+    const productOpeningStockAmount = formData.get('opening_stock_amount') as string | null
+    const productUnitPurchasePrice = formData.get('unit_purchase_price') as string | null
+    const productUnitSalesPrice = formData.get('unit_sales_price') as string | null
+    // const productImage = formData.get('product_image') as File | null
+
+    // PRODUCT ITEM NAME
+    if(!productItemName?.trim())
+    {
+        return errorResponse('Product must have a name', 400)
+    }
+
+    const productNameValidationError = validateProductNameRegex(productItemName)
+
+    if(productNameValidationError)
+    {
+        return errorResponse(productNameValidationError, 400)
+    }
+
+    // PRODUCT ITEM CATEGORY //
+    if(!productItemCategory?.trim())
+    {
+        return errorResponse('Product must belong to a category', 400)
+    }
+
+    const productItemCategoryValidationError = validateProductCategoryRegex(productItemCategory)
+
+    if(productItemCategoryValidationError)
+    {
+        return errorResponse(productItemCategoryValidationError, 400)
+    }
+
+
+    // PRODUCT OPENING STOCK AMOUNT
+    if(!productOpeningStockAmount?.trim())
+    {
+        return errorResponse(`Product opening stock must be at least ${PRODUCT_AMOUNT_MIN}`, 400)
+    }
+
+    const productOpeningStockAmountValidationError = validateProductOpeningStockAmountRegex(productOpeningStockAmount)
+
+    if(productOpeningStockAmountValidationError)
+    {
+        return errorResponse(productOpeningStockAmountValidationError, 400)
+    }
+
+
+    // PRODUCT UNIT PURCHASE PRICE
+    if(!productUnitPurchasePrice?.trim())
+    {
+        return errorResponse(`Product must have a minimum purchase price of ${UNIT_PURCHASE_PRICE_MIN}`, 400)
+    }
+
+    const productUnitPurchasePriceValidationError = validateUnitPurchasePriceRegex(productUnitPurchasePrice)
+
+    if(productUnitPurchasePriceValidationError)
+    {
+        return errorResponse(productUnitPurchasePriceValidationError, 400)
+    }
+
+
+    // PRODUCT UNIT SALES PRICE
+    if(!productUnitSalesPrice?.trim())
+    {
+        return errorResponse(`Product must have a minimum sales price of ${UNIT_SALES_PRICE_MIN}`, 400)
+    }
+
+    const productUnitSalesPriceValidationError = validateUnitSalesPriceRegex(productUnitSalesPrice)
+
+    if(productUnitSalesPriceValidationError)
+    {
+        return errorResponse(productUnitSalesPriceValidationError, 400)
+    }
+
+
+    // PRODUCT IMAGE
+    // if(!(productImage instanceof File))
+    // {
+    //     return errorResponse('Product must have a valid image.', 400)
+    // }
+
+    // const imageValidationError = validateImageRegex(productImage)
+
+    // if(imageValidationError)
+    // {
+    //     return errorResponse(imageValidationError, 400)
+    // }
+
+
+    // NORMALIZING INPUTS //
+    const normalizedProductItemName = productItemName.trim()
+    const normalizedProductItemCategory = productItemCategory.trim()
+    const normalizedProductOpeningStockAmount = Number(productOpeningStockAmount.trim())
+    const normalizedProductItemUnitPurchasePrice = Number(productUnitPurchasePrice.trim())
+    const normalizedProductItemUnitSalesPrice = Number(productUnitSalesPrice.trim())
+
+    // VALIDATE PRODUCT CATEGORY EXISTENCE
+    const categoryResult = await pool.query(
+        'SELECT id FROM product_categories WHERE id = $1',
+        [normalizedProductItemCategory]
+    )
+
+    if(categoryResult.rowCount === 0)
+    {
+        return errorResponse('Selected product category does not exist.', 400)
+    }
+
+    // CHECK FOR EXISTING PRODUCT //
+    const existingProductResult = await pool.query(
+        'SELECT id FROM products WHERE product_item_name = $1 AND product_category_id = $2',
+        [normalizedProductItemName, normalizedProductItemCategory]
+    )
+
+    if(existingProductResult.rows.length > 0)
+    {
+        return errorResponse('Product with this name already exists', 409)
+    }
+
+
+    // CREATE PRODUCT OBJECT
+    const newProductObj: CreateProduct =
+    {
+        product_category_id: normalizedProductItemCategory,
+        product_item_image: null,
+        product_item_name: normalizedProductItemName
+    }
+
+    const newProductStockObj: CreateProductStock =
+    {
+        opening_stock: normalizedProductOpeningStockAmount,
+        closing_stock: normalizedProductOpeningStockAmount,
+        minimum_stock: 0,
+        unit_purchase_price: normalizedProductItemUnitPurchasePrice,
+        unit_sales_price: normalizedProductItemUnitSalesPrice,
+        amount_sold: 0
+    }
+
+    // ACQUIRE DATABASE CLIENT //
+    const client = await pool.connect()
+    let newProductId: string
+
+    // START DATABASE TRANSACTION (ENSURES RELATED DATABASE OPERATIONS SUCCEED OR FAIL TOGETHER) //
+    try
+    {
+        await client.query('BEGIN')
+
+        const productResult = await client.query(
+            `INSERT INTO products
+            (
+                product_category_id,
+                product_item_image,
+                product_item_name
+            )
+            VALUES($1, $2, $3)
+            RETURNING id
+            `,
+            [
+                newProductObj.product_category_id,
+                newProductObj.product_item_image,
+                newProductObj.product_item_name
+            ]
+        )
+
+        if(!productResult.rows[0]?.id)
+        {
+            throw new Error('Product ID was not returned after insertion.')
+        }
+
+        newProductId = productResult.rows[0].id
+
+        await client.query(
+            `INSERT INTO stock
+            (
+                product_id,
+                opening_stock,
+                closing_stock,
+                minimum_stock,
+                unit_purchase_price,
+                unit_sales_price,
+                amount_sold
+            )
+            VALUES($1, $2, $3, $4, $5, $6, $7)
+            `,
+            [
+                newProductId,
+                newProductStockObj.opening_stock,
+                newProductStockObj.closing_stock,
+                newProductStockObj.minimum_stock,
+                newProductStockObj.unit_purchase_price,
+                newProductStockObj.unit_sales_price,
+                newProductStockObj.amount_sold
+            ]
+        )
+
+        await client.query('COMMIT')
+    }
+    catch(error)
+    {
+        // ROLLBACK TRANSACTIONS
+        try
+        {
+            await client.query('ROLLBACK')
+        }
+        catch(rollbackError)
+        {
+            console.error('Error rolling back product creation:', rollbackError)
+        }
+
+        console.error('Error creating product:', error)
+
+        return errorResponse('Failed to create product', 500)
+    }
+    finally
+    {
+        client.release()
+    }
+
+    return new Response(
+        JSON.stringify
+        (
+            {
+                success: true,
+                productId: newProductId
+            }
+        ),
+        {
+            status: 201,
+            headers: {
+                'Content-Type': 'application/json'
+            }
+        }
+    )
+}

@@ -1,0 +1,108 @@
+---
+import {
+  Combobox,
+  ComboboxContent,
+  ComboboxEmpty,
+  ComboboxInput,
+  ComboboxItem,
+  ComboboxSeparator,
+  ComboboxGroup,
+  ComboboxGroupLabel,
+} from "@/components/starwind/combobox"
+
+import Paragraph from "@/components/paragraphs/Paragraph.astro"
+
+import type { ProductCategory } from '@/types/database/product_categories'
+
+interface Props {
+  productCategories: ProductCategory[]
+  class?: string
+  inputId: string
+}
+
+const {
+  productCategories = [],
+  inputId,
+  class: className,
+} = Astro.props as Props
+
+const sortedCategories = productCategories
+  .filter(
+    (category): category is ProductCategory & {
+      product_category_name: string
+    } => !!category.product_category_name,
+  )
+  .sort((a, b) =>
+    a.product_category_name.localeCompare(
+      b.product_category_name,
+      "en",
+    ),
+  )
+
+const groupedCategories = sortedCategories.reduce<
+  Record<string, typeof sortedCategories>
+>(
+  (acc, category) => {
+    const letter = category.product_category_name
+      .charAt(0)
+      .toUpperCase()
+
+    acc[letter] ??= []
+    acc[letter].push(category)
+
+    return acc
+  },
+  {},
+)
+
+const letters = Object.keys(groupedCategories).sort((a, b) =>
+  a.localeCompare(b, "en"),
+)
+---
+
+<div class:list={["flex", className]}>
+  <Combobox
+    filterMode="startsWith"
+    locale="en"
+    name="product_category_id"
+    class="author-filter-select-input w-full"
+    id={`${inputId}_root`}
+  >
+    <ComboboxInput
+      id={inputId}
+      aria-label="Product category"
+      placeholder="Select a product category"
+      class="border-2 border-(--tertiary-color) w-full"
+      required
+    />
+
+    <ComboboxContent class="border-0">
+      <ComboboxEmpty>
+        <Paragraph>No categories found</Paragraph>
+      </ComboboxEmpty>
+
+      {
+        letters.map((letter, index) => (
+          <>
+            {index > 0 && <ComboboxSeparator />}
+
+            <ComboboxGroup>
+              <ComboboxGroupLabel class="font-bold text-md text-gray-400">
+                {letter}
+              </ComboboxGroupLabel>
+
+              {groupedCategories[letter].map((category) => (
+                <ComboboxItem
+                  class="cursor-pointer"
+                  value={category.id}
+                >
+                  {category.product_category_name}
+                </ComboboxItem>
+              ))}
+            </ComboboxGroup>
+          </>
+        ))
+      }
+    </ComboboxContent>
+  </Combobox>
+</div>

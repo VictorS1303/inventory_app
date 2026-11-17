@@ -6,6 +6,10 @@ export interface Product
     product_item_name: string
 }
 
+export type CreateProduct =
+    Omit<Product, "id">
+
+
 export interface ProductStock
 {
     id: string
@@ -26,6 +30,5 @@ export type ProductWithStock = Product &
     stock: ProductStock
 }
 
-export type CreateProduct = Omit<Product, "id">
-
-export type CreateProductStock = Omit<ProductStock, "id" | "product_id">
+export type CreateProductStock =
+    Omit<ProductStock, "id" | "product_id">

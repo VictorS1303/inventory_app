@@ -103,9 +103,9 @@ export const validateUserLoginPasswordRegex = (value: string): string | null =>
 }
 
 // IMAGE //
-export const USER_IMAGE_MAX_MB_SIZE: number = 5
+export const IMAGE_MAX_MB_SIZE: number = 5
 
-export const validateUserImageRegex = (file: File | null): string | null =>
+export const validateImageRegex = (file: File | null): string | null =>
 {
     if(!file || file.size === 0)
     {
@@ -115,46 +115,9 @@ export const validateUserImageRegex = (file: File | null): string | null =>
     {
         return 'File must be an image'
     }
-    if(file.size > USER_IMAGE_MAX_MB_SIZE * 1024 * 1024)
+    if(file.size > IMAGE_MAX_MB_SIZE * 1024 * 1024)
     {
-        return `Image cannot be larger than ${USER_IMAGE_MAX_MB_SIZE}MB`
-    }
-    return null
-}
-
-
-// REVIEW TITLE //
-export const REVIEW_TITLE_MIN_LENGTH: number = 10
-export const REVIEW_TITLE_MAX_LENGTH: number = 30
-const REGEX_REVIEW_TITLE = new RegExp(`^.{${REVIEW_TITLE_MIN_LENGTH},${REVIEW_TITLE_MAX_LENGTH}}$`)
-
-export const validateReviewTitleRegex = (value: string): string | null =>
-{
-    if(!value || value.trim() === '')
-    {
-        return 'Review title is required'
-    }
-    if (!REGEX_REVIEW_TITLE.test(value.trim()))
-    {
-        return `Review title must be between ${REVIEW_TITLE_MIN_LENGTH} and ${REVIEW_TITLE_MAX_LENGTH} characters.`
-    }
-    return null
-}
-
-// REVIEW TEXT //
-export const REVIEW_TEXT_MIN_LENGTH: number = 10
-export const REVIEW_TEXT_MAX_LENGTH: number = 1000
-const REGEX_REVIEW_TEXT = new RegExp(`^.{${REVIEW_TEXT_MIN_LENGTH},${REVIEW_TEXT_MAX_LENGTH}}$`)
-
-export const validateReviewTextRegex = (value: string): string | null =>
-{
-    if (!value || value.trim() === '')
-    {
-        return 'Review text is required'
-    }
-    if (!REGEX_REVIEW_TEXT.test(value.trim()))
-    {
-        return `Review text must be between ${REVIEW_TEXT_MIN_LENGTH} and ${REVIEW_TEXT_MAX_LENGTH} characters.`
+        return `Image cannot be larger than ${IMAGE_MAX_MB_SIZE}MB`
     }
     return null
 }
@@ -172,6 +135,91 @@ export const validatePhoneNumberRegex = (value: string): string | null =>
     if (!PHONE_NUMBER_REGEX.test(value.trim()))
     {
         return 'Please enter a valid Gambian phone number'
+    }
+
+    return null
+}
+
+
+// PRODUCT NAME //
+export const PRODUCT_NAME_MIN_LENGTH: number = 2
+export const PRODUCT_NAME_MAX_LENGTH: number = 30
+export const REGEX_PRODUCT_NAME = new RegExp(
+    `^.{${PRODUCT_NAME_MIN_LENGTH},${PRODUCT_NAME_MAX_LENGTH}}$`
+)
+
+export const validateProductNameRegex = (value: string): string | null =>
+{
+    if (!value || value.trim() === '')
+    {
+        return "Product name is required"
+    }
+    if (!REGEX_PRODUCT_NAME.test(value.trim()))
+    {
+        return `Product name must be between ${PRODUCT_NAME_MIN_LENGTH} and ${PRODUCT_NAME_MAX_LENGTH} characters.`
+    }
+    return null
+}
+
+// PRODUCT CATEGORY //
+export const validateProductCategoryRegex = (value: string): string | null =>
+{
+    if (!value || value.trim() === '')
+    {
+        return "Product category is required"
+    }
+
+    return null
+}
+
+// PRODUCT OPENING STOCK AMOUNT //
+export const PRODUCT_AMOUNT_MIN: number = 0
+
+export const validateProductOpeningStockAmountRegex = (value: string): string | null =>
+{
+    if (!value || value.trim() === '')
+    {
+        return "Opening stock amount is required"
+    }
+    if(!Number.isInteger(Number(value.trim())) || Number(value.trim()) < PRODUCT_AMOUNT_MIN)
+    {
+        return `Opening stock amount must be a whole number of at least ${PRODUCT_AMOUNT_MIN}.`
+    }
+
+    return null
+}
+
+// UNIT PURCHASE PRICE //
+export const UNIT_PURCHASE_PRICE_MIN: number = .01
+
+export const validateUnitPurchasePriceRegex = (value: string): string | null =>
+{
+    if (!value || value.trim() === '')
+    {
+        return "Unit purchase price is required"
+    }
+
+    if (!Number.isFinite(Number(value.trim())) || Number(value.trim()) < UNIT_PURCHASE_PRICE_MIN)
+    {
+        return `Unit purchase price must be at least $ ${UNIT_PURCHASE_PRICE_MIN}.`
+    }
+
+    return null
+}
+
+
+export const UNIT_SALES_PRICE_MIN: number = .01
+
+export const validateUnitSalesPriceRegex = (value: string): string | null =>
+{
+    if (!value || value.trim() === '')
+    {
+        return "Unit sales price is required"
+    }
+
+    if (!Number.isFinite(Number(value.trim())) || Number(value.trim()) < UNIT_SALES_PRICE_MIN)
+    {
+        return `Unit purchase price must be at least $ ${UNIT_SALES_PRICE_MIN}.`
     }
 
     return null

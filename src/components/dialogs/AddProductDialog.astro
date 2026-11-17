@@ -1,0 +1,26 @@
+---
+import {
+    Dialog,
+    DialogContent,
+    DialogHeader,
+    DialogTitle,
+    DialogDescription
+} from "@/components/starwind/dialog"
+import AddProductForm from "../forms/AddProductForm.astro"
+import DialogCloseXButton from "../buttons/DialogCloseXButton.astro"
+
+import type { ProductCategory } from '@/types/database/product_categories'
+
+interface Props {
+    productCategories: ProductCategory[]
+}
+
+const { productCategories } = Astro.props
+---
+
+<Dialog id="add_product_dialog">
+  <DialogContent variant="default">
+    <DialogCloseXButton variant="close_x_button" />
+    <AddProductForm productCategories={productCategories} />
+  </DialogContent>
+</Dialog>

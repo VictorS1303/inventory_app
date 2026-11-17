@@ -1,3 +1,5 @@
+import type { ProductCategory } from '@/types/database/product_categories'
+
 export type BaseForm = 
 {
     className?: string
@@ -27,7 +29,11 @@ export type EditUserEmailForm = BaseForm &
 
 
 // INVENTORY FORMS //
-export type AddProductForm = BaseForm
+export type AddProductForm = BaseForm &
+{
+    productCategories: ProductCategory[]
+}
+
 
 export type UpdateProductForm = BaseForm
 

@@ -1,29 +1,30 @@
 import { toast } from "@/components/starwind/toast"
 import {
-  validateUserEmailRegex,
   validateUserFirstNameRegex,
   validateUserLastNameRegex,
+  validateUserEmailRegex,
   validateUserPasswordRegex,
   validateUserRepeatPasswordRegex,
-  validateUserImageRegex,
   validateUserLoginPasswordRegex,
-  validateReviewTextRegex,
-  validateReviewTitleRegex,
+  validateImageRegex,
   validatePhoneNumberRegex,
-  validateMessageInputLengthRegex,
-  validateTopicInputRegex,
+  validateProductNameRegex,
+  validateProductCategoryRegex,
+  validateProductOpeningStockAmountRegex,
+  validateUnitPurchasePriceRegex,
+  validateUnitSalesPriceRegex
 } from '@/lib/utils/validators/regex_validators'
 
 
-// FIRST NAME //
+// FIRST NAME
 export const validateFirstNameInput = (value: string): boolean =>
 {
   const firstNameError = validateUserFirstNameRegex(value)
 
   if (firstNameError)
   {
-    toast({
-      title: "Błąd w imieniu",
+     toast({
+      title: "Error on first name",
       description: firstNameError,
       variant: "error",
     })
@@ -32,18 +33,17 @@ export const validateFirstNameInput = (value: string): boolean =>
   return true
 }
 
-
-// LAST NAME //
+// LAST NAME
 export const validateLastNameInput = (value: string): boolean =>
 {
   const lastNameError = validateUserLastNameRegex(value)
 
   if (lastNameError)
   {
-    toast({
-      title: 'Błąd w nazwisku',
+     toast({
+      title: "Error on last name",
       description: lastNameError,
-      variant: 'error',
+      variant: "error",
     })
     return false
   }
@@ -51,7 +51,7 @@ export const validateLastNameInput = (value: string): boolean =>
 }
 
 
-// EMAIL //
+// // EMAIL //
 export const validateEmailInput = (value: string): boolean =>
 {
   const emailError = validateUserEmailRegex(value)
@@ -59,7 +59,7 @@ export const validateEmailInput = (value: string): boolean =>
   if (emailError)
   {
     toast({
-      title: 'Błąd w e-mailu',
+      title: 'Error on e-mail',
       description: emailError,
       variant: 'error'
     })
@@ -77,7 +77,7 @@ export const validatePasswordInput = (value: string): boolean =>
   if (passwordError)
   {
     toast({
-      title: 'Błąd z hasłem',
+      title: 'Error on password',
       description: passwordError,
       variant: 'error',
     })
@@ -96,7 +96,7 @@ export const validateRepeatPasswordInput = (value: string, password?: string): b
   if (error)
   {
     toast({
-      title: 'Błąd z powtarzającym się hasłem',
+      title: 'Error on repeated password',
       description: error,
       variant: 'error',
     })
@@ -115,7 +115,7 @@ export const validateLoginPasswordInput = (value: string): boolean =>
   if (passwordError)
   {
     toast({
-      title: 'Błąd z hasłem',
+      title: 'Error on password',
       description: passwordError,
       variant: 'error',
     })
@@ -129,50 +129,13 @@ export const validateLoginPasswordInput = (value: string): boolean =>
 // IMAGE //
 export const validateProfileImageInput = (value: string | File): boolean =>
 {
-  const imageError = validateUserImageRegex(value)
+  const imageError = validateImageRegex(value)
 
   if (imageError)
   {
     toast({
-      title: 'Błąd ze zdjęciem',
+      title: 'Error on photo',
       description: imageError,
-      variant: 'error',
-    })
-    return false
-  }
-  return true
-}
-
-
-// REVIEW TITLE //
-export const validateReviewTitleInput = (value: string): boolean =>
-{
-  const titleError = validateReviewTitleRegex(value)
-
-  if (titleError)
-  {
-    toast({
-      title: 'Błąd w tytule recenzji',
-      description: titleError,
-      variant: 'error'
-    })
-    return false
-  }
-
-  return true
-}
-
-
-// REVIEW TEXT //
-export const validateReviewTextInput = (value: string): boolean =>
-{
-  const textError = validateReviewTextRegex(value)
-
-  if (textError)
-  {
-    toast({
-      title: 'Błąd w tekście recenzji',
-      description: textError,
       variant: 'error',
     })
     return false
@@ -189,7 +152,7 @@ export const validatePhoneNumberInput = (value: string): boolean =>
   if (phoneNumberError)
   {
     toast({
-      title: 'Błąd numeru telefonu',
+      title: 'Error on phone number',
       description: phoneNumberError,
       variant: 'error',
     })
@@ -199,53 +162,111 @@ export const validatePhoneNumberInput = (value: string): boolean =>
   return true
 }
 
-export function validateContactMethodInput(contactMethod: string): boolean
+// PRODUCT NAME //
+export const validateProductNameInput = (value: string): boolean =>
 {
-  if (!contactMethod || !["email", "phone", "message"].includes(contactMethod))
+  const productNameError = validateProductNameRegex(value)
+
+  if (productNameError)
   {
     toast({
-      title: "Błąd metody kontaktu",
-      description: "Wybierz metodę kontaktu",
-      variant: "error",
+      title: 'Error on product name',
+      description: productNameError,
+      variant: 'error',
     })
     return false
   }
+
   return true
 }
 
-export function validateTopicInputLength(value: string): boolean
+// PRODUCT CATEGORY //
+export const validateProductCategoryInput = (value: string): boolean =>
 {
-  const topicInputError = validateTopicInputRegex(value)
+  const productCategoryError = validateProductCategoryRegex(value)
 
-  if(topicInputError)
-    {
-      toast({
-        title: 'Błąd długości tematu',
-        description: topicInputError,
-        variant: 'error'
-      })
+  if (productCategoryError)
+  {
+    toast({
+      title: 'Error on product category',
+      description: productCategoryError,
+      variant: 'error',
+    })
+    return false
+  }
 
-      return false
-    }
+  return true
+}
 
-    return true
+// PRODUCT OPENING STOCK AMOUNT //
+export const validateProductOpeningStockAmountInput = (value: string): boolean =>
+{
+  const productOpeningStockAmountError = validateProductOpeningStockAmountRegex(value)
+
+  if (productOpeningStockAmountError)
+  {
+    toast({
+      title: 'Error on product opening stock amount',
+      description: productOpeningStockAmountError,
+      variant: 'error',
+    })
+    return false
+  }
+
+  return true
+}
+
+// PRODUCT PURCHASE PRICE //
+export const validateUnitPurchasePriceInput = (value: string): boolean =>
+{
+  const productPurchasePrice = validateUnitPurchasePriceRegex(value)
+
+  if (productPurchasePrice)
+  {
+    toast({
+      title: 'Error on unit purchase price',
+      description: productPurchasePrice,
+      variant: 'error',
+    })
+    return false
+  }
+
+  return true
+}
+
+// PRODUCT SALES PRICE //
+export const validateUnitSalesPriceInput = (value: string): boolean =>
+{
+  const productSalesPriceError = validateUnitSalesPriceRegex(value)
+
+  if (productSalesPriceError)
+  {
+    toast({
+      title: 'Error on unit sales price',
+      description: productSalesPriceError,
+      variant: 'error',
+    })
+    return false
+  }
+
+  return true
 }
 
 
-export function validateMessageInputLength(value: string): boolean
+// PRODUCT IMAGE //
+export const validateImageInput = (value: File | null): boolean =>
 {
-    const messageInputError = validateMessageInputLengthRegex(value)
+  const imageError = validateImageRegex(value)
 
-    if(messageInputError)
-    {
-      toast({
-        title: 'Błąd dotyczący długości komunikatu',
-        description: messageInputError,
-        variant: 'error'
-      })
+  if (imageError)
+  {
+    toast({
+      title: 'Error on image',
+      description: imageError,
+      variant: 'error',
+    })
+    return false
+  }
 
-      return false
-    }
-
-    return true
+  return true
 }
