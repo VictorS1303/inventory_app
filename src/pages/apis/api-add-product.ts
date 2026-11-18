@@ -120,17 +120,17 @@ export const POST: APIRoute = async ({ request }) =>
 
 
     // PRODUCT IMAGE
-    // if(!(productImage instanceof File))
-    // {
-    //     return errorResponse('Product must have a valid image.', 400)
-    // }
+    if(!(productImage instanceof File))
+    {
+        return errorResponse('Product must have a valid image.', 400)
+    }
 
-    // const imageValidationError = validateImageRegex(productImage)
+    const imageValidationError = validateImageRegex(productImage)
 
-    // if(imageValidationError)
-    // {
-    //     return errorResponse(imageValidationError, 400)
-    // }
+    if(imageValidationError)
+    {
+        return errorResponse(imageValidationError, 400)
+    }
 
 
     // NORMALIZING INPUTS //
@@ -223,9 +223,10 @@ export const POST: APIRoute = async ({ request }) =>
                 minimum_stock,
                 unit_purchase_price,
                 unit_sales_price,
+                product_image
                 amount_sold
             )
-            VALUES($1, $2, $3, $4, $5, $6, $7)
+            VALUES($1, $2, $3, $4, $5, $6, $7, $8)
             `,
             [
                 newProductId,
