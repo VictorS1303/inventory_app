@@ -1,6 +1,7 @@
 
 import type { APIRoute } from 'astro'
 import { pool } from '@/lib/database'
+import { saveProductImage, deleteProductImage } from '@/lib/utils/image_storage/product_image_storage'
 
 import {
     PRODUCT_AMOUNT_MIN,
@@ -48,7 +49,7 @@ export const POST: APIRoute = async ({ request }) =>
     const productOpeningStockAmount = formData.get('opening_stock_amount') as string | null
     const productUnitPurchasePrice = formData.get('unit_purchase_price') as string | null
     const productUnitSalesPrice = formData.get('unit_sales_price') as string | null
-    // const productImage = formData.get('product_image') as File | null
+    const productImage = formData.get('product_image') as File | null
 
     // PRODUCT ITEM NAME
     if(!productItemName?.trim())
@@ -125,6 +126,7 @@ export const POST: APIRoute = async ({ request }) =>
         return errorResponse('Product must have a valid image.', 400)
     }
 
+
     const imageValidationError = validateImageRegex(productImage)
 
     if(imageValidationError)
@@ -163,14 +165,6 @@ export const POST: APIRoute = async ({ request }) =>
     }
 
 
-    // CREATE PRODUCT OBJECT
-    const newProductObj: CreateProduct =
-    {
-        product_category_id: normalizedProductItemCategory,
-        product_item_image: null,
-        product_item_name: normalizedProductItemName
-    }
-
     const newProductStockObj: CreateProductStock =
     {
         opening_stock: normalizedProductOpeningStockAmount,
@@ -183,12 +177,25 @@ export const POST: APIRoute = async ({ request }) =>
 
     // ACQUIRE DATABASE CLIENT //
     const client = await pool.connect()
+
     let newProductId: string
+    let productImagePath: string | null = null
 
     // START DATABASE TRANSACTION (ENSURES RELATED DATABASE OPERATIONS SUCCEED OR FAIL TOGETHER) //
     try
     {
         await client.query('BEGIN')
+
+        // SAVE PRODUCT IMAGE
+        productImagePath = await saveProductImage(productImage)
+
+        // CREATE PRODUCT OBJECT
+        const newProductObj: CreateProduct =
+        {
+            product_category_id: normalizedProductItemCategory,
+            product_item_image: productImagePath,
+            product_item_name: normalizedProductItemName
+        }
 
         const productResult = await client.query(
             `INSERT INTO products
@@ -223,10 +230,9 @@ export const POST: APIRoute = async ({ request }) =>
                 minimum_stock,
                 unit_purchase_price,
                 unit_sales_price,
-                product_image
                 amount_sold
             )
-            VALUES($1, $2, $3, $4, $5, $6, $7, $8)
+            VALUES($1, $2, $3, $4, $5, $6, $7)
             `,
             [
                 newProductId,
@@ -251,6 +257,19 @@ export const POST: APIRoute = async ({ request }) =>
         catch(rollbackError)
         {
             console.error('Error rolling back product creation:', rollbackError)
+        }
+
+        // DELETE UPLOADED IMAGE IF PRODUCT CREATION FAILS
+        if(productImagePath)
+        {
+            try
+            {
+                await deleteProductImage(productImagePath)
+            }
+            catch(imageDeleteError)
+            {
+                console.error('Error deleting product image:', imageDeleteError)
+            }
         }
 
         console.error('Error creating product:', error)

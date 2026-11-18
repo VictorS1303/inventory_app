@@ -1,3 +1,5 @@
+// import { IMAGE_EXTENSIONS } from '@/lib/utils/image_storage/product_image_storage'
+
 
 // FIRST NAME //
 export const USER_FIRST_NAME_MIN_LENGTH: number = 2
@@ -102,18 +104,36 @@ export const validateUserLoginPasswordRegex = (value: string): string | null =>
     return null
 }
 
+
 // IMAGE //
+const IMAGE_EXTENSIONS: Record<string, string> =
+{
+    'image/jpeg': '.jpg',
+    'image/png': '.png',
+    'image/webp': '.webp'
+}
 export const IMAGE_MAX_MB_SIZE: number = 5
 
 export const validateImageRegex = (file: File | null): string | null =>
 {
     if(!file || file.size === 0)
     {
-        return 'Profile picture is required'
+        return 'Picture is required'
     }
     if(!file.type.startsWith('image/'))
     {
         return 'File must be an image'
+    }
+    if(!Object.keys(IMAGE_EXTENSIONS).includes(file.type))
+    {
+        console.log('Image MIME type:', file.type)
+        console.log('Allowed MIME types:', Object.keys(IMAGE_EXTENSIONS))
+
+        const supportedImageTypes = Object.values(IMAGE_EXTENSIONS)
+            .map(extension => extension.replace('.', '').toUpperCase())
+            .join(', ')
+        
+        return `Image must be of either type ${supportedImageTypes}`
     }
     if(file.size > IMAGE_MAX_MB_SIZE * 1024 * 1024)
     {

@@ -21,6 +21,7 @@ const { id, class: className, productCategories, ...rest } = Astro.props as AddP
     novalidate
     autocomplete="off"
     method="POST"
+    enctype="multipart/form-data"
 >
     <Heading variant="form_heading" size="2xl" as="h4">
         Add Product
@@ -206,11 +207,11 @@ async function createProduct(e: SubmitEvent)
         return
     }
 
-    // const isProductImageInputValid = validateImageInput(productImageInput)
-    // if (!isProductImageInputValid)
-    // {
-    //   return
-    // }
+    const isProductImageInputValid = validateImageInput(productImageInput)
+    if (!isProductImageInputValid)
+    {
+      return
+    }
 
     // SEND DATA TO ENDPOINT //
     const result = await fetch('/apis/api-add-product',
@@ -223,7 +224,13 @@ async function createProduct(e: SubmitEvent)
 
     if (!result.ok)
     {
-        console.error(response.error)
+        toast({
+            variant: "error",
+            title: "Error!",
+            description: response.error,
+            duration: 3000,
+        })
+
         return
     }
 
