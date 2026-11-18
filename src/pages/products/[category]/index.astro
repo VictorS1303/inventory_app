@@ -1,40 +1,41 @@
 ---
-
-
 import ProductPageLayout from '@/layouts/ProductPageLayout.astro'
 import GlobalBackButton from '@/components/buttons/GlobalBackButton.astro'
 import Heading from '@/components/headings/Heading.astro'
 import CategoriesFilter from '@/components/filters/CategoriesFilter.astro'
 import ProductTypeOverviewCardsContainer from '@/components/containers/ProductTypeOverviewCardsContainer.astro'
 
-import { testProducts } from '@/lib/utils/test_products/test_products'
-
-
-export function getStaticPaths()
-{
-  const categories = [...new Set(testProducts.map((product) => product.product_category))]
-
-  return categories.map((category) => ({
-    params: { category },
-    props: {
-      products: testProducts.filter((product) => product.product_category === category)
-    }
-  }))
-}
-
+import { getProducts } from '@/types/database/queries/queries'
 
 const { category } = Astro.params
-const { products } = Astro.props
 
+// Get products
+const allProducts = await getProducts()
+
+// Get products belonging to the selected category
+const products = allProducts.filter((product) =>
+    product.product_category?.toLowerCase() === category?.toLowerCase()
+)
+
+// Get the original category name
+const selectedCategory = products[0]?.product_category ?? category ?? ''
+
+// Get category names
 const categoryNames = products.map((product) => product.product_item_name)
 
-const titleUppercased = category.charAt(0).toUpperCase() + category.slice(1)
+// Format page title
+const titleUppercased = selectedCategory.charAt(0).toUpperCase() + selectedCategory.slice(1)
+
+console.log('Category:', category)
+console.log('All products:', allProducts.length)
+console.log('Filtered products:', products.length)
+console.log('Filtered data:', products)
 ---
 
 <ProductPageLayout title={titleUppercased}>
   <div class="flex justify-between items-center" slot="head">
     <Heading class="uppercase font-semibold text-(--secondary-color)" as="h1" size="3xl">
-      {category}
+      {selectedCategory}
     </Heading>
 
     <GlobalBackButton class="hidden md:flex" as="a" href="/products">
@@ -55,7 +56,7 @@ const titleUppercased = category.charAt(0).toUpperCase() + category.slice(1)
 
     <ProductTypeOverviewCardsContainer
       id="product-overview-cards"
-      category={category}
+      category={selectedCategory}
       cards={products}
     />
   </div>

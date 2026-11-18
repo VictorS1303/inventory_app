@@ -6,8 +6,8 @@ const {
   id,
   className,
   slug,
-  image_src,
-  product_name,
+  product_item_image,
+  product_item_name,
   product_type,
   product_category,
   buttons,
@@ -17,15 +17,14 @@ const {
 
 
 <Card
-  class={`grid place-content-center relative bg-(--primary-color) shadow-md h-[190px] w-full md:w-[320px] ${className ?? ""}`}
-  id={id}
+  class={`grid place-content-center relative bg-(--primary-color) shadow-md h-[190px] w-full ${className ?? ""}`}  id={id}
   data-product-card
   data-product-name={product_type}
   {...rest}
 >
     <a
       href={`/products/${product_category}`}
-      aria-label={`View ${product_name}`}
+      aria-label={`View ${product_item_name}`}
       class="absolute inset-0 z-0 rounded-xl"
     />
 

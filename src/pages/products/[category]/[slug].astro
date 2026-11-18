@@ -1,50 +1,39 @@
-
 ---
 import GlobalBackButton from '@/components/buttons/GlobalBackButton.astro'
-import ProductStockCard from '@/components/cards/ProductStockCard.astro'
 import Heading from '@/components/headings/Heading.astro'
 import Button from '@/components/starwind/button/Button.astro'
 import ProductStockPageLayout from '@/layouts/ProductStockPageLayout.astro'
-import { testProducts } from '@/lib/utils/test_products/test_products'
+import { getProducts } from '@/types/database/queries/queries'
 import { productStockCards } from '@/lib/utils/product_stock_cards/product_stock_cards'
 import ProductStockCardsContainer from '@/components/containers/ProductStockCardsContainer.astro'
-import CategoriesFilter from '@/components/filters/CategoriesFilter.astro'
 import EditProductStockDialog from '@/components/dialogs/EditProductStockDialog.astro'
+
 import {
     DialogTrigger
 } from "@/components/starwind/dialog"
+
 import DeleteProductDialog from '@/components/dialogs/DeleteProductDialog.astro'
 
-export function getStaticPaths()
-{
-    return testProducts.map((product) => ({
-        params: {
-            category: product.product_category.toLowerCase(),
-            slug: product.slug
-        },
-    }))
-}
 
 const { category, slug } = Astro.params
+const products = await getProducts()
 
-const product = testProducts.find((product) =>
-    product.product_category.toLowerCase() === category &&
-    product.slug === slug
-)
+const product = products.find((product) =>
+{
+    return product.product_category?.toLowerCase() === category?.toLowerCase() &&
+        product.slug === slug
+})
 
-const categoryNames = [
-    ...new Set(
-        testProducts.map((product) => product.product_category)
-    )
-]
-
-const cards = product
+const cards = product?.stock
     ? productStockCards.map((card) => ({
         ...card,
-        value: product.stock[card.id],
+        value: product.stock[card.id]
     }))
     : []
+
+console.log('Product: ', product)
 ---
+
 
 <ProductStockPageLayout title={product?.product_item_name}>
   <div class="flex items-center gap-3 w-full" slot="head">
@@ -63,11 +52,10 @@ const cards = product
               id="edit_product_stock_button"
               data-product-id={product?.id}
               data-product-item-name={product?.product_item_name}
-              data-opening-stock={product?.stock.opening_stock}
-              data-current-stock={product?.stock.current_stock}
-              data-minimum-stock={product?.stock.minimum_stock}
-              data-unit-purchase-price={product?.stock.unit_purchase_price}
-              data-unit-sales-price={product?.stock.unit_sales_price}
+              data-opening-stock={product?.stock?.opening_stock}
+              data-minimum-stock={product?.stock?.minimum_stock}
+              data-unit-purchase-price={product?.stock?.unit_purchase_price}
+              data-unit-sales-price={product?.stock?.unit_sales_price}
               data-unit-name={product?.product_item_name}
               data-current-product-item-name={product?.product_item_name}
             >
@@ -91,9 +79,9 @@ const cards = product
         <GlobalBackButton
           class="hidden md:flex"
           as="a"
-          href={`/products/${product?.product_category.toLowerCase()}`}
+          href={`/products/${product?.product_category?.toLowerCase()}`}
         >
-          {`${product?.product_category.toLowerCase()}`}
+          {`${product?.product_category?.toLowerCase()}`}
         </GlobalBackButton>
       </div>
     </div>
@@ -108,9 +96,9 @@ const cards = product
       <div class="flex md:hidden">
         <GlobalBackButton
           as="a"
-          href={`/products/${product?.product_category.toLowerCase()}`}
+          href={`/products/${product?.product_category?.toLowerCase()}`}
         >
-          {`${product?.product_category.toLowerCase()}`}
+          {`${product?.product_category?.toLowerCase()}`}
         </GlobalBackButton>
       </div>
     </div>

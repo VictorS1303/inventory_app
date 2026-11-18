@@ -1,8 +1,7 @@
 ---
-import { pool } from '@/lib/database'
+import { getProductCategories } from '@/types/database/queries/queries'
 import type { ProductCategory } from '@/types/database/product_categories'
 
-import { testProducts } from '@/lib/utils/test_products/test_products'
 import MainLayout from '@/layouts/MainLayout.astro'
 import Heading from '@/components/headings/Heading.astro'
 import GlobalBackButton from '@/components/buttons/GlobalBackButton.astro'
@@ -16,17 +15,11 @@ import AddProductDialog from '@/components/dialogs/AddProductDialog.astro'
 
 const { isUserLoggedIn = true } = Astro.props
 
-const { rows: productCategories } = await pool.query<ProductCategory>(
-    'SELECT * FROM product_categories ORDER BY product_category_name ASC'
+const productCategories = await getProductCategories()
+
+const productNames = productCategories.map(
+    (category) => category.product_category_name
 )
-
-console.log('Categories: ', productCategories)
-
-const uniqueCards = testProducts.filter((product, index) =>
-  testProducts.findIndex((item) => item.product_type === product.product_type) === index
-)
-
-const productNames = uniqueCards.map((product) => product.product_type)
 
 const menuButtonImage: string = 'images/john_doe.jpg'
 ---
@@ -62,7 +55,7 @@ const menuButtonImage: string = 'images/john_doe.jpg'
     <ProductsOverviewCardsContainer
       slot="body"
       id="products-overview-cards"
-      cards={uniqueCards}
+      cards={productCategories}
     />
   </div>
 

@@ -1,5 +1,6 @@
 import type { DashboardOverviewCard, UserOverviewCard, ProductOverviewCard, ProductStockOverviewCard, UserSingleViewOverviewCard } from '@/types/ui/cards/cards'
 import type { ProductOverviewCardActionButton } from '@/types/ui/buttons/buttons'
+import type { ProductCategory } from '@/types/database/product_categories'
 
 export type BaseContainer =
 {
@@ -29,9 +30,9 @@ export type UserSingleViewOverviewCardsContainer = BaseContainer &
 
 export type ProductsOverviewCardsContainer = BaseContainer &
 {
-    image_src: string
-    href: string
-    cards: ProductOverviewCard[]
+    class?: string
+    id?: string
+    cards: ProductCategory[]
 }
 
 export type ProductTypeOverviewCardsContainer = BaseContainer &

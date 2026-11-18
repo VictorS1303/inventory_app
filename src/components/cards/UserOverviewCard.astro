@@ -7,7 +7,7 @@ const { id, className, ...rest } = Astro.props as UserProfileCardProps
 
 
 <Card
-    class={`grid place-content-center relative bg-(--primary-color) shadow-md h-[190px] w-full md:w-[320px] ${className ?? ""}`}
+    class={`grid place-content-center relative bg-(--primary-color) shadow-md h-[190px] w-full ${className ?? ""}`}
     id={id}
     {...rest}
 >

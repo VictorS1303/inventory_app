@@ -9,8 +9,7 @@ const { class: className, id, href,  cards = [] } = Astro.props as DashboardOver
 ---
 
 <BaseContainer id={id} class={className}>
-    <div class="flex flex-col gap-4 md:flex-row">
-        {
+   <div class="grid w-full grid-cols-[repeat(auto-fit,minmax(min(100%,18rem),1fr))] gap-4 px-2 py-4">        {
             cards.map((card) => (
                 <a
                     href={card.href}

@@ -1,10 +1,10 @@
 ---
 import BaseContainer from './BaseContainer.astro'
-import Heading from '../headings/Heading.astro'
 import ProductOverviewCard from '../cards/ProductOverviewCard.astro'
 import ProductOverviewCardActionButtonsContainer from '@/components/containers/ProductOverviewCardActionButtonsContainer.astro'
 
 import type { ProductsOverviewCardsContainer as ProductsOverviewCardsContainerProps } from '@/types/ui/containers/containers'
+import Heading from '../headings/Heading.astro'
 
 const buttons = [
   {
@@ -23,21 +23,28 @@ const { class: className, id, cards = [] } = Astro.props as ProductsOverviewCard
 ---
 
 <BaseContainer id={id} class={className}>
-  <div class="flex flex-col gap-4 md:flex-row">
-    {
+ <div class="grid grid-cols-1 gap-4 md:grid-cols-3">  
+  {
       cards && cards.length > 0 ? (
         cards.map((card) => (
           <ProductOverviewCard
             id={card.id}
-            slug={card.slug}
-            product_category={card.product_category}
-            product_name={card.product_item_name}
-            product_type={card.product_type}
+            product_category={card.product_category_name.toLowerCase()}
+            product_item_name={card.product_category_name}
+            product_type={card.product_category_name}
           >
-            <img src={card.product_item_image} class="h-[40px] w-[40px] object-fit rounded-full" slot="product_image" />
+            <img
+              src={card.product_category_image ?? ''}
+              class="h-[40px] w-[40px] object-fit rounded-full"
+              slot="product_image"
+            />
 
             <div slot="product_action_buttons" class="relative z-10">
-              <ProductOverviewCardActionButtonsContainer category_name={card.product_type} id={card.id} buttons={buttons} />
+              <ProductOverviewCardActionButtonsContainer
+                category_name={card.product_category_name}
+                id={card.id}
+                buttons={buttons}
+              />
             </div>
 
             <Heading
@@ -46,8 +53,8 @@ const { class: className, id, cards = [] } = Astro.props as ProductsOverviewCard
               class="text-(--secondary-color)"
               variant="overview_card_heading"
               slot="product_card_product_name"
-            >      
-              {card.product_type}
+            >
+              {card.product_category_name}
             </Heading>
           </ProductOverviewCard>
         ))

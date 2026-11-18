@@ -82,8 +82,7 @@ const { id, class: className, productCategories, ...rest } = Astro.props as AddP
         </div>
 
         <!-- Product prices -->
-        <div class="flex flex-col gap-4 md:flex-row">
-            <div class="flex flex-col">
+       <div class="grid w-full grid-cols-[repeat(auto-fit,minmax(min(100%,18rem),1fr))] gap-4 px-2 py-4">            <div class="flex flex-col">
                 <Label for="unit_purchase_price_input" class="mb-1 text-sm leading-none text-(--secondary-color)">
                     Unit purchase price
                 </Label>
@@ -214,7 +213,7 @@ async function createProduct(e: SubmitEvent)
     }
 
     // SEND DATA TO ENDPOINT //
-    const result = await fetch('/apis/api-add-product',
+    const result = await fetch('/apis/products/api-create-product',
     {
         method: 'POST',
         body: formData
