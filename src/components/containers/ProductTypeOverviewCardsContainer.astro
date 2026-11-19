@@ -9,10 +9,11 @@ const { class: className, category, id, product_item_image, product_item_name, c
 ---
 
 <BaseContainer id={id} class={className}>
- <div class="grid w-full grid-cols-[repeat(auto-fit,minmax(min(100%,18rem),1fr))] gap-4 px-2 py-4">  {
+ <div class="grid w-full grid-cols-[repeat(auto-fit,minmax(min(100%,320px),1fr))] justify-start gap-4 px-2 py-4">  
+  {
     cards.length > 0 ? (
       cards.map((card) => (
-        <a class="relative" href={`/products/${category.toLowerCase()}/${card.slug}`}>
+        <a class="relative w-full" href={`/products/${category.toLowerCase()}/${card.slug}`}>
           <ProductTypeOverviewCard
             data-product-card
             data-product-name={card.product_item_name}

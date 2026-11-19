@@ -16,12 +16,14 @@ import AddProductDialog from '@/components/dialogs/AddProductDialog.astro'
 const { isUserLoggedIn = true } = Astro.props
 
 const productCategories = await getProductCategories()
+console.log("Product categories: ", productCategories)
 
 const productNames = productCategories.map(
     (category) => category.product_category_name
 )
 
 const menuButtonImage: string = 'images/john_doe.jpg'
+
 ---
 
 <MainLayout title="Products">

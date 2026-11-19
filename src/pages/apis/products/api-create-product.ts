@@ -1,3 +1,4 @@
+
 import type { APIRoute } from 'astro'
 import { pool } from '@/lib/database'
 import { saveProductImage, deleteProductImage } from '@/lib/utils/image_storage/product_image_storage'

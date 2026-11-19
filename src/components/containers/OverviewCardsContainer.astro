@@ -9,11 +9,12 @@ const { class: className, id, href,  cards = [] } = Astro.props as DashboardOver
 ---
 
 <BaseContainer id={id} class={className}>
-   <div class="grid w-full grid-cols-[repeat(auto-fit,minmax(min(100%,18rem),1fr))] gap-4 px-2 py-4">        {
+    <div class="grid w-full grid-cols-1 justify-start gap-4 px-2 md:grid-cols-[repeat(auto-fill,320px)]">
+    {
             cards.map((card) => (
                 <a
                     href={card.href}
-                    class="block rounded-xl transition-transform outline-none hover:scale-[1.02] focus-visible:ring-3 focus-visible:ring-(--secondary-color)"
+                    class="block w-full rounded-xl transition-transform outline-none hover:scale-[1.02] focus-visible:ring-3 focus-visible:ring-(--secondary-color)"
                 >
                     <DashboardOverviewCard>
                         <Heading size="2xl" as="h3" variant="overview_card_heading">

@@ -23,7 +23,7 @@ const { class: className, id, cards = [] } = Astro.props as ProductsOverviewCard
 ---
 
 <BaseContainer id={id} class={className}>
- <div class="grid grid-cols-1 gap-4 md:grid-cols-3">  
+ <div class="grid w-full grid-cols-[repeat(auto-fit,minmax(min(100%,320px),1fr))] justify-start gap-4 px-2 py-4">  
   {
       cards && cards.length > 0 ? (
         cards.map((card) => (
@@ -34,9 +34,10 @@ const { class: className, id, cards = [] } = Astro.props as ProductsOverviewCard
             product_type={card.product_category_name}
           >
             <img
-              src={card.product_category_image ?? ''}
-              class="h-[40px] w-[40px] object-fit rounded-full"
-              slot="product_image"
+                src={card.product_category_image || '/images/default-product-category.jpg'}
+                alt={card.product_category_name}
+                class="h-[40px] w-[40px] rounded-full object-cover"
+                slot="product_image"
             />
 
             <div slot="product_action_buttons" class="relative z-10">
