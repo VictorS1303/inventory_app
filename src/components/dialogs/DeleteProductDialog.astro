@@ -1,11 +1,11 @@
 ---
 import {
-    Dialog,
-    DialogContent,
-    DialogHeader,
-    DialogTitle,
-    DialogDescription,
-    DialogClose
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+  DialogClose,
 } from "@/components/starwind/dialog"
 
 import DialogCloseXButton from "../buttons/DialogCloseXButton.astro"
@@ -22,18 +22,26 @@ import Button from "../starwind/button/Button.astro"
     </Heading>
 
     <Paragraph size="base" variant="confirm_dialog_text">
-      Are you sure you want to delete <span data-product-name-text />?
-      This cannot be undone!
+      Are you sure you want to delete <span data-product-name-text />? This
+      cannot be undone!
     </Paragraph>
 
     <div class="action-buttons-container mt-10 flex justify-center gap-4">
       <DialogClose asChild>
-        <Button class="w-full uppercase font-semibold" variant="button_secondary">
+        <Button
+          class="w-full uppercase font-semibold"
+          variant="button_secondary"
+        >
           Cancel
         </Button>
       </DialogClose>
 
-      <Button class="w-full uppercase font-semibold" id="confirm_delete_product_button" variant="button_secondary">
+      <Button
+        class="w-full uppercase font-semibold"
+        id="confirm_delete_product_button"
+        variant="button_secondary"
+        data-id=""
+      >
         Delete
       </Button>
     </div>
@@ -41,28 +49,48 @@ import Button from "../starwind/button/Button.astro"
 </Dialog>
 
 <script>
-  const deleteProductDialogOpenButton = document.querySelector<HTMLButtonElement>('#delete_product_button')
+  console.log("Script loaded!")
 
-  const confirmDeleteProductDialogHeading = document.querySelector<HTMLElement>('[data-product-name-heading]')
-  const confirmDeleteProductDialogText = document.querySelector<HTMLElement>('[data-product-name-text]')
+  const deleteProductDialogOpenButton =
+    document.querySelector<HTMLButtonElement>("#delete_product_button")
 
-  deleteProductDialogOpenButton?.addEventListener('click', populateDeleteProductDialog)
+  const confirmDeleteProductButton = document.querySelector<HTMLButtonElement>(
+    "#confirm_delete_product_button",
+  )
 
-  function populateDeleteProductDialog(e: MouseEvent)
-  {
-    if(!deleteProductDialogOpenButton)
-    {
+  console.log(confirmDeleteProductButton)
+
+  const confirmDeleteProductDialogHeading = document.querySelector<HTMLElement>(
+    "[data-product-name-heading]",
+  )
+  const confirmDeleteProductDialogText = document.querySelector<HTMLElement>(
+    "[data-product-name-text]",
+  )
+
+  deleteProductDialogOpenButton?.addEventListener(
+    "click",
+    populateDeleteProductDialog,
+  )
+
+  function populateDeleteProductDialog(e: MouseEvent) {
+    if (!deleteProductDialogOpenButton) {
       return
     }
 
-    if(confirmDeleteProductDialogHeading)
-    {
-      confirmDeleteProductDialogHeading.textContent = deleteProductDialogOpenButton.dataset.productName ?? ''
+    if (confirmDeleteProductDialogHeading) {
+      confirmDeleteProductDialogHeading.textContent =
+        deleteProductDialogOpenButton.dataset.productName ?? ""
     }
 
-    if(confirmDeleteProductDialogText)
-    {
-      confirmDeleteProductDialogText.textContent = deleteProductDialogOpenButton.dataset.productName?.toLowerCase() ?? ''
+    if (confirmDeleteProductDialogText) {
+      confirmDeleteProductDialogText.textContent =
+        deleteProductDialogOpenButton.dataset.productName?.toLowerCase() ?? ""
+    }
+
+    if (confirmDeleteProductButton) {
+      console.log("Confirmation button:", confirmDeleteProductButton)
+      confirmDeleteProductButton.dataset.id =
+        deleteProductDialogOpenButton.dataset.productId
     }
   }
 </script>

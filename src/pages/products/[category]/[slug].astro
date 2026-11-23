@@ -29,7 +29,9 @@ const cards = product?.stock
     }))
   : []
 
-console.log("Product: ", product)
+if (!product) {
+  return Astro.redirect("/products")
+}
 ---
 
 <ProductStockPageLayout title={product?.product_item_name}>

@@ -213,6 +213,28 @@ export const updateProductById = async(
     }
 }
 
+export const deleteProductById = async (
+    client: PoolClient,
+    productId: string
+) =>
+{
+    await client.query(
+        'DELETE FROM stock WHERE product_id = $1',
+        [productId]
+    )
+
+    const deleteResult = await client.query(
+        `
+         DELETE from products
+         WHERE id = $1
+         RETURNING *
+        `,
+        [productId]
+    )
+
+    return deleteResult.rows[0] ?? null
+}
+
 
 export const registerSale = async (
     client: PoolClient,
