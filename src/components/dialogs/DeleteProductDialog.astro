@@ -49,8 +49,11 @@ import Button from "../starwind/button/Button.astro"
 </Dialog>
 
 <script>
-  console.log("Script loaded!")
+  import { toast } from "../starwind/toast"
 
+  const confirmDeleteProductDialog = document.querySelector<HTMLDialogElement>(
+    "#delete_product_dialog",
+  )
   const deleteProductDialogOpenButton =
     document.querySelector<HTMLButtonElement>("#delete_product_button")
 
@@ -58,7 +61,7 @@ import Button from "../starwind/button/Button.astro"
     "#confirm_delete_product_button",
   )
 
-  console.log(confirmDeleteProductButton)
+  confirmDeleteProductButton?.addEventListener("click", (e) => deleteProduct(e))
 
   const confirmDeleteProductDialogHeading = document.querySelector<HTMLElement>(
     "[data-product-name-heading]",
@@ -91,6 +94,52 @@ import Button from "../starwind/button/Button.astro"
       console.log("Confirmation button:", confirmDeleteProductButton)
       confirmDeleteProductButton.dataset.id =
         deleteProductDialogOpenButton.dataset.productId
+    }
+  }
+
+  async function deleteProduct(e: MouseEvent) {
+    if (!confirmDeleteProductButton) {
+      return
+    }
+
+    const productId = confirmDeleteProductButton.dataset.id
+
+    if (!productId) {
+      return
+    }
+
+    try {
+      const response = await fetch("/apis/products/api-delete-product", {
+        method: "DELETE",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          product_id: productId,
+        }),
+      })
+
+      const result = await response.json()
+
+      if (!response.ok || !result.success) {
+        console.error("Failed to delete product:", result.error)
+        return
+      }
+
+      let duration: number = 2000
+
+      toast({
+        title: "Success",
+        description: "Product deleted successfully!",
+        variant: "success",
+        duration: duration,
+      })
+
+      confirmDeleteProductDialog?.dispatchEvent(new CustomEvent("dialog:close"))
+
+      setTimeout(() => (location.href = "/products"), duration)
+    } catch (error) {
+      console.error("Failed to delete product:", error)
     }
   }
 </script>
