@@ -97,14 +97,14 @@ const {
     <div class="grid w-full grid-cols-[repeat(auto-fit,minmax(min(100%,18rem),1fr))] gap-4 px-2 py-4">
       <div class="flex flex-col">
         <Label
-          for="unit_purchase_price_input"
+          for="product_purchase_price_input"
           class="mb-1 text-sm leading-none text-(--secondary-color)"
         >
           Unit purchase price
         </Label>
         <Input
-          id="unit_purchase_price_input"
-          name="unit_purchase_price"
+          id="product_purchase_price_input"
+          name="product_purchase_price"
           type="number"
           placeholder="Unit purchase price"
           min="0.01"
@@ -116,14 +116,14 @@ const {
 
       <div class="flex flex-col">
         <Label
-          for="unit_sales_price_input"
+          for="product_sales_price_input"
           class="mb-1 text-sm leading-none text-(--secondary-color)"
         >
           Unit sales price
         </Label>
         <Input
-          id="unit_sales_price_input"
-          name="unit_sales_price"
+          id="product_sales_price_input"
+          name="product_sales_price"
           type="number"
           placeholder="Unit sales price"
           min="0.01"
@@ -190,9 +190,9 @@ const {
     const openingStockAmountInput =
       formData.get("opening_stock_amount")?.toString() ?? ""
     const unitPurchasePriceInput =
-      formData.get("unit_purchase_price")?.toString() ?? ""
+      formData.get("product_purchase_price")?.toString() ?? ""
     const unitSalesPriceInput =
-      formData.get("unit_sales_price")?.toString() ?? ""
+      formData.get("product_sales_price")?.toString() ?? ""
     const productImageInput = formData.get("product_image") as File | null
 
     const isProductNameInputLengthValid =

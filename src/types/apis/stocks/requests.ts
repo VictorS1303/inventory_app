@@ -5,7 +5,7 @@ import type { Stock } from './types'
 export type CreateStockRequest =
 {
     opening_stock_amount: number
-    closing_stock_amount: number
+    current_stock_amount: number
     product_purchase_price: number
     product_sales_price: number
 }
@@ -22,7 +22,7 @@ export type UpdateOpeningStockAmount = UpdateBase &
 
 export type UpdateClosingStockAmount = UpdateBase &
 {
-    closing_stock_amount: number
+    current_stock_amount: number
 }
 
 export type UpdateAmountSold = UpdateBase &
@@ -46,7 +46,7 @@ export type UpdateProductSalesPrice = UpdateBase &
 }
 
 export type UpdateStock = UpdateOpeningStockAmount
-    & Pick<UpdateClosingStockAmount, 'closing_stock_amount'>
+    & Pick<UpdateClosingStockAmount, 'current_stock_amount'>
     & Pick<UpdateAmountSold, 'amount_sold'>
     & Pick<UpdateProductPurchasePrice, 'product_purchase_price'>
     & Pick<UpdateProductSalesPrice, 'product_sales_price'>

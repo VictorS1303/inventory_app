@@ -14,8 +14,8 @@ export const testProducts: ProductWithStock[] = [
             opening_stock: 140,
             current_stock: 100,
             minimum_stock: 20,
-            unit_purchase_price: 15,
-            unit_sales_price: 30,
+            product_purchase_price: 15,
+            product_sales_price: 30,
             amount_sold: 8,
             earnings: 120,
         }
@@ -33,8 +33,8 @@ export const testProducts: ProductWithStock[] = [
             opening_stock: 60,
             current_stock: 50,
             minimum_stock: 10,
-            unit_purchase_price: 15,
-            unit_sales_price: 30,
+            product_purchase_price: 15,
+            product_sales_price: 30,
             amount_sold: 8,
             earnings: 120,
         }
@@ -52,8 +52,8 @@ export const testProducts: ProductWithStock[] = [
             opening_stock: 40,
             current_stock: 30,
             minimum_stock: 10,
-            unit_purchase_price: 15,
-            unit_sales_price: 25,
+            product_purchase_price: 15,
+            product_sales_price: 25,
             amount_sold: 8,
             earnings: 120,
         }

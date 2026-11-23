@@ -91,7 +91,7 @@ export const POST: APIRoute = async ({ request }) =>
     }
 
     // PRODUCT UNIT PURCHASE PRICE //
-    const productUnitPurchasePrice = formData.get('unit_purchase_price') as string | null
+    const productUnitPurchasePrice = formData.get('product_purchase_price') as string | null
 
     if(!productUnitPurchasePrice?.trim())
     {
@@ -107,7 +107,7 @@ export const POST: APIRoute = async ({ request }) =>
 
 
     // PRODUCT UNIT SALES PRICE //
-    const productUnitSalesPrice = formData.get('unit_sales_price') as string | null
+    const productUnitSalesPrice = formData.get('product_sales_price') as string | null
 
     if(!productUnitSalesPrice?.trim())
     {
@@ -171,10 +171,10 @@ export const POST: APIRoute = async ({ request }) =>
     const newProductStockObj: CreateProductStock =
     {
         opening_stock: normalizedProductOpeningStockAmount,
-        closing_stock: normalizedProductOpeningStockAmount,
+        current_stock: normalizedProductOpeningStockAmount,
         minimum_stock: 0,
-        unit_purchase_price: normalizedProductItemUnitPurchasePrice,
-        unit_sales_price: normalizedProductItemUnitSalesPrice,
+        product_purchase_price: normalizedProductItemUnitPurchasePrice,
+        product_sales_price: normalizedProductItemUnitSalesPrice,
         amount_sold: 0
     }
 
@@ -229,10 +229,10 @@ export const POST: APIRoute = async ({ request }) =>
             (
                 product_id,
                 opening_stock,
-                closing_stock,
+                current_stock,
                 minimum_stock,
-                unit_purchase_price,
-                unit_sales_price,
+                product_purchase_price,
+                product_sales_price,
                 amount_sold
             )
             VALUES($1, $2, $3, $4, $5, $6, $7)
@@ -240,10 +240,10 @@ export const POST: APIRoute = async ({ request }) =>
             [
                 newProductId,
                 newProductStockObj.opening_stock,
-                newProductStockObj.closing_stock,
+                newProductStockObj.current_stock,
                 newProductStockObj.minimum_stock,
-                newProductStockObj.unit_purchase_price,
-                newProductStockObj.unit_sales_price,
+                newProductStockObj.product_purchase_price,
+                newProductStockObj.product_sales_price,
                 newProductStockObj.amount_sold
             ]
         )
