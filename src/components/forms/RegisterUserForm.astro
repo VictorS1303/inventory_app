@@ -1,154 +1,319 @@
 ---
-import { Input } from '@/components/starwind/input'
-import { Dropzone } from '@/components/starwind/dropzone'
+import { Input } from "@/components/starwind/input"
+import { Dropzone } from "@/components/starwind/dropzone"
 
-import type { RegisterForm as RegisterFormProps } from '@/types/ui/forms/forms'
-import Heading from '@/components/headings/Heading.astro'
-import Label from '../starwind/label'
-import SubmitButton from '@/components/buttons/SubmitButton.astro'
-import CharacterCounter from '../counters/CharacterCounter.astro'
+import type { RegisterForm as RegisterFormProps } from "@/types/ui/forms/forms"
+import Heading from "@/components/headings/Heading.astro"
+import Label from "../starwind/label"
+import SubmitButton from "@/components/buttons/SubmitButton.astro"
+import CharacterCounter from "../counters/CharacterCounter.astro"
 import {
-    USER_FIRST_NAME_MAX_LENGTH,
-    USER_LAST_NAME_MAX_LENGTH,
-    USER_PASSWORD_MAX_LENGTH,
-} from '@/lib/utils/validators/regex_validators'
+  USER_FIRST_NAME_MAX_LENGTH,
+  USER_LAST_NAME_MAX_LENGTH,
+  USER_PASSWORD_MAX_LENGTH,
+} from "@/lib/utils/validators/regex_validators"
 
-const {
-    className,
-    id,
-    ...rest
-} = Astro.props as RegisterFormProps
+const { className, id, ...rest } = Astro.props as RegisterFormProps
 ---
 
 <form
-    id={id}
-    class={`flex h-full w-full min-w-0 flex-1 flex-col ${className ?? ""}`}
-    {...rest}
-    novalidate
-    autocomplete="off"
+  id={id}
+  class={`create-user-form flex h-full w-full min-w-0 flex-1 flex-col ${className ?? ""}`}
+  {...rest}
+  novalidate
+  autocomplete="off"
 >
-    <Heading variant="form_heading" size="2xl" as="h4">
-        Register
-    </Heading>
+  <Heading variant="form_heading" size="2xl" as="h4">
+    Register
+  </Heading>
 
-    <div class="inputs-wrapper mt-4 flex w-full min-w-0 flex-col gap-4">
-        <div class="flex min-w-0 flex-col gap-4 md:flex-row">
-            <div class="flex min-w-0 flex-1 flex-col">
-                <div class="mb-1 flex items-center justify-between gap-2">
-                    <Label for="first_name_input" class="text-sm leading-none text-(--secondary-color)">
-                        First name
-                    </Label>
-                    <CharacterCounter
-                        targetInputId="first_name_input"
-                        maxLength={USER_FIRST_NAME_MAX_LENGTH}
-                        class="text-xs leading-none"
-                    />
-                </div>
-                <Input
-                    id="first_name_input"
-                    name="first_name"
-                    type="text"
-                    placeholder="First name"
-                    variant="default_input"
-                    class="w-full min-w-0"
-                    required
-                />
-            </div>
-
-            <div class="flex min-w-0 flex-1 flex-col">
-                <div class="mb-1 flex items-center justify-between gap-2">
-                    <Label for="last_name_input" class="text-sm leading-none text-(--secondary-color)">
-                        Last name
-                    </Label>
-                    <CharacterCounter
-                        targetInputId="last_name_input"
-                        maxLength={USER_LAST_NAME_MAX_LENGTH}
-                        class="text-xs leading-none"
-                    />
-                </div>
-                <Input
-                    id="last_name_input"
-                    name="last_name"
-                    type="text"
-                    placeholder="Last name"
-                    variant="default_input"
-                    class="w-full min-w-0"
-                    required
-                />
-            </div>
+  <div class="inputs-wrapper mt-4 flex w-full min-w-0 flex-col gap-4">
+    <div class="flex min-w-0 flex-col gap-4 md:flex-row">
+      <div class="flex min-w-0 flex-1 flex-col">
+        <div class="mb-1 flex items-center justify-between gap-2">
+          <Label
+            for="first_name_input"
+            class="text-sm leading-none text-(--secondary-color)"
+          >
+            First name
+          </Label>
+          <CharacterCounter
+            targetInputId="first_name_input"
+            maxLength={USER_FIRST_NAME_MAX_LENGTH}
+            class="text-xs leading-none"
+          />
         </div>
+        <Input
+          id="first_name_input"
+          name="first_name_input"
+          type="text"
+          placeholder="First name"
+          variant="default_input"
+          class="w-full min-w-0"
+          required
+        />
+      </div>
 
-        <div class="flex w-full min-w-0 flex-col">
-            <Label for="email_input" class="mb-1 text-sm leading-none text-(--secondary-color)">
-                E-mail
-            </Label>
-            <Input
-                id="email_input"
-                name="email"
-                type="email"
-                placeholder="E-mail"
-                variant="default_input"
-                class="w-full min-w-0"
-            />
+      <div class="flex min-w-0 flex-1 flex-col">
+        <div class="mb-1 flex items-center justify-between gap-2">
+          <Label
+            for="last_name_input"
+            class="text-sm leading-none text-(--secondary-color)"
+          >
+            Last name
+          </Label>
+          <CharacterCounter
+            targetInputId="last_name_input"
+            maxLength={USER_LAST_NAME_MAX_LENGTH}
+            class="text-xs leading-none"
+          />
         </div>
-
-        <div class="flex min-w-0 flex-col gap-4 md:flex-row">
-            <div class="flex min-w-0 flex-1 flex-col">
-                <div class="mb-1 flex items-center justify-between gap-2">
-                    <Label for="password_input" class="text-sm leading-none text-(--secondary-color)">
-                        Password
-                    </Label>
-                    <CharacterCounter
-                        targetInputId="password_input"
-                        maxLength={USER_PASSWORD_MAX_LENGTH}
-                        class="text-xs leading-none"
-                    />
-                </div>
-                <Input
-                    id="password_input"
-                    name="password"
-                    type="password"
-                    placeholder="Password"
-                    variant="default_input"
-                    class="w-full min-w-0"
-                    required
-                />
-            </div>
-
-            <div class="flex min-w-0 flex-1 flex-col">
-                <div class="mb-1 flex items-center justify-between gap-2">
-                    <Label for="repeat_password_input" class="text-sm leading-none text-(--secondary-color)">
-                        Repeat password
-                    </Label>
-                    <CharacterCounter
-                        targetInputId="repeat_password_input"
-                        maxLength={USER_PASSWORD_MAX_LENGTH}
-                        class="text-xs leading-none"
-                    />
-                </div>
-                <Input
-                    id="repeat_password_input"
-                    name="password"
-                    type="password"
-                    placeholder="Repeat password"
-                    variant="default_input"
-                    class="w-full min-w-0"
-                    required
-                />
-            </div>
-        </div>
-
-        <div class="flex min-w-0 flex-col">
-            <Label for="password_input" class="mb-1 text-sm leading-none text-(--secondary-color)">
-                Upload profile image
-            </Label>
-            <Dropzone
-                class="mb-5 h-[100px] w-full min-w-0 border-2 border-(--tertiary-color) md:h-[200px]"
-            />
-        </div>
+        <Input
+          id="last_name_input"
+          name="last_name_input"
+          type="text"
+          placeholder="Last name"
+          variant="default_input"
+          class="w-full min-w-0"
+          required
+        />
+      </div>
     </div>
 
-    <SubmitButton class="mt-4 h-11 w-full p-0 text-(--primary-color) uppercase font-semibold tracking-wide">
-        Register
-    </SubmitButton>
+    <div class="flex gap-2 w-full min-w-0 flex-col md:flex-row">
+      <div>
+        <Label
+          for="email_input"
+          class="mb-1 text-sm leading-none text-(--secondary-color)"
+        >
+          E-mail
+        </Label>
+        <Input
+          id="email_input"
+          name="email_input"
+          type="email"
+          placeholder="E-mail"
+          variant="default_input"
+          class="w-full min-w-0"
+        />
+      </div>
+
+      <div>
+        <Label
+          for="phone_input"
+          class="mb-1 text-sm leading-none text-(--secondary-color)"
+        >
+          Phone
+        </Label>
+        <Input
+          id="phone_input"
+          name="phone_input"
+          type="tel"
+          placeholder="Phone"
+          variant="default_input"
+          class="w-full min-w-0"
+        />
+      </div>
+    </div>
+
+    <div class="flex min-w-0 flex-col gap-4 md:flex-row">
+      <div class="flex min-w-0 flex-1 flex-col">
+        <div class="mb-1 flex items-center justify-between gap-2">
+          <Label
+            for="password_input"
+            class="text-sm leading-none text-(--secondary-color)"
+          >
+            Password
+          </Label>
+          <CharacterCounter
+            targetInputId="password_input"
+            maxLength={USER_PASSWORD_MAX_LENGTH}
+            class="text-xs leading-none"
+          />
+        </div>
+        <Input
+          id="password_input"
+          name="password_input"
+          type="password"
+          placeholder="Password"
+          variant="default_input"
+          class="w-full min-w-0"
+          required
+        />
+      </div>
+
+      <div class="flex min-w-0 flex-1 flex-col">
+        <div class="mb-1 flex items-center justify-between gap-2">
+          <Label
+            for="repeat_password_input"
+            class="text-sm leading-none text-(--secondary-color)"
+          >
+            Repeat password
+          </Label>
+          <CharacterCounter
+            targetInputId="repeat_password_input"
+            maxLength={USER_PASSWORD_MAX_LENGTH}
+            class="text-xs leading-none"
+          />
+        </div>
+        <Input
+          id="repeat_password_input"
+          name="repeat_password_input"
+          type="password"
+          placeholder="Repeat password"
+          variant="default_input"
+          class="w-full min-w-0"
+          required
+        />
+      </div>
+    </div>
+
+    <div class="flex min-w-0 flex-col">
+      <Label
+        for="profile_image_input"
+        class="mb-1 text-sm leading-none text-(--secondary-color)"
+      >
+        Upload profile image
+      </Label>
+      <Dropzone
+        class="mb-5 h-[100px] w-full min-w-0 border-2 border-(--tertiary-color) md:h-[200px]"
+        name="profile_image_input"
+      />
+    </div>
+  </div>
+
+  <SubmitButton class="mt-4 h-11 w-full p-0 text-(--primary-color) uppercase font-semibold tracking-wide">
+    Register
+  </SubmitButton>
 </form>
+
+<script>
+  import {
+    validateFirstNameInput,
+    validateLastNameInput,
+    validateEmailInput,
+    validatePhoneNumberInput,
+    validatePasswordInput,
+    validateRepeatPasswordInput,
+    validateImageInput,
+  } from "@/lib/utils/validators/user_input_validators"
+
+  import { toast } from "../starwind/toast"
+
+  const createUserForm =
+    document.querySelector<HTMLFormElement>(".create-user-form")
+
+  createUserForm?.addEventListener("submit", (e) => createUser(e))
+
+  async function createUser(e: SubmitEvent) {
+    e.preventDefault()
+
+    if (!createUserForm) {
+      return
+    }
+
+    const formData = new FormData(createUserForm)
+
+    const userFirstNameInput = formData.get("first_name_input") as string | null
+    const userLastNameInput = formData.get("last_name_input") as string | null
+    const userEmailInput = formData.get("email_input") as string | null
+    const userPhoneInput = formData.get("phone_input") as string | null
+    const userPasswordInput = formData.get("password_input") as string | null
+    const userRepeatPasswordInput = formData.get("repeat_password_input") as
+      string | null
+    const userProfileImageInput = formData.get(
+      "profile_image_input",
+    ) as File | null
+
+    // FIRST NAME //
+    const isUserFirstNameInputValid = validateFirstNameInput(userFirstNameInput)
+    if (!isUserFirstNameInputValid) {
+      return
+    }
+
+    // LAST NAME //
+    const isUserLastNameInputValid = validateLastNameInput(userLastNameInput)
+    if (!isUserLastNameInputValid) {
+      return
+    }
+
+    // EMAIL //
+    const isUserEmailInputValid = validateEmailInput(userEmailInput)
+    if (!isUserEmailInputValid) {
+      return
+    }
+
+    // PHONE //
+    const isUserPhoneInputValid = validatePhoneNumberInput(userPhoneInput)
+    if (!isUserPhoneInputValid) {
+      return
+    }
+
+    // PASSWORD //
+    const isUserPasswordInputValid = validatePasswordInput(userPasswordInput)
+
+    if (!isUserPasswordInputValid) {
+      return
+    }
+
+    // REPEAT PASSWORD //
+    const isUserRepeatPasswordInputValid = validatePasswordInput(
+      userRepeatPasswordInput,
+    )
+
+    if (!isUserRepeatPasswordInputValid) {
+      return
+    }
+
+    // COMPARE PASSWORDS //
+    const arePasswordsMatching = validateRepeatPasswordInput(
+      userRepeatPasswordInput,
+      userPasswordInput,
+    )
+
+    if (!arePasswordsMatching) {
+      return
+    }
+
+    // PROFILE IMAGE //
+    const isUserProfileImageInputValid = validateImageInput(
+      userProfileImageInput,
+    )
+
+    if (!isUserProfileImageInputValid) {
+      return
+    }
+
+    // SEND DATA TO ENDPOINT //
+    const result = await fetch("/apis/users/api-create-user", {
+      method: "POST",
+      body: formData,
+    })
+
+    const response = await result.json()
+
+    if (!result.ok) {
+      toast({
+        variant: "error",
+        title: "Error!",
+        description: response.error,
+        duration: 3000,
+      })
+
+      return
+    }
+
+    let duration: number = 3000
+
+    toast({
+      variant: "success",
+      title: "Success!",
+      description: "User successfully created",
+      duration: duration,
+    })
+
+    createUserForm?.reset()
+
+    setTimeout((location.href = "/"), duration)
+  }
+</script>

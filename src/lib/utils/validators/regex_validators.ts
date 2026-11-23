@@ -55,6 +55,17 @@ export const validateUserEmailRegex = (value: string): string | null =>
     return null
 }
 
+// DUPLICATE USER
+export const validateUserExistsRegex = (isUserExisting: boolean): string | null =>
+{
+    if(isUserExisting)
+    {
+        return 'A user with this username or email already exists'
+    }
+
+    return null
+}
+
 
 // PASSWORD //
 export const USER_PASSWORD_MIN_LENGTH: number = 8
@@ -65,12 +76,12 @@ const REGEX_USER_PASSWORD = new RegExp(`^.{${USER_PASSWORD_MIN_LENGTH},${USER_PA
 export const validateUserPasswordRegex = (value: string): string | null =>
 {
   
-    if (!value || value.trim() === '')
+    if (!value || value === '')
     {
        return 'Password is required'
     }
 
-    if (!REGEX_USER_PASSWORD.test(value.trim()))
+    if (!REGEX_USER_PASSWORD.test(value))
     {
         return `Password must be between ${USER_PASSWORD_MIN_LENGTH} and ${USER_PASSWORD_MAX_LENGTH} characters.`
     }
@@ -82,11 +93,11 @@ export const validateUserPasswordRegex = (value: string): string | null =>
 // REPEAT PASSWORD //
 export const validateUserRepeatPasswordRegex = (value: string, password: string): string | null => 
 {
-    if(!value || value.trim() === '')
+    if(!value || value === '')
     {
         return 'Password confirmation is required'
     }
-    if(value.trim() !== password.trim())
+    if(value !== password)
     {
         return 'Passwords do not match'
     }
@@ -97,7 +108,7 @@ export const validateUserRepeatPasswordRegex = (value: string, password: string)
 // LOGIN PASSWORD //
 export const validateUserLoginPasswordRegex = (value: string): string | null =>
 {
-    if (!value || value.trim() === '')
+    if (!value || value === '')
     {
         return 'Password is required'
     }
@@ -145,7 +156,7 @@ export const validateImageRegex = (file: File | null): string | null =>
 // PHONE //
 export const PHONE_NUMBER_REGEX = /^(?:\+220\s?)?\d{3}[\s-]?\d{4}$/
 
-export const validatePhoneNumberRegex = (value: string): string | null =>
+export const validateUserPhoneNumberRegex = (value: string): string | null =>
 {
     if (!value || value.trim() === '')
     {

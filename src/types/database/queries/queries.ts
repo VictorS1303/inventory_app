@@ -8,6 +8,8 @@ import type { UpdateProductStockAndPricing } from "@/lib/types/apis/stocks/reque
 import type { PoolClient } from 'pg'
 import { calculateEarnings } from '@/lib/utils/calculators/earnings_calculator'
 import type { RegisterSaleResponse } from "@/types/apis/stocks/requests"
+import type { User } from "@/types/apis/users/types"
+import type { CreateUser } from "../users"
 
 // PRODUCTS //
 export const getProducts = async (): Promise<ProductWithStock[]> =>
@@ -235,7 +237,6 @@ export const deleteProductById = async (
     return deleteResult.rows[0] ?? null
 }
 
-
 export const registerSale = async (
     client: PoolClient,
     productId: string,
@@ -281,4 +282,60 @@ export const registerSale = async (
             amountSold: Number(updatedStock.amount_sold),
         })
     }
+}
+
+// USERS //
+export const checkIfUserExists = async (
+    userName: string,
+    userEmail: string | null
+): Promise<boolean> =>
+{
+    const result = await pool.query(
+        `
+            SELECT EXISTS
+            (
+                SELECT 1
+                FROM users
+                WHERE user_name = $1
+                OR ($2::VARCHAR IS NOT NULL AND email = $2)
+            ) AS user_exists
+        `,
+        [userName, userEmail]
+    )
+
+    return result.rows[0].user_exists
+}
+
+export const createUser = async (
+     newUser: CreateUser,
+): Promise<User | null> =>
+{
+    const result = await pool.query(
+        `
+            INSERT INTO users
+            (
+                user_name,
+                phone_number,
+                email,
+                password_hash
+            )
+            VALUES ($1, $2, $3, $4)
+
+            RETURNING
+                id,
+                user_name,
+                phone_number,
+                email,
+                password_hash,
+                created_at
+        `,
+        [
+            newUser.user_name,
+            newUser.phone_number,
+            newUser.email,
+            newUser.password_hash,
+        ]
+    )
+
+    return result.rows[0] ?? null
 }

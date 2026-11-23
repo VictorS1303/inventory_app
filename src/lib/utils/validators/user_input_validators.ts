@@ -7,7 +7,7 @@ import {
   validateUserRepeatPasswordRegex,
   validateUserLoginPasswordRegex,
   validateImageRegex,
-  validatePhoneNumberRegex,
+  validateUserPhoneNumberRegex,
   validateProductNameRegex,
   validateProductCategoryRegex,
   validateProductOpeningStockAmountRegex,
@@ -151,7 +151,7 @@ export const validateProfileImageInput = (value: string | File): boolean =>
 // PHONE NUMBER //
 export const validatePhoneNumberInput = (value: string): boolean =>
 {
-  const phoneNumberError = validatePhoneNumberRegex(value)
+  const phoneNumberError = validateUserPhoneNumberRegex(value)
 
   if (phoneNumberError)
   {
@@ -314,7 +314,7 @@ export const validateProductAmountSoldInput = (value: string): boolean =>
 }
 
 
-// PRODUCT IMAGE //
+// IMAGE //
 export const validateImageInput = (value: File | null): boolean =>
 {
   const imageError = validateImageRegex(value)

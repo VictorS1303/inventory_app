@@ -1,11 +1,10 @@
 export interface User
 {
     id: string
-    admin_id: string | null
     user_name: string
     phone_number: string | null
     email: string | null
-    is_admin: boolean
+    profile_image: string
     password_hash: string
     created_at: Date
 }

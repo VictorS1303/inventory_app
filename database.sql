@@ -3,11 +3,10 @@
 CREATE TABLE IF NOT EXISTS USERS
 (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    admin_id UUID REFERENCES ADMINS(id),
     user_name VARCHAR(100) UNIQUE NOT NULL,
     phone_number VARCHAR(30),
+    profile_image VARCHAR(255),
     email VARCHAR(255) UNIQUE,
-    is_admin BOOLEAN NOT NULL DEFAULT FALSE,
     password_hash VARCHAR(255) NOT NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     CHECK (phone_number IS NOT NULL OR email IS NOT NULL)
