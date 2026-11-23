@@ -1,141 +1,400 @@
 ---
-import { Input } from '@/components/starwind/input'
-import { Dropzone } from '@/components/starwind/dropzone'
-import Label from '../starwind/label'
-import SubmitButton from '@/components/buttons/SubmitButton.astro'
+import { Input } from "@/components/starwind/input"
+import { Dropzone } from "@/components/starwind/dropzone"
+import Label from "../starwind/label"
+import SubmitButton from "@/components/buttons/SubmitButton.astro"
 
-import type { UpdateProductForm as UpdateProductFormProps } from '@/types/ui/forms/forms'
-import Heading from '../headings/Heading.astro'
+import type { UpdateProductForm as UpdateProductFormProps } from "@/types/ui/forms/forms"
+import Heading from "../headings/Heading.astro"
 
 const { id, class: className, ...rest } = Astro.props as UpdateProductFormProps
 ---
 
 <form
-    id={id}
-    class={`update-product-stock-form flex h-full w-full flex-1 flex-col ${className ?? ""}`}
-    {...rest}
-    novalidate
-    autocomplete="off"
+  id={id}
+  class={`update-product-stock-form flex h-full w-full flex-1 flex-col ${className ?? ""}`}
+  {...rest}
+  novalidate
+  autocomplete="off"
+  method="POST"
+  enctype="multipart/form-data"
 >
-    <Heading variant="form_heading" size="2xl" as="h4">
-      Update <span data-product-heading></span> Stock
-    </Heading>
+  <input type="hidden" name="product_id" id="product_id_input" />
 
-    <div class="inputs-wrapper mt-4 flex w-full flex-col gap-4">
-        <div class="flex flex-col">
-            <Label for="opening_stock_amount_input" class="mb-1 text-sm leading-none text-(--secondary-color)">
-                Opening Stock Amount
-            </Label>
-            <Input
-                id="opening_stock_amount_input"
-                name="opening_stock_amount"
-                type="number"
-                placeholder="Opening stock amount"
-                variant="default_input"
-            />
-        </div>
+  <Heading variant="form_heading" size="2xl" as="h4">
+    Update <span data-product-heading></span> Stock
+  </Heading>
 
-        
+  <div class="inputs-wrapper mt-4 flex w-full flex-col gap-4">
+    <div class="grid w-full grid-cols-1 gap-4 md:grid-cols-2">
+      <div class="flex flex-col">
+        <Label
+          for="opening_stock_input"
+          class="mb-1 text-sm leading-none text-(--secondary-color)"
+        >
+          Opening Stock
+        </Label>
+        <Input
+          id="opening_stock_input"
+          name="opening_stock_amount"
+          type="number"
+          placeholder="Opening stock"
+          variant="default_input"
+        />
+      </div>
 
-       <div class="grid w-full grid-cols-[repeat(auto-fit,minmax(min(100%,18rem),1fr))] gap-4 px-2 py-4">            <div class="flex flex-col">
-                <Label for="unit_purchase_price" class="mb-1 text-sm leading-none text-(--secondary-color)">
-                    Unit purchase price
-                </Label>
-                <Input
-                    id="unit_purchase_price_input"
-                    name="unit_purchase_price"
-                    type="number"
-                    placeholder="Unit purchase price"
-                    
-                    variant="default_input"
-                    
-                />
-            </div>
-
-            <div class="flex flex-col">
-                 <Label for="unit_sales_price" class="mb-1 text-sm leading-none text-(--secondary-color)">
-                    Unit sales price
-                </Label>
-                <Input
-                    id="unit_sales_price_input"
-                    name="unit_sales_price"
-                    type="number"
-                    placeholder="Unit sales price"
-                    variant="default_input"
-                    
-                />
-            </div>
-        </div>
-
-        <div class="flex flex-col">
-            <Label for="unit_name_input" class="mb-1 text-sm leading-none text-(--secondary-color)">
-               Unit name
-            </Label>
-            <Input
-                id="unit_name_input"
-                name="unit_name"
-                type="text"
-                placeholder="Unit name"
-                variant="default_input"
-            />
-        </div>
-
-        <div class="flex flex-col">
-            <Label for="password_input" class="mb-1 text-sm leading-none text-(--secondary-color)">
-                Upload product image
-            </Label>
-            <Dropzone
-                class="mb-5 h-[100px] border-2 border-(--tertiary-color) md:h-[200px]"
-            />
-        </div>
+      <div class="flex flex-col">
+        <Label
+          for="current_stock_input"
+          class="mb-1 text-sm leading-none text-(--secondary-color)"
+        >
+          Current Stock
+        </Label>
+        <Input
+          id="current_stock_input"
+          name="current_stock_amount"
+          type="number"
+          placeholder="Current stock"
+          variant="default_input"
+        />
+      </div>
     </div>
 
-    <SubmitButton variant="submit_button">
-        Update Product
-    </SubmitButton>
+    <div class="flex flex-col">
+      <Label
+        for="minimum_stock_input"
+        class="mb-1 text-sm leading-none text-(--secondary-color)"
+      >
+        Minimum Stock
+      </Label>
+      <Input
+        id="minimum_stock_input"
+        name="minimum_stock_amount"
+        type="number"
+        placeholder="Minimum stock"
+        variant="default_input"
+      />
+    </div>
+
+    <div class="grid w-full grid-cols-1 gap-4 md:grid-cols-2">
+      <div class="flex flex-col">
+        <Label
+          for="product_purchase_price_input"
+          class="mb-1 text-sm leading-none text-(--secondary-color)"
+        >
+          Product Purchase Price
+        </Label>
+        <Input
+          id="product_purchase_price_input"
+          name="product_purchase_price"
+          type="number"
+          placeholder="Product purchase price"
+          variant="default_input"
+        />
+      </div>
+
+      <div class="flex flex-col">
+        <Label
+          for="product_sales_price_input"
+          class="mb-1 text-sm leading-none text-(--secondary-color)"
+        >
+          Product Sales Price
+        </Label>
+        <Input
+          id="product_sales_price_input"
+          name="product_sales_price"
+          type="number"
+          placeholder="Product sales price"
+          variant="default_input"
+        />
+      </div>
+    </div>
+
+    <div class="flex flex-col">
+      <Label
+        for="product_name_input"
+        class="mb-1 text-sm leading-none text-(--secondary-color)"
+      >
+        Product name
+      </Label>
+      <Input
+        id="product_name_input"
+        name="product_item_name"
+        type="text"
+        placeholder="Product name"
+        variant="default_input"
+      />
+    </div>
+
+    <div class="flex flex-col">
+      <Label
+        for="product_image_input"
+        class="mb-1 text-sm leading-none text-(--secondary-color)"
+      >
+        Upload Product Image
+      </Label>
+      <Dropzone
+        class="mb-5 h-[100px] border-2 border-(--tertiary-color) md:h-[200px]"
+        name="product_image"
+      />
+    </div>
+  </div>
+
+  <SubmitButton variant="submit_button">Update Product</SubmitButton>
 </form>
 
 <script>
-  const editProductStockForm = document.querySelector<HTMLFormElement>('.update-product-stock-form')
-  const editProductStockButton = document.querySelector<HTMLButtonElement>('#edit_product_stock_button')
+  import {
+    validateProductOpeningStockAmountInput,
+    validateProductCurrentStockAmountInput,
+    validateProductMinimumStockAmountInput,
+    validateProductPurchasePriceInput,
+    validateProductSalesPriceInput,
+    validateProductNameInput,
+    validateImageInput,
+  } from "@/lib/utils/validators/user_input_validators"
 
-  const openingStockAmountInput = editProductStockForm?.querySelector<HTMLInputElement>('#opening_stock_amount_input')
-  const unitPurchasePriceInput = editProductStockForm?.querySelector<HTMLInputElement>('#unit_purchase_price_input')
-  const unitSalesPriceInput = editProductStockForm?.querySelector<HTMLInputElement>('#unit_sales_price_input')
-  const unitNameInput = editProductStockForm?.querySelector<HTMLInputElement>('#unit_name_input')
+  import { toast } from "../starwind/toast"
 
-  editProductStockButton?.addEventListener('click', populateEditProductForm)
+  const updateProductStockForm = document.querySelector<HTMLFormElement>(
+    ".update-product-stock-form",
+  )
 
-  function populateEditProductForm(e: MouseEvent)
-  {
-    if(!editProductStockButton || !editProductStockForm)
-    {
+  const updateProductStockDialog = document.querySelector<HTMLDialogElement>(
+    "#update_product_stock_dialog",
+  )
+
+  const updateProductStockButton = document.querySelector<HTMLButtonElement>(
+    "#edit_product_stock_button",
+  )
+
+  const currentStockInput =
+    updateProductStockForm?.querySelector<HTMLInputElement>(
+      "#current_stock_input",
+    )
+
+  const openingStockInput =
+    updateProductStockForm?.querySelector<HTMLInputElement>(
+      "#opening_stock_input",
+    )
+
+  const minimumStockInput =
+    updateProductStockForm?.querySelector<HTMLInputElement>(
+      "#minimum_stock_input",
+    )
+
+  const productPurchasePriceInput =
+    updateProductStockForm?.querySelector<HTMLInputElement>(
+      "#product_purchase_price_input",
+    )
+
+  const productSalesPriceInput =
+    updateProductStockForm?.querySelector<HTMLInputElement>(
+      "#product_sales_price_input",
+    )
+
+  const productNameInput =
+    updateProductStockForm?.querySelector<HTMLInputElement>(
+      "#product_name_input",
+    )
+
+  const productIdInput =
+    updateProductStockForm?.querySelector<HTMLInputElement>("#product_id_input")
+
+  updateProductStockButton?.addEventListener(
+    "click",
+    populateUpdateProductStockForm,
+  )
+
+  function populateUpdateProductStockForm() {
+    if (!updateProductStockButton || !updateProductStockForm) {
       return
     }
 
-    if(editProductStockForm)
-    {
-      editProductStockForm.id = editProductStockButton.dataset.productId
+    if (productIdInput) {
+      productIdInput.value = updateProductStockButton.dataset.productId ?? ""
     }
 
-    if(openingStockAmountInput)
-    {
-      openingStockAmountInput.value = editProductStockButton.dataset.openingStock ?? ''
+    if (currentStockInput) {
+      currentStockInput.value =
+        updateProductStockButton.dataset.currentStock ?? ""
     }
 
-    if(unitPurchasePriceInput)
-    {
-      unitPurchasePriceInput.value = editProductStockButton.dataset.unitPurchasePrice ?? ''
+    if (openingStockInput) {
+      openingStockInput.value =
+        updateProductStockButton.dataset.openingStock ?? ""
     }
 
-    if(unitSalesPriceInput)
-    {
-      unitSalesPriceInput.value = editProductStockButton.dataset.unitSalesPrice ?? ''
+    if (minimumStockInput) {
+      minimumStockInput.value =
+        updateProductStockButton.dataset.minimumStock ?? ""
     }
 
-    if(unitNameInput)
-    {
-      unitNameInput.value = editProductStockButton.dataset.unitName ?? ''
+    if (productPurchasePriceInput) {
+      productPurchasePriceInput.value =
+        updateProductStockButton.dataset.productPurchasePrice ?? ""
     }
+
+    if (productSalesPriceInput) {
+      productSalesPriceInput.value =
+        updateProductStockButton.dataset.productSalesPrice ?? ""
+    }
+
+    if (productNameInput) {
+      productNameInput.value =
+        updateProductStockButton.dataset.productItemName ?? ""
+    }
+  }
+
+  updateProductStockForm?.addEventListener("submit", (e) => updateProduct(e))
+
+  async function updateProduct(e: SubmitEvent) {
+    e.preventDefault()
+
+    if (!updateProductStockForm) {
+      return
+    }
+
+    const formData = new FormData(updateProductStockForm)
+
+    const openingStockAmount =
+      formData.get("opening_stock_amount")?.toString() ?? ""
+
+    const currentStockAmount =
+      formData.get("current_stock_amount")?.toString() ?? ""
+
+    const minimumStockAmount =
+      formData.get("minimum_stock_amount")?.toString() ?? ""
+
+    const productPurchasePrice =
+      formData.get("product_purchase_price")?.toString() ?? ""
+
+    const productSalesPrice =
+      formData.get("product_sales_price")?.toString() ?? ""
+
+    const productName = formData.get("product_item_name")?.toString() ?? ""
+
+    const productImage = formData.get("product_image") as File | null
+
+    // VALIDATE INPUTS //
+    const isOpeningStockAmountValid =
+      validateProductOpeningStockAmountInput(openingStockAmount)
+
+    if (!isOpeningStockAmountValid) {
+      return
+    }
+
+    const isCurrentStockAmountValid =
+      validateProductCurrentStockAmountInput(currentStockAmount)
+
+    if (!isCurrentStockAmountValid) {
+      return
+    }
+
+    const isMinimumStockAmountValid =
+      validateProductMinimumStockAmountInput(minimumStockAmount)
+
+    if (!isMinimumStockAmountValid) {
+      return
+    }
+
+    const isProductPurchasePriceValid =
+      validateProductPurchasePriceInput(productPurchasePrice)
+
+    if (!isProductPurchasePriceValid) {
+      return
+    }
+
+    const isProductSalesPriceValid =
+      validateProductSalesPriceInput(productSalesPrice)
+
+    const isProductNameValid = validateProductNameInput(productName)
+
+    if (!isProductNameValid) {
+      return
+    }
+
+    if (!isProductSalesPriceValid) {
+      return
+    }
+
+    if (productImage && productImage.size > 0) {
+      const isProductImageValid = validateImageInput(productImage)
+
+      if (!isProductImageValid) {
+        return
+      }
+    }
+
+    // SEND DATA TO ENDPOINT //
+    const result = await fetch("/apis/products/api-update-product", {
+      method: "PATCH",
+      body: formData,
+    })
+
+    const response = await result.json()
+
+    if (!result.ok) {
+      toast({
+        variant: "error",
+        title: "Error!",
+        description: response.error,
+        duration: 3000,
+      })
+
+      return
+    }
+
+    // UPDATE PRODUCT STOCK OVERVIEW CARDS //
+    const updatedStockValues = {
+      opening_stock: response.product.opening_stock,
+      current_stock: response.product.current_stock,
+      minimum_stock: response.product.minimum_stock,
+      product_purchase_price: response.product.product_purchase_price,
+      product_sales_price: response.product.product_sales_price,
+      amount_sold: response.product.amount_sold,
+      earnings: response.product.earnings,
+    }
+
+    Object.entries(updatedStockValues).forEach(([id, value]) => {
+      const stockCardValue = document.getElementById(id)
+
+      if (stockCardValue) {
+        stockCardValue.textContent = String(value)
+      }
+    })
+
+    // UPDATE PRODUCT EDIT BUTTON DATA //
+    if (updateProductStockButton) {
+      updateProductStockButton.dataset.openingStock = String(
+        response.product.opening_stock,
+      )
+
+      updateProductStockButton.dataset.currentStock = String(
+        response.product.current_stock,
+      )
+
+      updateProductStockButton.dataset.minimumStock = String(
+        response.product.minimum_stock,
+      )
+
+      updateProductStockButton.dataset.productPurchasePrice = String(
+        response.product.product_purchase_price,
+      )
+
+      updateProductStockButton.dataset.productSalesPrice = String(
+        response.product.product_sales_price,
+      )
+    }
+
+    toast({
+      variant: "success",
+      title: "Success!",
+      description: "Product successfully updated",
+      duration: 3000,
+    })
+
+    updateProductStockForm?.reset()
+    updateProductStockDialog?.dispatchEvent(new CustomEvent("dialog:close"))
   }
 </script>

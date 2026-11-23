@@ -1,17 +1,17 @@
 ---
 import {
-    Dialog,
-    DialogContent,
-    DialogHeader,
-    DialogTitle,
-    DialogDescription
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
 } from "@/components/starwind/dialog"
 
 import UpdateProductStockForm from "../forms/UpdateProductStockForm.astro"
 import DialogCloseXButton from "../buttons/DialogCloseXButton.astro"
 ---
 
-<Dialog id="edit_product_stock_dialog">
+<Dialog id="update_product_stock_dialog">
   <DialogContent variant="default">
     <DialogCloseXButton variant="close_x_button" />
     <UpdateProductStockForm />
@@ -19,18 +19,21 @@ import DialogCloseXButton from "../buttons/DialogCloseXButton.astro"
 </Dialog>
 
 <script>
-  const editProductStockButton = document.querySelector<HTMLButtonElement>('#edit_product_stock_button')
-  const productNameHeading = document.querySelector<HTMLSpanElement>('[data-product-heading]')
+  const editProductStockButton = document.querySelector<HTMLButtonElement>(
+    "#edit_product_stock_button",
+  )
+  const productNameHeading = document.querySelector<HTMLSpanElement>(
+    "[data-product-heading]",
+  )
 
-  editProductStockButton?.addEventListener('click', populateUpdateStockDialog)
+  editProductStockButton?.addEventListener("click", populateUpdateStockDialog)
 
-  function populateUpdateStockDialog(e: MouseEvent)
-  {
-    if(!editProductStockButton || !productNameHeading)
-    {
+  function populateUpdateStockDialog(e: MouseEvent) {
+    if (!editProductStockButton || !productNameHeading) {
       return
     }
 
-    productNameHeading.textContent = editProductStockButton.dataset.productItemName ?? ''
+    productNameHeading.textContent =
+      editProductStockButton.dataset.productItemName ?? ""
   }
 </script>

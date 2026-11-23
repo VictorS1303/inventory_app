@@ -38,12 +38,15 @@ CREATE TABLE IF NOT EXISTS STOCK
     product_id UUID NOT NULL UNIQUE REFERENCES PRODUCTS(id),
 
     opening_stock INTEGER NOT NULL DEFAULT 0 CHECK (opening_stock >= 0),
-    closing_stock INTEGER NOT NULL DEFAULT 0 CHECK (closing_stock >= 0),
+    current_stock INTEGER NOT NULL DEFAULT 0 CHECK (current_stock >= 0),
 
     minimum_stock INTEGER NOT NULL DEFAULT 0 CHECK (minimum_stock >= 0),
 
-    unit_purchase_price NUMERIC(10, 2) NOT NULL DEFAULT 0 CHECK (unit_purchase_price >= 0),
-    unit_sales_price NUMERIC(10, 2) NOT NULL DEFAULT 0 CHECK (unit_sales_price >= 0),
+    product_purchase_price NUMERIC(10, 2) NOT NULL DEFAULT 0
+        CHECK (product_purchase_price >= 0),
+
+    product_sales_price NUMERIC(10, 2) NOT NULL DEFAULT 0
+        CHECK (product_sales_price >= 0),
 
     amount_sold INTEGER NOT NULL DEFAULT 0 CHECK (amount_sold >= 0),
 

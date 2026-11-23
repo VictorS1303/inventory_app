@@ -1,43 +1,43 @@
 ---
-import GlobalBackButton from '@/components/buttons/GlobalBackButton.astro'
-import Heading from '@/components/headings/Heading.astro'
-import Button from '@/components/starwind/button/Button.astro'
-import ProductStockPageLayout from '@/layouts/ProductStockPageLayout.astro'
-import { getProducts } from '@/types/database/queries/queries'
-import { productStockCards } from '@/lib/utils/product_stock_cards/product_stock_cards'
-import ProductStockCardsContainer from '@/components/containers/ProductStockCardsContainer.astro'
-import EditProductStockDialog from '@/components/dialogs/EditProductStockDialog.astro'
+import GlobalBackButton from "@/components/buttons/GlobalBackButton.astro"
+import Heading from "@/components/headings/Heading.astro"
+import Button from "@/components/starwind/button/Button.astro"
+import ProductStockPageLayout from "@/layouts/ProductStockPageLayout.astro"
+import { getProducts } from "@/types/database/queries/queries"
+import { productStockCards } from "@/lib/utils/product_stock_cards/product_stock_cards"
+import ProductStockCardsContainer from "@/components/containers/ProductStockCardsContainer.astro"
+import EditProductStockDialog from "@/components/dialogs/EditProductStockDialog.astro"
 
-import {
-    DialogTrigger
-} from "@/components/starwind/dialog"
+import { DialogTrigger } from "@/components/starwind/dialog"
 
-import DeleteProductDialog from '@/components/dialogs/DeleteProductDialog.astro'
-
+import DeleteProductDialog from "@/components/dialogs/DeleteProductDialog.astro"
 
 const { category, slug } = Astro.params
 const products = await getProducts()
 
-const product = products.find((product) =>
-{
-    return product.product_category?.toLowerCase() === category?.toLowerCase() &&
-        product.slug === slug
+const product = products.find((product) => {
+  return (
+    product.product_category?.toLowerCase() === category?.toLowerCase() &&
+    product.slug === slug
+  )
 })
 
 const cards = product?.stock
-    ? productStockCards.map((card) => ({
-        ...card,
-        value: product.stock[card.id]
+  ? productStockCards.map((card) => ({
+      ...card,
+      value: product.stock[card.id],
     }))
-    : []
+  : []
 
-console.log('Product: ', product)
+console.log("Product: ", product)
 ---
-
 
 <ProductStockPageLayout title={product?.product_item_name}>
   <div class="flex items-center gap-3 w-full" slot="head">
-    <img src={product?.product_item_image} class="rounded-full h-[65px] w-[65px] object-cover" />
+    <img
+      src={product?.product_item_image}
+      class="rounded-full h-[65px] w-[65px] object-cover"
+    />
 
     <div class="flex-1">
       <Heading as="h3" size="xl" variant="product_stock_page_heading">
@@ -46,17 +46,20 @@ console.log('Product: ', product)
 
       <div class="flex items-center justify-between w-full">
         <div class="product-action-buttons-container flex items-center gap-3">
-          <DialogTrigger targetId="edit_product_stock_dialog" asChild>
+          <DialogTrigger targetId="update_product_stock_dialog" asChild>
             <Button
-              size="edit_button_sm" variant="edit_button"
+              size="edit_button_sm"
+              variant="edit_button"
               id="edit_product_stock_button"
               data-product-id={product?.id}
               data-product-item-name={product?.product_item_name}
+              data-current-stock={product?.stock?.current_stock}
               data-opening-stock={product?.stock?.opening_stock}
               data-minimum-stock={product?.stock?.minimum_stock}
-              data-unit-purchase-price={product?.stock?.unit_purchase_price}
-              data-unit-sales-price={product?.stock?.unit_sales_price}
-              data-unit-name={product?.product_item_name}
+              data-product-purchase-price={
+                product?.stock?.product_purchase_price
+              }
+              data-product-sales-price={product?.stock?.product_sales_price}
               data-current-product-item-name={product?.product_item_name}
             >
               {`Edit ${product?.product_item_name?.toLowerCase()}`}

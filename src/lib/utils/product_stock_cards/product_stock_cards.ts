@@ -1,8 +1,9 @@
+
 import type { ProductStock } from '@/types/database/products.ts'
 
 export type ProductStockCardConfig =
 {
-    id: keyof ProductStock
+    id: keyof ProductStock | 'earnings'
     stock_card_title: string
     value: number | string
 }
@@ -24,13 +25,13 @@ export const productStockCards: ProductStockCardConfig[] = [
         value: '100',
     },
     {
-        id: 'unit_purchase_price',
-        stock_card_title: 'Unit purchase price',
+        id: 'product_purchase_price',
+        stock_card_title: 'Product purchase price',
         value: '100',
     },
     {
-        id: 'unit_sales_price',
-        stock_card_title: 'Unit sales price',
+        id: 'product_sales_price',
+        stock_card_title: 'Product sales price',
         value: '100',
     },
     {

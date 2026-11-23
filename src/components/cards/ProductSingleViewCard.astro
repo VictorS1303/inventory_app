@@ -2,7 +2,15 @@
 import { Card } from "@/components/starwind/card"
 import type { ProductSingleViewCard as ProductSingleViewCardProps } from "@/lib/types/ui/cards/cards"
 
-const { opening_stock_amount, closing_stock_amount, amount_sold, earnings, unit_purchase_price, unit_sales_price, ...rest } = Astro.props as ProductSingleViewCardProps
+const {
+  opening_stock_amount,
+  closing_stock_amount,
+  amount_sold,
+  earnings,
+  product_purchase_price,
+  product_sales_price,
+  ...rest
+} = Astro.props as ProductSingleViewCardProps
 ---
 
 <!-- 
@@ -15,13 +23,12 @@ const { opening_stock_amount, closing_stock_amount, amount_sold, earnings, unit_
       >
 -->
 
-
 <Card
   class={`relative bg-(--primary-color) shadow-md h-[190px] w-[320px]`}
   id={id}
   {...rest}
 >
-   <div class="absolute top-[16px] left-[16px] z-[1000] text-(--tertiary-color)">
+  <div class="absolute top-[16px] left-[16px] z-[1000] text-(--tertiary-color)">
     <slot name="icon" />
   </div>
 

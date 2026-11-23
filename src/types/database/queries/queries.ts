@@ -1,7 +1,13 @@
+
 import { pool } from "@/lib/database"
-import type { Product, ProductWithStock } from '@/types/database/products'
+import type { Product, ProductWithStock, UpdateProduct } from '@/types/database/products'
 import { slugConverter } from '@/lib/utils/converters/slug_converter'
 import type { ProductCategory } from "../product_categories"
+import type { ProductWithPricing } from "@/lib/types/database/products"
+import type { UpdateProductStockAndPricing } from "@/lib/types/apis/stocks/requests"
+import type { PoolClient } from 'pg'
+import { calculateEarnings } from '@/lib/utils/calculators/earnings_calculator'
+import type { RegisterSaleResponse } from "@/types/apis/stocks/requests"
 
 // PRODUCTS //
 export const getProducts = async (): Promise<ProductWithStock[]> =>
@@ -16,10 +22,10 @@ export const getProducts = async (): Promise<ProductWithStock[]> =>
                 product_category.product_category_name AS product_category,
                 stock.id AS stock_id,
                 stock.opening_stock,
-                stock.closing_stock,
+                stock.current_stock,
                 stock.minimum_stock,
-                stock.unit_purchase_price,
-                stock.unit_sales_price,
+                stock.product_purchase_price,
+                stock.product_sales_price,
                 stock.amount_sold
 
             FROM products product
@@ -40,17 +46,21 @@ export const getProducts = async (): Promise<ProductWithStock[]> =>
             product_item_name: row.product_item_name,
             slug: slugConverter(row.product_item_name),
             product_category: row.product_category,
-            product_type: row.product_category,
 
             stock: row.stock_id ? {
                 id: row.stock_id,
                 product_id: row.id,
                 opening_stock: row.opening_stock,
-                closing_stock: row.closing_stock,
+                current_stock: row.current_stock,
                 minimum_stock: row.minimum_stock,
-                unit_purchase_price: Number(row.unit_purchase_price),
-                unit_sales_price: Number(row.unit_sales_price),
-                amount_sold: row.amount_sold
+                product_purchase_price: Number(row.product_purchase_price),
+                product_sales_price: Number(row.product_sales_price),
+                amount_sold: row.amount_sold,
+                earnings: calculateEarnings({
+                    productPurchasePrice: Number(row.product_purchase_price),
+                    productSalesPrice: Number(row.product_sales_price),
+                    amountSold: Number(row.amount_sold),
+                })
             } : null
         }
     })
@@ -79,4 +89,174 @@ export const getProductCategories = async (): Promise<ProductCategory[]> =>
     )
 
     return categoriesResult.rows
+}
+
+export const updateProductById = async(
+    client: PoolClient,
+    id: string,
+    productData: UpdateProduct,
+    productStockAndPricing: UpdateProductStockAndPricing
+): Promise<ProductWithPricing | null> =>
+{
+    try
+    {
+        await client.query('BEGIN')
+
+        // UPDATE PRODUCT DATA //
+        const fieldsToBeUpdated = Object.keys(productData)
+
+        const fieldsToBeUpdatedValues = Object.values(productData)
+
+        const setClause = fieldsToBeUpdated.map((fieldToBeUpdated, index) =>
+        {
+            return `"${fieldToBeUpdated}" = $${index + 1}`
+        })
+        .join(', ')
+
+        const singleProductResult = await client.query(
+            `
+                UPDATE products
+                SET ${setClause}
+                WHERE id = $${fieldsToBeUpdated.length + 1}
+                RETURNING *
+            `,
+            [...fieldsToBeUpdatedValues, id]
+        )
+
+        if(singleProductResult.rows.length === 0)
+        {
+            await client.query('ROLLBACK')
+            return null
+        }
+
+        // UPDATE PRODUCT STOCK AND PRICING //
+        const updatedStockResult = await client.query(
+            `
+                UPDATE stock
+                SET
+                    opening_stock = $1,
+                    current_stock = $2,
+                    minimum_stock = $3,
+                    product_purchase_price = $4,
+                    product_sales_price = $5,
+                    updated_at = CURRENT_TIMESTAMP
+                WHERE product_id = $6
+                RETURNING *
+            `,
+            [
+                productStockAndPricing.opening_stock_amount,
+                productStockAndPricing.current_stock_amount,
+                productStockAndPricing.minimum_stock_amount,
+                productStockAndPricing.product_purchase_price,
+                productStockAndPricing.product_sales_price,
+                id
+            ]
+        )
+
+        if(updatedStockResult.rows.length === 0)
+        {
+            throw new Error('Stock record not found for product')
+        }
+
+        // GET UPDATED PRODUCT WITH PRICING //
+        const updatedProductResult = await client.query(
+            `
+                SELECT
+                    products.*,
+                    stock.id AS stock_id,
+                    stock.opening_stock,
+                    stock.current_stock,
+                    stock.minimum_stock,
+                    stock.product_purchase_price,
+                    stock.product_sales_price,
+                    stock.amount_sold
+                FROM products
+                INNER JOIN stock
+                    ON stock.product_id = products.id
+                WHERE products.id = $1
+            `,
+            [id]
+        )
+
+        const updatedProduct = updatedProductResult.rows[0] ?? null
+
+        await client.query('COMMIT')
+
+        if(!updatedProduct)
+        {
+            return null
+        }
+
+        return {
+            ...updatedProduct,
+            product_purchase_price: Number(updatedProduct.product_purchase_price),
+            product_sales_price: Number(updatedProduct.product_sales_price),
+            earnings: calculateEarnings({
+                productPurchasePrice: Number(updatedProduct.product_purchase_price),
+                productSalesPrice: Number(updatedProduct.product_sales_price),
+                amountSold: Number(updatedProduct.amount_sold),
+            })
+        }
+    }
+    catch (error)
+    {
+        try
+        {
+            await client.query('ROLLBACK')
+        }
+        catch (rollbackError)
+        {
+            console.error('Failed to rollback product update:', rollbackError)
+        }
+
+        throw error
+    }
+}
+
+
+export const registerSale = async (
+    client: PoolClient,
+    productId: string,
+    quantitySold: number
+): Promise<RegisterSaleResponse | null> =>
+{
+    const result = await client.query(
+        `
+            UPDATE stock
+            SET
+                current_stock = current_stock - $1,
+                amount_sold = amount_sold + $1,
+                updated_at = CURRENT_TIMESTAMP
+            WHERE product_id = $2
+                AND current_stock >= $1
+            RETURNING *
+        `,
+        [
+            quantitySold,
+            productId
+        ]
+    )
+
+    if (result.rows.length === 0)
+    {
+        return null
+    }
+
+    const updatedStock = result.rows[0]
+
+    return {
+        id: updatedStock.id,
+        product_id: updatedStock.product_id,
+        opening_stock: updatedStock.opening_stock,
+        current_stock: updatedStock.current_stock,
+        minimum_stock: updatedStock.minimum_stock,
+        product_purchase_price: Number(updatedStock.product_purchase_price),
+        product_sales_price: Number(updatedStock.product_sales_price),
+        amount_sold: updatedStock.amount_sold,
+        earnings: calculateEarnings({
+            productPurchasePrice: Number(updatedStock.product_purchase_price),
+            productSalesPrice: Number(updatedStock.product_sales_price),
+            amountSold: Number(updatedStock.amount_sold),
+        })
+    }
 }

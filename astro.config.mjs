@@ -1,3 +1,4 @@
+
 // @ts-check
 import { defineConfig } from 'astro/config'
 import node from "@astrojs/node"
@@ -13,6 +14,12 @@ export default defineConfig({
   }),
 
   vite: {
-    plugins: [tailwindcss()]
+    plugins: [tailwindcss()],
+
+    server: {
+      watch: {
+        usePolling: true
+      }
+    }
   }
 })

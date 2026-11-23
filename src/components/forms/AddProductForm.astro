@@ -1,246 +1,267 @@
 ---
-import { Input } from '@/components/starwind/input'
-import { Dropzone } from '@/components/starwind/dropzone'
-import Label from '../starwind/label'
-import SubmitButton from '@/components/buttons/SubmitButton.astro'
-import ProductCategoriesFilter from '@/components/filters/ProductCategoriesFilter.astro'
+import { Input } from "@/components/starwind/input"
+import { Dropzone } from "@/components/starwind/dropzone"
+import Label from "../starwind/label"
+import SubmitButton from "@/components/buttons/SubmitButton.astro"
+import ProductCategoriesFilter from "@/components/filters/ProductCategoriesFilter.astro"
 
-import type { AddProductForm as AddProductFormProps } from '@/types/ui/forms/forms'
-import Heading from '../headings/Heading.astro'
-import CharacterCounter from '../counters/CharacterCounter.astro'
-import { PRODUCT_NAME_MAX_LENGTH } from '@/lib/utils/validators/regex_validators'
+import type { AddProductForm as AddProductFormProps } from "@/types/ui/forms/forms"
+import Heading from "../headings/Heading.astro"
+import CharacterCounter from "../counters/CharacterCounter.astro"
+import { PRODUCT_NAME_MAX_LENGTH } from "@/lib/utils/validators/regex_validators"
 
-
-const { id, class: className, productCategories, ...rest } = Astro.props as AddProductFormProps
+const {
+  id,
+  class: className,
+  productCategories,
+  ...rest
+} = Astro.props as AddProductFormProps
 ---
 
 <form
-    id={id}
-    class={`add-product-form flex h-full w-full flex-1 flex-col ${className ?? ""}`}
-    {...rest}
-    novalidate
-    autocomplete="off"
-    method="POST"
-    enctype="multipart/form-data"
+  id={id}
+  class={`add-product-form flex h-full w-full flex-1 flex-col ${className ?? ""}`}
+  {...rest}
+  novalidate
+  autocomplete="off"
+  method="POST"
+  enctype="multipart/form-data"
 >
-    <Heading variant="form_heading" size="2xl" as="h4">
-        Add Product
-    </Heading>
+  <Heading variant="form_heading" size="2xl" as="h4">
+    Add Product
+  </Heading>
 
-    <div class="inputs-wrapper mt-4 flex w-full flex-col gap-4">
+  <div class="inputs-wrapper mt-4 flex w-full flex-col gap-4">
+    <!-- Product name -->
+    <div class="flex flex-col">
+      <div class="mb-1 flex items-center justify-between gap-2">
+        <Label
+          for="product_name_input"
+          class="mb-1 text-sm leading-none text-(--secondary-color)"
+        >
+          Product name
+        </Label>
+        <CharacterCounter
+          targetInputId="product_name_input"
+          maxLength={PRODUCT_NAME_MAX_LENGTH}
+          class="text-xs leading-none"
+        />
+      </div>
 
-        <!-- Product name -->
-        <div class="flex flex-col">
-            <div class="mb-1 flex items-center justify-between gap-2">
-              <Label for="product_name_input" class="mb-1 text-sm leading-none text-(--secondary-color)">
-                Product name
-              </Label>
-              <CharacterCounter
-                targetInputId="product_name_input"
-                maxLength={PRODUCT_NAME_MAX_LENGTH}
-                class="text-xs leading-none"
-              />
-            </div>
-
-            <Input
-                id="product_name_input"
-                name="product_item_name"
-                type="text"
-                placeholder="Product name"
-                variant="default_input"
-                required
-            />
-        </div>
-
-        <!-- Product category -->
-        <div class="flex flex-col">
-            <Label for="product_category_input" class="mb-1 text-sm leading-none text-(--secondary-color)">
-                Product category
-            </Label>
-            <ProductCategoriesFilter
-                productCategories={productCategories}
-                inputId="product_category_input"
-                class="w-full"
-            />
-        </div>
-
-        <!-- Opening stock -->
-        <div class="flex flex-col">
-            <Label for="opening_stock_amount_input" class="mb-1 text-sm leading-none text-(--secondary-color)">
-                Opening stock amount
-            </Label>
-            <Input
-                id="opening_stock_amount_input"
-                name="opening_stock_amount"
-                type="number"
-                placeholder="Opening stock amount"
-                variant="default_input"
-                min="1"
-                step="1"
-                required
-            />
-        </div>
-
-        <!-- Product prices -->
-       <div class="grid w-full grid-cols-[repeat(auto-fit,minmax(min(100%,18rem),1fr))] gap-4 px-2 py-4">            <div class="flex flex-col">
-                <Label for="unit_purchase_price_input" class="mb-1 text-sm leading-none text-(--secondary-color)">
-                    Unit purchase price
-                </Label>
-                <Input
-                    id="unit_purchase_price_input"
-                    name="unit_purchase_price"
-                    type="number"
-                    placeholder="Unit purchase price"
-                    min="0.01"
-                    step="0.01"
-                    variant="default_input"
-                    required
-                />
-            </div>
-
-            <div class="flex flex-col">
-                <Label for="unit_sales_price_input" class="mb-1 text-sm leading-none text-(--secondary-color)">
-                    Unit sales price
-                </Label>
-                <Input
-                    id="unit_sales_price_input"
-                    name="unit_sales_price"
-                    type="number"
-                    placeholder="Unit sales price"
-                    min="0.01"
-                    step="0.01"
-                    variant="default_input"
-                    required
-                />
-            </div>
-        </div>
-
-        <!-- Product image -->
-        <div class="flex flex-col">
-            <Label for="product_image_input" class="mb-1 text-sm leading-none text-(--secondary-color)">
-                Upload product image
-            </Label>
-            <Dropzone
-                class="mb-5 h-[100px] border-2 border-(--tertiary-color) md:h-[200px]"
-                name="product_image"
-            />
-        </div>
-
+      <Input
+        id="product_name_input"
+        name="product_item_name"
+        type="text"
+        placeholder="Product name"
+        variant="default_input"
+        required
+      />
     </div>
 
-    <SubmitButton id="submit_product_button" variant="submit_button">
-        Add Product
-    </SubmitButton>
+    <!-- Product category -->
+    <div class="flex flex-col">
+      <Label
+        for="product_category_input"
+        class="mb-1 text-sm leading-none text-(--secondary-color)"
+      >
+        Product category
+      </Label>
+      <ProductCategoriesFilter
+        productCategories={productCategories}
+        inputId="product_category_input"
+        class="w-full"
+      />
+    </div>
+
+    <!-- Opening stock -->
+    <div class="flex flex-col">
+      <Label
+        for="opening_stock_amount_input"
+        class="mb-1 text-sm leading-none text-(--secondary-color)"
+      >
+        Opening stock amount
+      </Label>
+      <Input
+        id="opening_stock_amount_input"
+        name="opening_stock_amount"
+        type="number"
+        placeholder="Opening stock amount"
+        variant="default_input"
+        min="1"
+        step="1"
+        required
+      />
+    </div>
+
+    <!-- Product prices -->
+    <div class="grid w-full grid-cols-[repeat(auto-fit,minmax(min(100%,18rem),1fr))] gap-4 px-2 py-4">
+      <div class="flex flex-col">
+        <Label
+          for="unit_purchase_price_input"
+          class="mb-1 text-sm leading-none text-(--secondary-color)"
+        >
+          Unit purchase price
+        </Label>
+        <Input
+          id="unit_purchase_price_input"
+          name="unit_purchase_price"
+          type="number"
+          placeholder="Unit purchase price"
+          min="0.01"
+          step="0.01"
+          variant="default_input"
+          required
+        />
+      </div>
+
+      <div class="flex flex-col">
+        <Label
+          for="unit_sales_price_input"
+          class="mb-1 text-sm leading-none text-(--secondary-color)"
+        >
+          Unit sales price
+        </Label>
+        <Input
+          id="unit_sales_price_input"
+          name="unit_sales_price"
+          type="number"
+          placeholder="Unit sales price"
+          min="0.01"
+          step="0.01"
+          variant="default_input"
+          required
+        />
+      </div>
+    </div>
+
+    <!-- Product image -->
+    <div class="flex flex-col">
+      <Label
+        for="product_image_input"
+        class="mb-1 text-sm leading-none text-(--secondary-color)"
+      >
+        Upload product image
+      </Label>
+      <Dropzone
+        class="mb-5 h-[100px] border-2 border-(--tertiary-color) md:h-[200px]"
+        name="product_image"
+      />
+    </div>
+  </div>
+
+  <SubmitButton id="submit_product_button" variant="submit_button">
+    Add Product
+  </SubmitButton>
 </form>
 
 <script>
-    import {
+  import {
     validateProductNameInput,
     validateProductCategoryInput,
     validateProductOpeningStockAmountInput,
-    validateUnitPurchasePriceInput,
-    validateUnitSalesPriceInput,
+    validateProductPurchasePriceInput,
+    validateProductSalesPriceInput,
     validateImageInput,
-} from "@/lib/utils/validators/user_input_validators"
+  } from "@/lib/utils/validators/user_input_validators"
 
-import { toast } from "../starwind/toast"
+  import { toast } from "../starwind/toast"
 
-const addProductDialog = document.querySelector<HTMLDialogElement>('#add_product_dialog')
+  const addProductDialog = document.querySelector<HTMLDialogElement>(
+    "#add_product_dialog",
+  )
 
-const addProductForm = document.querySelector<HTMLFormElement>(
-    ".add-product-form",
-)
+  const addProductForm =
+    document.querySelector<HTMLFormElement>(".add-product-form")
 
-addProductForm?.addEventListener('submit', (e) => createProduct(e))
+  addProductForm?.addEventListener("submit", (e) => createProduct(e))
 
-async function createProduct(e: SubmitEvent)
-{
+  async function createProduct(e: SubmitEvent) {
     e.preventDefault()
 
-    if (!addProductForm)
-    {
-        return
+    if (!addProductForm) {
+      return
     }
 
     const formData = new FormData(addProductForm)
 
-    const productNameInput = formData.get('product_item_name')?.toString() ?? ''
-    const productCategoryInput = formData.get('product_category_id')?.toString() ?? ''
-    const openingStockAmountInput = formData.get('opening_stock_amount')?.toString() ?? ''
-    const unitPurchasePriceInput = formData.get('unit_purchase_price')?.toString() ?? ''
-    const unitSalesPriceInput = formData.get('unit_sales_price')?.toString() ?? ''
-    const productImageInput = formData.get('product_image') as File | null
+    const productNameInput = formData.get("product_item_name")?.toString() ?? ""
+    const productCategoryInput =
+      formData.get("product_category_id")?.toString() ?? ""
+    const openingStockAmountInput =
+      formData.get("opening_stock_amount")?.toString() ?? ""
+    const unitPurchasePriceInput =
+      formData.get("unit_purchase_price")?.toString() ?? ""
+    const unitSalesPriceInput =
+      formData.get("unit_sales_price")?.toString() ?? ""
+    const productImageInput = formData.get("product_image") as File | null
 
-    const isProductNameInputLengthValid = validateProductNameInput(productNameInput)
+    const isProductNameInputLengthValid =
+      validateProductNameInput(productNameInput)
 
-    if (!isProductNameInputLengthValid)
-    {
-        return
+    if (!isProductNameInputLengthValid) {
+      return
     }
 
-    const isProductCategoryInputValid = validateProductCategoryInput(productCategoryInput)
+    const isProductCategoryInputValid =
+      validateProductCategoryInput(productCategoryInput)
 
-    if (!isProductCategoryInputValid)
-    {
-        return
+    if (!isProductCategoryInputValid) {
+      return
     }
 
-    const isOpeningStockAmountInputValid = validateProductOpeningStockAmountInput(openingStockAmountInput)
+    const isOpeningStockAmountInputValid =
+      validateProductOpeningStockAmountInput(openingStockAmountInput)
 
-    if (!isOpeningStockAmountInputValid)
-    {
-        return
+    if (!isOpeningStockAmountInputValid) {
+      return
     }
 
-    const isUnitPurchasePriceInputValueValid = validateUnitPurchasePriceInput(unitPurchasePriceInput)
+    const isUnitPurchasePriceInputValueValid =
+      validateProductPurchasePriceInput(unitPurchasePriceInput)
 
-    if (!isUnitPurchasePriceInputValueValid)
-    {
-        return
+    if (!isUnitPurchasePriceInputValueValid) {
+      return
     }
 
-    const isUnitSalesPriceInputValueValid = validateUnitSalesPriceInput(unitSalesPriceInput)
+    const isUnitSalesPriceInputValueValid =
+      validateProductSalesPriceInput(unitSalesPriceInput)
 
-    if (!isUnitSalesPriceInputValueValid)
-    {
-        return
+    if (!isUnitSalesPriceInputValueValid) {
+      return
     }
 
     const isProductImageInputValid = validateImageInput(productImageInput)
-    if (!isProductImageInputValid)
-    {
+    if (!isProductImageInputValid) {
       return
     }
 
     // SEND DATA TO ENDPOINT //
-    const result = await fetch('/apis/products/api-create-product',
-    {
-        method: 'POST',
-        body: formData
+    const result = await fetch("/apis/products/api-create-product", {
+      method: "POST",
+      body: formData,
     })
 
     const response = await result.json()
 
-    if (!result.ok)
-    {
-        toast({
-            variant: "error",
-            title: "Error!",
-            description: response.error,
-            duration: 3000,
-        })
+    if (!result.ok) {
+      toast({
+        variant: "error",
+        title: "Error!",
+        description: response.error,
+        duration: 3000,
+      })
 
-        return
+      return
     }
 
     toast({
-        variant: "success",
-        title: "Success!",
-        description: "Product successfully created",
-        duration: 3000,
+      variant: "success",
+      title: "Success!",
+      description: "Product successfully created",
+      duration: 3000,
     })
 
     addProductForm?.reset()
-    addProductDialog?.dispatchEvent(new CustomEvent('dialog:close'))
-}
+    addProductDialog?.dispatchEvent(new CustomEvent("dialog:close"))
+  }
 </script>

@@ -11,8 +11,12 @@ import {
   validateProductNameRegex,
   validateProductCategoryRegex,
   validateProductOpeningStockAmountRegex,
-  validateUnitPurchasePriceRegex,
-  validateUnitSalesPriceRegex
+  validateProductSalesPriceRegex,
+  validateProductCurrentStockAmountRegex,
+  validateProductMinimumStockAmountRegex,
+  validateProductPurchasePriceRegex,
+  validateSaleQuantityRegex,
+  validateProductAmountSoldRegex
 } from '@/lib/utils/validators/regex_validators'
 
 
@@ -216,10 +220,48 @@ export const validateProductOpeningStockAmountInput = (value: string): boolean =
   return true
 }
 
-// PRODUCT PURCHASE PRICE //
-export const validateUnitPurchasePriceInput = (value: string): boolean =>
+
+// PRODUCT CURRENT STOCK AMOUNT //
+export const validateProductCurrentStockAmountInput = (value: string): boolean =>
 {
-  const productPurchasePrice = validateUnitPurchasePriceRegex(value)
+  const productCurrentStockAmountError = validateProductCurrentStockAmountRegex(value)
+
+  if (productCurrentStockAmountError)
+  {
+    toast({
+      title: 'Error on product current stock amount',
+      description: productCurrentStockAmountError,
+      variant: 'error',
+    })
+    return false
+  }
+
+  return true
+}
+
+// PRODUCT CURRENT STOCK AMOUNT //
+export const validateProductMinimumStockAmountInput = (value: string): boolean =>
+{
+  const productMinimumStockAmountError = validateProductMinimumStockAmountRegex(value)
+
+  if (productMinimumStockAmountError)
+  {
+    toast({
+      title: 'Error on product current stock amount',
+      description: productMinimumStockAmountError,
+      variant: 'error',
+    })
+    return false
+  }
+
+  return true
+}
+
+
+// PRODUCT PURCHASE PRICE //
+export const validateProductPurchasePriceInput = (value: string): boolean =>
+{
+  const productPurchasePrice = validateProductPurchasePriceRegex(value)
 
   if (productPurchasePrice)
   {
@@ -235,15 +277,34 @@ export const validateUnitPurchasePriceInput = (value: string): boolean =>
 }
 
 // PRODUCT SALES PRICE //
-export const validateUnitSalesPriceInput = (value: string): boolean =>
+export const validateProductSalesPriceInput = (value: string): boolean =>
 {
-  const productSalesPriceError = validateUnitSalesPriceRegex(value)
+  const productSalesPriceError = validateProductSalesPriceRegex(value)
 
   if (productSalesPriceError)
   {
     toast({
       title: 'Error on unit sales price',
       description: productSalesPriceError,
+      variant: 'error',
+    })
+    return false
+  }
+
+  return true
+}
+
+
+// AMOUNT SOLD //
+export const validateProductAmountSoldInput = (value: string): boolean =>
+{
+  const productAmountSoldError = validateProductAmountSoldRegex(value)
+
+  if (productAmountSoldError)
+  {
+    toast({
+      title: 'Error on amount sold',
+      description: productAmountSoldError,
       variant: 'error',
     })
     return false

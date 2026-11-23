@@ -1,12 +1,14 @@
+
 import type { Stock } from './types'
 
 // Requests
 export type CreateStockRequest =
 {
     opening_stock_amount: number
-    closing_stock_amount: number
-    unit_purchase_price: number
-    unit_sales_price: number
+    current_stock_amount: number
+    minimum_stock_amount: number
+    product_purchase_price: number
+    product_sales_price: number
 }
 
 type UpdateBase =
@@ -19,9 +21,14 @@ export type UpdateOpeningStockAmount = UpdateBase &
     opening_stock_amount: number
 }
 
-export type UpdateClosingStockAmount = UpdateBase &
+export type UpdateCurrentStockAmount = UpdateBase &
 {
-    closing_stock_amount: number
+    current_stock_amount: number
+}
+
+export type UpdateMinimumStockAmount = UpdateBase &
+{
+    minimum_stock_amount: number
 }
 
 export type UpdateAmountSold = UpdateBase &
@@ -34,25 +41,36 @@ export type UpdateEarnings = UpdateBase &
     earnings: number
 }
 
-export type UpdateUnitPurchasePrice = UpdateBase &
+export type UpdateProductPurchasePrice = UpdateBase &
 {
-    unit_purchase_price: number
+    product_purchase_price: number
 }
 
-export type UpdateUnitSalesPrice = UpdateBase &
+export type UpdateProductSalesPrice = UpdateBase &
 {
-    unit_sales_price: number
+    product_sales_price: number
 }
 
 export type UpdateStock = UpdateOpeningStockAmount
-    & Pick<UpdateClosingStockAmount, 'closing_stock_amount'>
-    & Pick<UpdateAmountSold, 'amount_sold'>
-    & Pick<UpdateUnitPurchasePrice, 'unit_purchase_price'>
-    & Pick<UpdateUnitSalesPrice, 'unit_sales_price'>
+    & Pick<UpdateCurrentStockAmount, 'current_stock_amount'>
+    & Pick<UpdateMinimumStockAmount, 'minimum_stock_amount'>
+    & Pick<UpdateProductPurchasePrice, 'product_purchase_price'>
+    & Pick<UpdateProductSalesPrice, 'product_sales_price'>
 
+export type UpdateProductPricing = Pick<UpdateStock,
+    'product_purchase_price'
+    | 'product_sales_price'
+>
+
+export type UpdateProductStock = Pick<UpdateStock,
+    'opening_stock_amount'
+    | 'current_stock_amount'
+    | 'minimum_stock_amount'
+>
+
+export type UpdateProductStockAndPricing = UpdateProductStock & UpdateProductPricing
 
 export type UpdateStockRequest = UpdateStock
-
 
 export type DeleteStockRequest = UpdateBase
 
@@ -82,7 +100,7 @@ export type UpdateStockResponse =
 export type DeleteStockResponse =
 {
     stock?: Stock
-    
+
     success: boolean
     message: string
 }

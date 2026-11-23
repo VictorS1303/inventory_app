@@ -192,8 +192,26 @@ export const validateProductCategoryRegex = (value: string): string | null =>
     return null
 }
 
+
+// PRODUCT MINIMUM STOCK AMOUNT //
+export const PRODUCT_MINIMUM_AMOUNT_MIN: number = 0
+
+export const validateProductMinimumStockAmountRegex = (value: string): string | null =>
+{
+    if (!value || value.trim() === '')
+    {
+        return "Minimum stock amount is required"
+    }
+    if(!Number.isInteger(Number(value.trim())) || Number(value.trim()) < PRODUCT_MINIMUM_AMOUNT_MIN)
+    {
+        return `Minimum stock amount must be a whole number of at least ${PRODUCT_MINIMUM_AMOUNT_MIN}.`
+    }
+
+    return null
+}
+
 // PRODUCT OPENING STOCK AMOUNT //
-export const PRODUCT_AMOUNT_MIN: number = 0
+export const PRODUCT_OPENING_AMOUNT_MIN: number = 0
 
 export const validateProductOpeningStockAmountRegex = (value: string): string | null =>
 {
@@ -201,45 +219,121 @@ export const validateProductOpeningStockAmountRegex = (value: string): string | 
     {
         return "Opening stock amount is required"
     }
-    if(!Number.isInteger(Number(value.trim())) || Number(value.trim()) < PRODUCT_AMOUNT_MIN)
+    if(!Number.isInteger(Number(value.trim())) || Number(value.trim()) < PRODUCT_OPENING_AMOUNT_MIN)
     {
-        return `Opening stock amount must be a whole number of at least ${PRODUCT_AMOUNT_MIN}.`
+        return `Opening stock amount must be a whole number of at least ${PRODUCT_OPENING_AMOUNT_MIN}.`
     }
 
     return null
 }
 
-// UNIT PURCHASE PRICE //
-export const UNIT_PURCHASE_PRICE_MIN: number = .01
+// PRODUCT CURRENT STOCK AMOUNT //
+export const PRODUCT_CURRENT_STOCK_MIN: number = 0
 
-export const validateUnitPurchasePriceRegex = (value: string): string | null =>
+export const validateProductCurrentStockAmountRegex = (value: string): string | null =>
 {
     if (!value || value.trim() === '')
     {
-        return "Unit purchase price is required"
+        return "Current stock amount is required"
+    }
+    if (!Number.isInteger(Number(value.trim())) || Number(value.trim()) < PRODUCT_CURRENT_STOCK_MIN)
+    {
+        return `Current stock amount must be a whole number of at least ${PRODUCT_CURRENT_STOCK_MIN}.`
     }
 
-    if (!Number.isFinite(Number(value.trim())) || Number(value.trim()) < UNIT_PURCHASE_PRICE_MIN)
+    return null
+}
+
+// PRODUCT CLOSING STOCK AMOUNT //
+export const PRODUCT_CLOSING_AMOUNT_MIN: number = 0
+
+export const validateProductClosingStockAmountRegex = (value: string): string | null =>
+{
+    if (!value || value.trim() === '')
     {
-        return `Unit purchase price must be at least $ ${UNIT_PURCHASE_PRICE_MIN}.`
+        return "Closing stock amount is required"
+    }
+    if(!Number.isInteger(Number(value.trim())) || Number(value.trim()) < PRODUCT_CLOSING_AMOUNT_MIN)
+    {
+        return `Closing stock amount must be a whole number of at least ${PRODUCT_CLOSING_AMOUNT_MIN}.`
+    }
+
+    return null
+}
+
+// PRODUCT SALES QUANTITY //
+export const SALE_QUANTITY_MIN: number = 1
+
+export const validateSaleQuantityRegex = (value: string): string | null =>
+{
+    if (!value || value.trim() === '')
+    {
+        return "Sale quantity is required"
+    }
+
+    const quantity = Number(value.trim())
+
+    if (!Number.isInteger(quantity) || quantity < SALE_QUANTITY_MIN)
+    {
+        return "Sale quantity must be a positive integer"
+    }
+
+    return null
+}
+
+// PRODUCT AMOUNT SOLD //
+export const PRODUCT_AMOUNT_SOLD_MIN: number = 0
+
+export const validateProductAmountSoldRegex = (value: string): string | null =>
+{
+    if (!value || value.trim() === '')
+    {
+        return "Amount sold is required"
+    }
+    if (!Number.isInteger(Number(value.trim())) || Number(value.trim()) < PRODUCT_AMOUNT_SOLD_MIN)
+    {
+        return `Amount sold must be a whole number of at least ${PRODUCT_AMOUNT_SOLD_MIN}.`
     }
 
     return null
 }
 
 
-export const UNIT_SALES_PRICE_MIN: number = .01
+// PRODUCT PURCHASE PRICE //
+export const PRODUCT_PURCHASE_PRICE_MIN: number = 0.01
 
-export const validateUnitSalesPriceRegex = (value: string): string | null =>
+export const validateProductPurchasePriceRegex = (value: string): string | null =>
 {
     if (!value || value.trim() === '')
     {
-        return "Unit sales price is required"
+        return "Product purchase price is required"
     }
 
-    if (!Number.isFinite(Number(value.trim())) || Number(value.trim()) < UNIT_SALES_PRICE_MIN)
+    const price = Number(value.trim())
+
+    if (!Number.isFinite(price) || price < PRODUCT_PURCHASE_PRICE_MIN || !/^\d+(\.\d{1,2})?$/.test(value.trim()))
     {
-        return `Unit purchase price must be at least $ ${UNIT_SALES_PRICE_MIN}.`
+        return `Product purchase price must be at least $ ${PRODUCT_PURCHASE_PRICE_MIN} and have no more than two decimal places.`
+    }
+
+    return null
+}
+
+// PRODUCT SALES PRICE //
+export const PRODUCT_SALES_PRICE_MIN: number = 0.01
+
+export const validateProductSalesPriceRegex = (value: string): string | null =>
+{
+    if (!value || value.trim() === '')
+    {
+        return "Product sales price is required"
+    }
+
+    const price = Number(value.trim())
+
+    if (!Number.isFinite(price) || price < PRODUCT_SALES_PRICE_MIN || !/^\d+(\.\d{1,2})?$/.test(value.trim()))
+    {
+        return `Product sales price must be at least $ ${PRODUCT_SALES_PRICE_MIN} and have no more than two decimal places.`
     }
 
     return null

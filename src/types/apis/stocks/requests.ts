@@ -1,3 +1,4 @@
+
 import type { Stock } from './types'
 
 // Requests
@@ -5,8 +6,8 @@ export type CreateStockRequest =
 {
     opening_stock_amount: number
     closing_stock_amount: number
-    unit_purchase_price: number
-    unit_sales_price: number
+    product_purchase_price: number
+    product_sales_price: number
 }
 
 type UpdateBase =
@@ -34,22 +35,27 @@ export type UpdateEarnings = UpdateBase &
     earnings: number
 }
 
-export type UpdateUnitPurchasePrice = UpdateBase &
+export type UpdateProductPurchasePrice = UpdateBase &
 {
-    unit_purchase_price: number
+    product_purchase_price: number
 }
 
-export type UpdateUnitSalesPrice = UpdateBase &
+export type UpdateProductSalesPrice = UpdateBase &
 {
-    unit_sales_price: number
+    product_sales_price: number
 }
 
 export type UpdateStock = UpdateOpeningStockAmount
     & Pick<UpdateClosingStockAmount, 'closing_stock_amount'>
     & Pick<UpdateAmountSold, 'amount_sold'>
-    & Pick<UpdateUnitPurchasePrice, 'unit_purchase_price'>
-    & Pick<UpdateUnitSalesPrice, 'unit_sales_price'>
+    & Pick<UpdateProductPurchasePrice, 'product_purchase_price'>
+    & Pick<UpdateProductSalesPrice, 'product_sales_price'>
 
+
+export type UpdateProductPricing = Pick<UpdateStock,
+    'product_purchase_price'
+    | 'product_sales_price'
+>
 
 export type UpdateStockRequest = UpdateStock
 
@@ -82,7 +88,27 @@ export type UpdateStockResponse =
 export type DeleteStockResponse =
 {
     stock?: Stock
-    
+
     success: boolean
     message: string
+}
+
+
+export type RegisterSaleRequest =
+{
+    product_id: string
+    quantity_sold: number
+}
+
+export type RegisterSaleResponse =
+{
+    id: string
+    product_id: string
+    opening_stock: number
+    current_stock: number
+    minimum_stock: number
+    product_purchase_price: number
+    product_sales_price: number
+    amount_sold: number
+    earnings: number
 }

@@ -40,13 +40,13 @@ const { class: className, id, cards = [] } = Astro.props as ProductsOverviewCard
                 slot="product_image"
             />
 
-            <div slot="product_action_buttons" class="relative z-10">
+            {/* <div slot="product_action_buttons" class="relative z-10">
               <ProductOverviewCardActionButtonsContainer
                 category_name={card.product_category_name}
                 id={card.id}
                 buttons={buttons}
               />
-            </div>
+            </div> */}
 
             <Heading
               size="2xl"

@@ -1,4 +1,4 @@
-import { ProductOverviewCardActionButton } from '../buttons/buttons'
+// import { ProductOverviewCardActionButton } from '../buttons/buttons'
 
 export type BaseCard =
 {
@@ -13,17 +13,19 @@ export type DashboardOverviewCard = BaseCard &
 }
 
 // For the products' overview page
-export type ProductOverviewCard = BaseCard &
-{
-    image_src: string
-    product_name: string
-    product_type: string
-    buttons: ProductOverviewCardActionButton[]
-}
+// export type ProductOverviewCard = BaseCard &
+// {
+//     image_src: string
+//     product_name: string
+//     product_type: string
+//     buttons: ProductOverviewCardActionButton[]
+// }
 
 // For the cards on the product's single view page
 export type ProductSingleViewCard = BaseCard &
 {
+    product_purchase_price: number
+    product_sales_price: number
     opening_stock_amount: number
     closing_stock_amount: number
     amount_sold: number

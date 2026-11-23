@@ -4,14 +4,14 @@ import { pool } from '@/lib/database'
 import { saveProductImage, deleteProductImage } from '@/lib/utils/image_storage/product_image_storage'
 
 import {
-    PRODUCT_AMOUNT_MIN,
-    UNIT_PURCHASE_PRICE_MIN,
-    UNIT_SALES_PRICE_MIN,
+    PRODUCT_OPENING_AMOUNT_MIN,
+    PRODUCT_PURCHASE_PRICE_MIN,
+    PRODUCT_SALES_PRICE_MIN,
     validateProductNameRegex,
     validateProductCategoryRegex,
     validateProductOpeningStockAmountRegex,
-    validateUnitPurchasePriceRegex,
-    validateUnitSalesPriceRegex,
+    validateProductPurchasePriceRegex,
+    validateProductSalesPriceRegex,
     validateImageRegex
 } from '@/lib/utils/validators/regex_validators'
 
@@ -31,7 +31,7 @@ const errorResponse = (error: string, status: number) =>
 
 export const POST: APIRoute = async ({ request }) =>
 {
-    // Get form data
+    // GET FORM DATA //
     let formData: FormData
 
     try
@@ -43,28 +43,26 @@ export const POST: APIRoute = async ({ request }) =>
         return errorResponse('Invalid request data.', 400)
     }
 
-    // Get form fields
+    // GET FORM FIELDS //
+    
+    // PRODUCT ITEM NAME //
     const productItemName = formData.get('product_item_name') as string | null
-    const productItemCategory = formData.get('product_category_id') as string | null
-    const productOpeningStockAmount = formData.get('opening_stock_amount') as string | null
-    const productUnitPurchasePrice = formData.get('unit_purchase_price') as string | null
-    const productUnitSalesPrice = formData.get('unit_sales_price') as string | null
-    const productImage = formData.get('product_image') as File | null
 
-    // PRODUCT ITEM NAME
     if(!productItemName?.trim())
     {
         return errorResponse('Product must have a name', 400)
     }
 
-    const productNameValidationError = validateProductNameRegex(productItemName)
+    const productItemNameValidationError = validateProductNameRegex(productItemName)
 
-    if(productNameValidationError)
+    if(productItemNameValidationError)
     {
-        return errorResponse(productNameValidationError, 400)
+        return errorResponse(productItemNameValidationError, 400)
     }
 
     // PRODUCT ITEM CATEGORY //
+    const productItemCategory = formData.get('product_category_id') as string | null
+
     if(!productItemCategory?.trim())
     {
         return errorResponse('Product must belong to a category', 400)
@@ -77,11 +75,12 @@ export const POST: APIRoute = async ({ request }) =>
         return errorResponse(productItemCategoryValidationError, 400)
     }
 
+    // PRODUCT OPENING STOCK AMOUNT //
+    const productOpeningStockAmount = formData.get('opening_stock_amount') as string | null
 
-    // PRODUCT OPENING STOCK AMOUNT
     if(!productOpeningStockAmount?.trim())
     {
-        return errorResponse(`Product opening stock must be at least ${PRODUCT_AMOUNT_MIN}`, 400)
+        return errorResponse(`Product opening stock must be at least ${PRODUCT_OPENING_AMOUNT_MIN}`, 400)
     }
 
     const productOpeningStockAmountValidationError = validateProductOpeningStockAmountRegex(productOpeningStockAmount)
@@ -91,14 +90,15 @@ export const POST: APIRoute = async ({ request }) =>
         return errorResponse(productOpeningStockAmountValidationError, 400)
     }
 
+    // PRODUCT UNIT PURCHASE PRICE //
+    const productUnitPurchasePrice = formData.get('unit_purchase_price') as string | null
 
-    // PRODUCT UNIT PURCHASE PRICE
     if(!productUnitPurchasePrice?.trim())
     {
-        return errorResponse(`Product must have a minimum purchase price of ${UNIT_PURCHASE_PRICE_MIN}`, 400)
+        return errorResponse(`Product must have a minimum purchase price of ${PRODUCT_PURCHASE_PRICE_MIN}`, 400)
     }
 
-    const productUnitPurchasePriceValidationError = validateUnitPurchasePriceRegex(productUnitPurchasePrice)
+    const productUnitPurchasePriceValidationError = validateProductPurchasePriceRegex(productUnitPurchasePrice)
 
     if(productUnitPurchasePriceValidationError)
     {
@@ -106,13 +106,15 @@ export const POST: APIRoute = async ({ request }) =>
     }
 
 
-    // PRODUCT UNIT SALES PRICE
+    // PRODUCT UNIT SALES PRICE //
+    const productUnitSalesPrice = formData.get('unit_sales_price') as string | null
+
     if(!productUnitSalesPrice?.trim())
     {
-        return errorResponse(`Product must have a minimum sales price of ${UNIT_SALES_PRICE_MIN}`, 400)
+        return errorResponse(`Product must have a minimum sales price of ${PRODUCT_SALES_PRICE_MIN}`, 400)
     }
 
-    const productUnitSalesPriceValidationError = validateUnitSalesPriceRegex(productUnitSalesPrice)
+    const productUnitSalesPriceValidationError = validateProductSalesPriceRegex(productUnitSalesPrice)
 
     if(productUnitSalesPriceValidationError)
     {
@@ -120,12 +122,13 @@ export const POST: APIRoute = async ({ request }) =>
     }
 
 
-    // PRODUCT IMAGE
+    // PRODUCT IMAGE //
+    const productImage = formData.get('product_image') as File | null
+
     if(!(productImage instanceof File))
     {
         return errorResponse('Product must have a valid image.', 400)
     }
-
 
     const imageValidationError = validateImageRegex(productImage)
 

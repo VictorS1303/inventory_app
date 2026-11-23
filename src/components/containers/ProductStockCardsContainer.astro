@@ -1,31 +1,43 @@
 ---
-import BaseContainer from './BaseContainer.astro'
-import ProductStockOverviewCard from '../cards/ProductStockOverviewCard.astro'
-import Heading from '../headings/Heading.astro'
+import BaseContainer from "./BaseContainer.astro"
+import ProductStockOverviewCard from "../cards/ProductStockOverviewCard.astro"
+import Heading from "../headings/Heading.astro"
 
-import type { ProductStockOverviewCardsContainer as ProductStockOverviewCardsContainerProps } from '@/types/ui/containers/containers'
+import type { ProductStockOverviewCardsContainer as ProductStockOverviewCardsContainerProps } from "@/types/ui/containers/containers"
 
-const { class: className, id, href, cards = [] } = Astro.props as ProductStockOverviewCardsContainerProps
+const {
+  class: className,
+  id,
+  href,
+  cards = [],
+} = Astro.props as ProductStockOverviewCardsContainerProps
 ---
 
 <BaseContainer id={id} class={className}>
-<div class="grid w-full grid-cols-[repeat(auto-fit,minmax(min(100%,18rem),1fr))] gap-4 px-2 py-4">
-  {
-    cards && cards.length > 0 ? (
-        cards.map((card) => (
+  <div class="grid w-full grid-cols-[repeat(auto-fit,minmax(min(100%,18rem),1fr))] gap-4 px-2 py-4">
+    {cards && cards.length > 0
+      ? cards.map((card) => (
           <ProductStockOverviewCard>
-            <Heading size="xl" as="h3" variant="overview_card_heading" slot="stock_card_title">
+            <Heading
+              size="xl"
+              as="h3"
+              variant="overview_card_heading"
+              slot="stock_card_title"
+            >
               {card.stock_card_title}
             </Heading>
 
-            <Heading size="xl" as="h4" variant="overview_card_sub_heading" slot="stock_card_number">
+            <Heading
+              id={card.id}
+              size="xl"
+              as="h4"
+              variant="overview_card_sub_heading"
+              slot="stock_card_number"
+            >
               {card.value}
             </Heading>
           </ProductStockOverviewCard>
         ))
-      ) : (
-        ''
-      )
-    }
+      : ""}
   </div>
 </BaseContainer>

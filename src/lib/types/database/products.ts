@@ -1,3 +1,4 @@
+
 export interface Product
 {
     id: string
@@ -6,5 +7,14 @@ export interface Product
     product_item_name: string
 }
 
+export interface ProductWithPricing extends Product
+{
+    product_purchase_price: number
+    product_sales_price: number
+}
+
 export type CreateProduct =
+    Omit<Product, "id">
+
+export type UpdateProduct =
     Omit<Product, "id">
