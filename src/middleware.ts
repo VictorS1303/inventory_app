@@ -1,7 +1,7 @@
 import { defineMiddleware } from 'astro:middleware'
 import { createHash } from 'node:crypto'
-import { pool } from '@/lib/database'
 import { validateSessionResult } from './types/database/queries/queries'
+import { isProtectedRoute } from './lib/utils/route_protectors/route_protector'
 
 export const onRequest = defineMiddleware(async (context, next) =>
 {
@@ -10,34 +10,49 @@ export const onRequest = defineMiddleware(async (context, next) =>
 
     context.locals.user = null
 
-    if(!sessionToken)
+    if(sessionToken)
     {
-        return next()
-    }
+        // HASH SESSION TOKEN //
+        const hashedSessionToken = createHash('sha256')
+            .update(sessionToken)
+            .digest('hex')
 
-    // HASH SESSION TOKEN //
-    const hashedSessionToken = createHash('sha256')
-        .update(sessionToken)
-        .digest('hex')
+        // VALIDATED SESSION RESULT //
+        const validatedSessionResult = await validateSessionResult(hashedSessionToken)
 
+        console.log('Session token exists:', !!sessionToken)
+        console.log('Validated session:', !!validatedSessionResult)
+        console.log('Current route:', context.url.pathname)
 
-    // VALIDATED SESSION RESULT //
-    const validatedSessionResult = await validateSessionResult(hashedSessionToken)
+        const authenticatedUser = validatedSessionResult
 
-    const authenticatedUser = validatedSessionResult
-
-    if(!authenticatedUser)
-    {
-        context.cookies.delete('user-session-cookies',
+        if(!authenticatedUser)
         {
-            path: '/'
-        })
-
-        return next()
+            context.cookies.delete('user-session-token',
+            {
+                path: '/'
+            })
+        }
+        else
+        {
+            // SET AUTHENTICATED USER //
+            context.locals.user = authenticatedUser
+        }
     }
 
-    // SET AUTHENTICATED USER //
-    context.locals.user = authenticatedUser
+    // PROTECT ROUTES //
+    const pathname = context.url.pathname
+    const authenticatedUser = context.locals.user
+
+    if(authenticatedUser && pathname === '/')
+    {
+        return context.redirect('/dashboard')
+    }
+
+    if(!authenticatedUser && isProtectedRoute(pathname))
+    {
+        return context.redirect('/')
+    }
 
     return next()
 })

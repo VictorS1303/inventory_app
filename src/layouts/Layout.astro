@@ -1,13 +1,13 @@
 ---
 import "@/styles/starwind.css"
 import "../styles/global.css"
-import LogOutButton from '@/components/buttons/LogOutButton.astro'
+import LogOutButton from "@/components/buttons/LogOutButton.astro"
 import BlurOverlay from "@/components/overlays/BlurOverlay.astro"
 import Dialog from "@/components/dialogs/Dialog.astro"
-import RegisterUserForm from '@/components/forms/RegisterUserForm.astro'
+import RegisterUserForm from "@/components/forms/RegisterUserForm.astro"
 import DialogCloseXButton from "@/components/buttons/DialogCloseXButton.astro"
 import Button from "@/components/starwind/button/Button.astro"
-import UpdateProductForm from '@/components/forms/UpdateProductForm.astro'
+import UpdateProductForm from "@/components/forms/UpdateProductForm.astro"
 import MenuDialog from "@/components/dialogs/MenuDialog.astro"
 import { Toaster } from "@/components/starwind/toast"
 
@@ -27,15 +27,15 @@ const { title } = Astro.props
       href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
       rel="stylesheet"
     />
-    <script src="https://kit.fontawesome.com/e05f21b32e.js" crossorigin="anonymous"></script>
+    <script
+      src="https://kit.fontawesome.com/e05f21b32e.js"
+      crossorigin="anonymous"
+    ></script>
     <meta name="generator" content={Astro.generator} />
     <title>{title ?? 'Inventory App'}</title>
   </head>
   <body class="min-h-screen">
-    {
-      isUserAuthenticated ? <MenuDialog /> : '' 
-    }
-    
+    {isUserAuthenticated ? <MenuDialog /> : ""}
 
     <main class="mx-auto flex min-h-screen w-full flex-col gap-6 px-8 py-10 md:px-14">
       <slot name="head" />
@@ -45,10 +45,6 @@ const { title } = Astro.props
 
     <slot name="outside-main" />
 
-    <Toaster
-      class="fixed z-[999999999]"
-      position="bottom-right"
-    />
-    
+    <Toaster class="fixed z-[999999999]" position="bottom-right" />
   </body>
 </html>
