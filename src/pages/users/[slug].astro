@@ -1,53 +1,54 @@
 ---
-import {
-    DialogTrigger
-} from "@/components/starwind/dialog"
+import { DialogTrigger } from "@/components/starwind/dialog"
 
-import GlobalBackButton from '@/components/buttons/GlobalBackButton.astro'
-import UserSingleViewInfoCardsContainer from '@/components/containers/UserSingleViewInfoCardsContainer.astro'
-import Heading from '@/components/headings/Heading.astro'
-import Button from '@/components/starwind/button/Button.astro'
-import UserSingleViewPageLayout from '@/layouts/UserSingleViewPageLayout.astro'
+import GlobalBackButton from "@/components/buttons/GlobalBackButton.astro"
+import UserSingleViewInfoCardsContainer from "@/components/containers/UserSingleViewInfoCardsContainer.astro"
+import Heading from "@/components/headings/Heading.astro"
+import Button from "@/components/starwind/button/Button.astro"
+import UserSingleViewPageLayout from "@/layouts/UserSingleViewPageLayout.astro"
+import { getSingleUserBySlug } from "@/types/database/queries/queries"
 
-
-import { testUsers as users } from '@/lib/utils/test_users/test_users'
 import EditUserNameDialog from "@/components/dialogs/EditUserNameDialog.astro"
 import DeleteUserDialog from "@/components/dialogs/DeleteUserDialog.astro"
 import EditUserEmailDialog from "@/components/dialogs/EditUserEmailDialog.astro"
 
-export function getStaticPaths()
-{
+export function getStaticPaths() {
   return users.map((user) => ({
     params: {
-      username: user.username.toLowerCase(),  
-      slug: user.slug
-    }
+      username: user.username.toLowerCase(),
+      slug: user.slug,
+    },
   }))
 }
 
 const { username, slug } = Astro.params
 
-const user = users.find((user) => user.slug === slug)
+const user = await getSingleUserBySlug(slug)
 
-console.log('USER', Object.entries({user}))
+console.log("User: ", user)
+
+console.log("USER", Object.entries({ user }))
 
 const cards = user
-    ? [
-        {
-            topic: user.topic,
-            information: user.email
-        },
-        {
-            topic: user.topic,
-            information: user.phone
-        },
+  ? [
+      {
+        topic: "E-mail",
+        information: user.email,
+      },
+      {
+        topic: "Phone number",
+        information: user.phone_number,
+      },
     ]
-    : []
+  : []
 ---
 
 <UserSingleViewPageLayout title={`Welcome, ${user?.username}!`}>
   <div class="flex items-center gap-3 w-full" slot="head">
-    <img src={user?.image_src} class="rounded-full h-[65px] w-[65px] object-cover" />
+    <img
+      src={user?.image_src}
+      class="rounded-full h-[65px] w-[65px] object-cover"
+    />
 
     <div class="flex-1">
       <Heading as="h3" size="xl" variant="product_stock_page_heading">
@@ -58,7 +59,8 @@ const cards = user
         <div class="product-action-buttons-container flex items-center gap-3">
           <DialogTrigger targetId="edit_username_dialog" asChild>
             <Button
-              size="edit_button_sm" variant="edit_button"
+              size="edit_button_sm"
+              variant="edit_button"
               id="edit_user_name_button"
               data-user-id={user?.id}
               data-current-user-name={user?.username}
@@ -69,7 +71,8 @@ const cards = user
 
           <DialogTrigger targetId="edit_user_email_dialog" asChild>
             <Button
-              size="edit_button_sm" variant="edit_button"
+              size="edit_button_sm"
+              variant="edit_button"
               id="edit_user_email_button"
               data-user-id={user?.id}
               data-current-user-email={user?.email}
@@ -90,7 +93,6 @@ const cards = user
             </Button>
           </DialogTrigger>
         </div>
-
 
         <div class="hidden md:flex">
           <GlobalBackButton class="hidden md:flex" as="a" href="/users">
@@ -114,7 +116,7 @@ const cards = user
       </div>
     </div>
 
-    <UserSingleViewInfoCardsContainer cards={user?.overview} />
+    <UserSingleViewInfoCardsContainer cards={cards} />
   </div>
 
   <!-- Dialogs -->

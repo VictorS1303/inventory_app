@@ -1,14 +1,21 @@
 ---
-import { Button } from '@/components/starwind/button'
+import { Button } from "@/components/starwind/button"
 
 import type { MenuButton as MenuButtonButtonProps } from "@/lib/types/ui/buttons/buttons"
-import DialogTrigger from '../starwind/dialog/DialogTrigger.astro'
+import DialogTrigger from "../starwind/dialog/DialogTrigger.astro"
 
-const { class: className, id, image_src: src, ...rest } = Astro.props as MenuButtonButtonProps
+const { class: className, id, ...rest } = Astro.props as MenuButtonButtonProps
+
+const user = Astro.locals.user
+
+console.log("Image: ", user?.profile_image)
 ---
 
 <DialogTrigger targetId="menu-dialog" asChild>
   <Button variant="menu_open_button">
-    <img src={src} class={`${className ?? ''} h-[50px] w-[50px] object-fit rounded-full pointer-events-none`} />
+    <img
+      src={user?.profile_image}
+      class={`${className ?? ""} h-[50px] w-[50px] object-fit rounded-full pointer-events-none`}
+    />
   </Button>
 </DialogTrigger>

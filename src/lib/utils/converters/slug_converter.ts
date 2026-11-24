@@ -14,3 +14,13 @@ export const slugConverter = (value: string) =>
 
     return slugifiedProductName
 }
+
+export const slugifyUserName = (slug: string): string =>
+{
+    const slugifiedString = slug
+        .toLowerCase()
+        .trim()
+        .replace(/\s+/g, '-')
+
+    return slugifiedString
+}

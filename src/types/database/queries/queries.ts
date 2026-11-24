@@ -10,6 +10,7 @@ import { calculateEarnings } from '@/lib/utils/calculators/earnings_calculator'
 import type { RegisterSaleResponse } from "@/types/apis/stocks/requests"
 import type { User } from "@/types/apis/users/types"
 import type { CreateUser } from "../users"
+import { slugifyUserName } from "@/lib/utils/converters/slug_converter"
 
 // PRODUCTS //
 export const getProducts = async (): Promise<ProductWithStock[]> =>
@@ -396,7 +397,6 @@ export const validateSessionResult = async (
                 u.user_name,
                 u.phone_number,
                 u.email,
-                u.is_admin,
                 u.created_at,
                 u.profile_image
             FROM user_sessions us
@@ -410,4 +410,64 @@ export const validateSessionResult = async (
     )
 
     return result.rows[0] ?? null
+}
+
+export const getAllUsers = async () =>
+{
+    const result = await pool.query(
+        `
+            SELECT
+                id,
+                user_name AS username,
+                phone_number,
+                email,
+                created_at,
+                profile_image AS image_src
+            FROM users
+            ORDER BY created_at DESC
+        `
+    )
+
+    return result.rows.map((user) => ({
+        ...user,
+        slug: slugifyUserName(user.username)
+    }))
+}
+
+export const getSingleUserBySlug = async (
+    slug: string
+) =>
+{
+    const singleUserResult = await pool.query(
+        `
+            SELECT
+                id,
+                user_name AS username,
+                phone_number,
+                email,
+                created_at,
+                profile_image AS image_src
+            FROM users
+            WHERE regexp_replace(
+                lower(trim(user_name)),
+                '[[:space:]]+',
+                '-',
+                'g'
+            ) = $1
+            LIMIT 1
+        `,
+        [slug]
+    )
+
+    const user = singleUserResult.rows[0] ?? null
+
+    if(!user)
+    {
+        return null
+    }
+
+    return {
+        ...user,
+        slug: slugifyUserName(user.username)
+    }
 }

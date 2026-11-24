@@ -1,49 +1,51 @@
 ---
-import BaseContainer from './BaseContainer.astro'
-import UserOverviewCard from '../cards/UserOverviewCard.astro'
-import Heading from '../headings/Heading.astro'
-import type { UsersOverviewCardsContainer as UsersOverviewCardsContainerProps } from '@/types/ui/containers/containers'
-import Paragraph from '../paragraphs/Paragraph.astro'
+import BaseContainer from "./BaseContainer.astro"
+import UserOverviewCard from "../cards/UserOverviewCard.astro"
+import Heading from "../headings/Heading.astro"
+import type { UsersOverviewCardsContainer as UsersOverviewCardsContainerProps } from "@/types/ui/containers/containers"
+import Paragraph from "../paragraphs/Paragraph.astro"
 
-const { class: className, id, cards = [] } = Astro.props as UsersOverviewCardsContainerProps
+const {
+  class: className,
+  id,
+  cards = [],
+} = Astro.props as UsersOverviewCardsContainerProps
 ---
 
 <BaseContainer id={id} class={className}>
-    <div class="grid w-full grid-cols-1 gap-4 px-2 py-4 md:grid-cols-[repeat(auto-fit,minmax(320px,320px))]">
-        {
-            cards.map((card) => (
-                <a
-                    href={`/users/${card.slug}`}
-                    data-user-card
-                    data-username={card.username}
-                    class="block w-full rounded-xl transition-transform outline-none hover:scale-[1.02] focus-visible:ring-3 focus-visible:ring-(--secondary-color)"
-                   >
-                    <UserOverviewCard>
-                        <img
-                            src={card.image_src}
-                            class="h-[40px] w-[40px] object-fit rounded-full"
-                            slot="profile_image"
-                        />
+  <div class="grid w-full grid-cols-1 gap-4 px-2 py-4 md:grid-cols-[repeat(auto-fit,minmax(320px,320px))]">
+    {cards.map((card) => (
+      <a
+        href={`/users/${card.slug}`}
+        data-user-card
+        data-username={card.username}
+        class="block w-full rounded-xl transition-transform outline-none hover:scale-[1.02] focus-visible:ring-3 focus-visible:ring-(--secondary-color)"
+      >
+        <UserOverviewCard>
+          <img
+            src={card.image_src}
+            class="h-[40px] w-[40px] object-fit rounded-full"
+            slot="profile_image"
+          />
 
-                        <Paragraph
-                            class="font-semibold text-(--tertiary-color)"
-                            slot="user_profile_card_user_name"
-                        >
-                            {card.position}
-                        </Paragraph>
+          <Paragraph
+            class="font-semibold text-(--tertiary-color)"
+            slot="user_profile_card_user_name"
+          >
+            {card.position}
+          </Paragraph>
 
-                        <Heading
-                            size="2xl"
-                            as="h3"
-                            class="text-(--secondary-color)"
-                            variant="overview_card_heading"
-                            slot="user_profile_card_user_position"
-                        >
-                            {card.username}
-                        </Heading>
-                    </UserOverviewCard>
-                </a>
-            ))
-        }
-    </div>
+          <Heading
+            size="2xl"
+            as="h3"
+            class="text-(--secondary-color)"
+            variant="overview_card_heading"
+            slot="user_profile_card_user_position"
+          >
+            {card.username}
+          </Heading>
+        </UserOverviewCard>
+      </a>
+    ))}
+  </div>
 </BaseContainer>
