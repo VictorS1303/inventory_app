@@ -214,42 +214,42 @@ const { className, id, ...rest } = Astro.props as RegisterFormProps
 
     const formData = new FormData(createUserForm)
 
-    const userFirstNameInput = formData.get("first_name_input") as string | null
-    const userLastNameInput = formData.get("last_name_input") as string | null
-    const userEmailInput = formData.get("email_input") as string | null
-    const userPhoneInput = formData.get("phone_input") as string | null
-    const userPasswordInput = formData.get("password_input") as string | null
-    const userRepeatPasswordInput = formData.get("repeat_password_input") as
-      string | null
-    const userProfileImageInput = formData.get(
-      "profile_image_input",
-    ) as File | null
-
     // FIRST NAME //
+    const userFirstNameInput = formData.get("first_name_input") as string | null
+
     const isUserFirstNameInputValid = validateFirstNameInput(userFirstNameInput)
     if (!isUserFirstNameInputValid) {
       return
     }
 
     // LAST NAME //
+    const userLastNameInput = formData.get("last_name_input") as string | null
+
     const isUserLastNameInputValid = validateLastNameInput(userLastNameInput)
     if (!isUserLastNameInputValid) {
       return
     }
 
     // EMAIL //
+    const userEmailInput = formData.get("email_input") as string | null
+
     const isUserEmailInputValid = validateEmailInput(userEmailInput)
     if (!isUserEmailInputValid) {
       return
     }
 
     // PHONE //
+    const userPhoneInput = formData.get("phone_input") as string | null
+
     const isUserPhoneInputValid = validatePhoneNumberInput(userPhoneInput)
     if (!isUserPhoneInputValid) {
       return
     }
 
     // PASSWORD //
+    const userRepeatPasswordInput = formData.get("repeat_password_input") as
+      string | null
+
     const isUserPasswordInputValid = validatePasswordInput(userPasswordInput)
 
     if (!isUserPasswordInputValid) {
@@ -257,6 +257,8 @@ const { className, id, ...rest } = Astro.props as RegisterFormProps
     }
 
     // REPEAT PASSWORD //
+    const userPasswordInput = formData.get("password_input") as string | null
+
     const isUserRepeatPasswordInputValid = validatePasswordInput(
       userRepeatPasswordInput,
     )
@@ -276,6 +278,10 @@ const { className, id, ...rest } = Astro.props as RegisterFormProps
     }
 
     // PROFILE IMAGE //
+    const userProfileImageInput = formData.get(
+      "profile_image_input",
+    ) as File | null
+
     const isUserProfileImageInputValid = validateImageInput(
       userProfileImageInput,
     )

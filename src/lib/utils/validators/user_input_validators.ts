@@ -16,7 +16,8 @@ import {
   validateProductMinimumStockAmountRegex,
   validateProductPurchasePriceRegex,
   validateSaleQuantityRegex,
-  validateProductAmountSoldRegex
+  validateProductAmountSoldRegex,
+  validateUserLoginRegex
 } from '@/lib/utils/validators/regex_validators'
 
 
@@ -55,7 +56,7 @@ export const validateLastNameInput = (value: string): boolean =>
 }
 
 
-// // EMAIL //
+// EMAIL //
 export const validateEmailInput = (value: string): boolean =>
 {
   const emailError = validateUserEmailRegex(value)
@@ -65,6 +66,23 @@ export const validateEmailInput = (value: string): boolean =>
     toast({
       title: 'Error on e-mail',
       description: emailError,
+      variant: 'error'
+    })
+    return false
+  }
+  return true
+}
+
+
+export const validateUserLoginInput = (value: string): boolean =>
+{
+  const loginError = validateUserLoginRegex(value)
+
+  if (loginError)
+  {
+    toast({
+      title: 'Error on login',
+      description: loginError,
       variant: 'error'
     })
     return false

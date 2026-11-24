@@ -39,7 +39,6 @@ export const validateUserLastNameRegex = (value: string): string | null =>
     return null
 }
 
-
 // EMAIL //
 export const REGEX_USER_EMAIL = /^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/
 
@@ -55,7 +54,25 @@ export const validateUserEmailRegex = (value: string): string | null =>
     return null
 }
 
-// DUPLICATE USER
+// USER LOGIN //
+export const validateUserLoginRegex = (value: string): string | null =>
+{
+    const trimmedValue = value.trim()
+
+    if(!trimmedValue)
+    {
+        return 'Username or email is required'
+    }
+
+    if(trimmedValue.length > 100)
+    {
+        return 'Username or email is too long'
+    }
+
+    return null
+}
+
+// DUPLICATE USER //
 export const validateUserExistsRegex = (isUserExisting: boolean): string | null =>
 {
     if(isUserExisting)

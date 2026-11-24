@@ -339,3 +339,75 @@ export const createUser = async (
 
     return result.rows[0] ?? null
 }
+
+export const loginUser = async (
+    userLoginInput: string
+) =>
+{
+    const result = await pool.query(
+        `
+            SELECT id, user_name, email, password_hash
+            FROM users        
+            WHERE LOWER(user_name) = LOWER($1)
+                OR LOWER(email) = LOWER($1)
+            LIMIT 1
+        `,
+        [userLoginInput?.trim()]
+    )
+
+    return result.rows[0] ?? null
+}
+
+export const setSessionExpiration = async (
+    userId: string,
+    sessionTokenHash: string,
+    sessionExpiration: Date
+) =>
+{
+    const result = await pool.query(
+        `
+            INSERT INTO user_sessions
+            (
+                user_id,
+                session_token_hash,
+                expires_at
+            )
+            VALUES ($1, $2, $3)
+            RETURNING id
+        `,
+        [
+            userId,
+            sessionTokenHash,
+            sessionExpiration
+        ]
+    )
+
+    return result.rows[0] ?? null
+}
+
+export const validateSessionResult = async (
+    hashedSessionToken: string
+) =>
+{
+    const result = await pool.query(
+        `
+            SELECT
+                u.id,
+                u.user_name,
+                u.phone_number,
+                u.email,
+                u.is_admin,
+                u.created_at,
+                u.profile_image
+            FROM user_sessions us
+            INNER JOIN users u
+                ON us.user_id = u.id
+            WHERE us.session_token_hash = $1
+                AND us.expires_at > CURRENT_TIMESTAMP
+            LIMIT 1
+        `,
+        [hashedSessionToken]
+    )
+
+    return result.rows[0] ?? null
+}

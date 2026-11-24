@@ -1,65 +1,169 @@
 ---
-import { Input } from '@/components/starwind/input'
-import Label from '../starwind/label'
-import SubmitButton from '@/components/buttons/SubmitButton.astro'
+import { Input } from "@/components/starwind/input"
+import Label from "../starwind/label"
+import SubmitButton from "@/components/buttons/SubmitButton.astro"
 
-import type { LoginForm as LoginFormProps } from '@/types/ui/forms/forms'
-import Heading from '../headings/Heading.astro'
-import Button from '../starwind/button/Button.astro'
-import Paragraph from '../paragraphs/Paragraph.astro'
+import type { LoginForm as LoginFormProps } from "@/types/ui/forms/forms"
+import Heading from "../headings/Heading.astro"
+import Button from "../starwind/button/Button.astro"
+import Paragraph from "../paragraphs/Paragraph.astro"
 
 const { id, class: className, ...rest } = Astro.props as LoginFormProps
 ---
 
 <form
-    id={id}
-    class={`flex h-full w-full flex-1 flex-col rounded-md ${className ?? ""}`}
-    {...rest}
-    novalidate
+  id={id}
+  class={`login-user-form flex h-full w-full flex-1 flex-col rounded-md ${className ?? ""}`}
+  {...rest}
+  novalidate
+  autocomplete="off"
 >
-    <Heading class="mb-4" variant="form_heading" size="2xl" as="h4">
-        Login
-    </Heading>
+  <Heading class="mb-4" variant="form_heading" size="2xl" as="h4">
+    Login
+  </Heading>
 
-    <div class="flex flex-col gap-4">
-        <div class="flex flex-col">
-            <Label for="identifier_input" class="mb-1 text-sm leading-none text-(--secondary-color)">
-                E-mail or username
-            </Label>
-            <Input
-                id="identifier_input"
-                name="identifier"
-                type="text"
-                placeholder="E-mail or username"
-                autocomplete="username"
-                variant="default_input"
-                required
-            />
-        </div>
-
-        <div class="flex flex-col">
-            <Label for="password_input" class="mb-1 text-sm leading-none text-(--secondary-color)">
-                Password
-            </Label>
-
-            <div class="flex flex-col gap-1">
-              <Input
-                  id="password_input"
-                  name="password"
-                  type="password"
-                  placeholder="Password"
-                  autocomplete="current-password"
-                  variant="default_input"
-                  required
-              />
-              <Paragraph size="sm" class="mb-2" variant="auth_text_paragraph">
-                Forgot your password? Update it <Button as="a" size="sm" href="/forgot-password" variant="text_link">here</Button>.
-              </Paragraph>
-            </div>
-        </div>
+  <div class="flex flex-col gap-4">
+    <div class="flex flex-col">
+      <Label
+        for="identifier_input"
+        class="mb-1 text-sm leading-none text-(--secondary-color)"
+      >
+        E-mail or username
+      </Label>
+      <Input
+        id="identifier_input"
+        name="identifier_input"
+        type="text"
+        placeholder="E-mail or username"
+        variant="default_input"
+        required
+      />
     </div>
 
-    <SubmitButton variant="secondary_button">
-      Login
-    </SubmitButton>
+    <div class="flex flex-col">
+      <Label
+        for="password_input"
+        class="mb-1 text-sm leading-none text-(--secondary-color)"
+      >
+        Password
+      </Label>
+
+      <div class="flex flex-col gap-1">
+        <Input
+          id="password_input"
+          name="password_input"
+          type="password"
+          placeholder="Password"
+          autocomplete="current-password"
+          variant="default_input"
+          required
+        />
+        <Paragraph size="sm" class="mb-2" variant="auth_text_paragraph">
+          Forgot your password? Update it{" "}
+          <Button as="a" size="sm" href="/forgot-password" variant="text_link">
+            here
+          </Button>
+          .
+        </Paragraph>
+      </div>
+    </div>
+  </div>
+
+  <SubmitButton variant="secondary_button">Login</SubmitButton>
 </form>
+
+<script>
+  import {
+    validateUserLoginInput,
+    validateLoginPasswordInput,
+  } from "@/lib/utils/validators/user_input_validators"
+
+  import { toast } from "../starwind/toast"
+
+  const loginUserForm =
+    document.querySelector<HTMLFormElement>(".login-user-form")
+
+  loginUserForm?.addEventListener("submit", (e) => loginUser(e))
+
+  async function loginUser(e: SubmitEvent) {
+    e.preventDefault()
+
+    if (!loginUserForm) {
+      return
+    }
+
+    const formData = new FormData(loginUserForm)
+
+    // USERNAME OR EMAIL //
+    const userNameOrEmailInput = formData.get("identifier_input") as
+      string | null
+
+    if (!userNameOrEmailInput?.trim()) {
+      toast({
+        variant: "error",
+        title: "Error!",
+        description: "Please enter your username or email address.",
+        duration: 3000,
+      })
+
+      return
+    }
+
+    const isUserNameOrEmailValid = validateUserLoginInput(userNameOrEmailInput)
+
+    if (!isUserNameOrEmailValid) {
+      return
+    }
+
+    // PASSWORD //
+    const passwordInput = formData.get("password_input") as string | null
+
+    if (!passwordInput?.trim()) {
+      toast({
+        variant: "error",
+        title: "Error!",
+        description: "Please enter your password.",
+        duration: 3000,
+      })
+
+      return
+    }
+
+    const isPasswordValid = validateLoginPasswordInput(passwordInput)
+
+    if (!isPasswordValid) {
+      return
+    }
+
+    // SEND DATA TO ENDPOINT //
+    const result = await fetch("/apis/users/api-login-user", {
+      method: "POST",
+      body: formData,
+    })
+
+    const response = await result.json()
+
+    if (!result.ok) {
+      toast({
+        variant: "error",
+        title: "Error!",
+        description: response.error,
+        duration: 3000,
+      })
+
+      return
+    }
+
+    const duration: number = 3000
+
+    toast({
+      variant: "success",
+      title: "Success!",
+      description: "User successfully logged in",
+      duration: duration,
+    })
+
+    loginUserForm.reset()
+    setTimeout(() => (location.href = "/dashboard"), duration)
+  }
+</script>
