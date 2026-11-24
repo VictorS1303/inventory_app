@@ -41,6 +41,10 @@ const cards = user
       },
     ]
   : []
+
+const loggedInUser = Astro.locals.user
+
+console.log("Logged in user: ", loggedInUser)
 ---
 
 <UserSingleViewPageLayout title={`Welcome, ${user?.username}!`}>
@@ -55,51 +59,53 @@ const cards = user
         {user?.username}
       </Heading>
 
-      <div class="flex items-center justify-between w-full">
-        <div class="product-action-buttons-container flex items-center gap-3">
-          <DialogTrigger targetId="edit_username_dialog" asChild>
-            <Button
-              size="edit_button_sm"
-              variant="edit_button"
-              id="edit_user_name_button"
-              data-user-id={user?.id}
-              data-current-user-name={user?.username}
-            >
-              Edit username
-            </Button>
-          </DialogTrigger>
+      {loggedInUser?.id === user?.id && (
+        <div class="flex items-center justify-between w-full">
+          <div class="product-action-buttons-container flex items-center gap-3">
+            <DialogTrigger targetId="edit_username_dialog" asChild>
+              <Button
+                size="edit_button_sm"
+                variant="edit_button"
+                id="edit_user_name_button"
+                data-user-id={user?.id}
+                data-current-user-name={user?.username}
+              >
+                Edit username
+              </Button>
+            </DialogTrigger>
 
-          <DialogTrigger targetId="edit_user_email_dialog" asChild>
-            <Button
-              size="edit_button_sm"
-              variant="edit_button"
-              id="edit_user_email_button"
-              data-user-id={user?.id}
-              data-current-user-email={user?.email}
-            >
-              Edit e-mail
-            </Button>
-          </DialogTrigger>
+            <DialogTrigger targetId="edit_user_email_dialog" asChild>
+              <Button
+                size="edit_button_sm"
+                variant="edit_button"
+                id="edit_user_email_button"
+                data-user-id={user?.id}
+                data-current-user-email={user?.email}
+              >
+                Edit e-mail
+              </Button>
+            </DialogTrigger>
 
-          <DialogTrigger targetId="delete_user_dialog" asChild>
-            <Button
-              size="delete_button_sm"
-              variant="edit_button"
-              id="delete_user_dialog_button"
-              data-user-id={user?.id}
-              data-username={user?.username}
-            >
-              Delete user
-            </Button>
-          </DialogTrigger>
+            <DialogTrigger targetId="delete_user_dialog" asChild>
+              <Button
+                size="delete_button_sm"
+                variant="edit_button"
+                id="delete_user_dialog_button"
+                data-user-id={user?.id}
+                data-username={user?.username}
+              >
+                Delete user
+              </Button>
+            </DialogTrigger>
+          </div>
+
+          <div class="hidden md:flex">
+            <GlobalBackButton class="hidden md:flex" as="a" href="/users">
+              <span>users</span>
+            </GlobalBackButton>
+          </div>
         </div>
-
-        <div class="hidden md:flex">
-          <GlobalBackButton class="hidden md:flex" as="a" href="/users">
-            <span>users</span>
-          </GlobalBackButton>
-        </div>
-      </div>
+      )}
     </div>
   </div>
 
