@@ -18,8 +18,7 @@ const { user } = Astro.locals
 const username = user?.user_name
 ---
 
-<!-- defaultOpen -->
-<Dialog id="log_out_dialog">
+<Dialog id="log_out_dialog" defaultOpen={false}>
   <DialogTrigger asChild>
     <Button
       variant="menu_link_lg"
