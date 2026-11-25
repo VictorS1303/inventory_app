@@ -1,21 +1,18 @@
 ---
-import { Dialog, DialogTrigger, DialogContent, DialogHeader, DialogFooter, DialogTitle, DialogDescription, DialogClose } from "@/components/starwind/dialog"
+import { Dialog, DialogContent } from "@/components/starwind/dialog"
 import Button from "../starwind/button/Button.astro"
 import DialogCloseXButton from "../buttons/DialogCloseXButton.astro"
+import LogOutDialog from "./LogOutDialog.astro"
 ---
 
-<Dialog class="z-[10000000000]" id="menu-dialog">
+<Dialog class="z-[10000]" id="menu-dialog" defaultOpen>
   <DialogContent variant="mobile_menu_dialog_content">
-  <DialogCloseXButton variant="menu_close_button" />
+    <DialogCloseXButton variant="menu_close_button" />
 
-  <Button variant="menu_link_lg" as="a" href="/profile">
-    Profile
-  </Button>
-
-  <DialogTrigger targetId="log-out-dialog" asChild>
-    <Button variant="menu_link_lg">
-      Log Out
+    <Button variant="menu_link_lg" as="a" href="/profile">
+      Profile
     </Button>
-  </DialogTrigger>
-</DialogContent>
+
+    <LogOutDialog />
+  </DialogContent>
 </Dialog>

@@ -471,3 +471,26 @@ export const getSingleUserBySlug = async (
         slug: slugifyUserName(user.username)
     }
 }
+
+// AUTH //
+export const getActiveUserSession = async (
+    hashedSessionToken: string
+) =>
+{
+    const userSession = await pool.query(
+        'SELECT session_token_hash FROM user_sessions WHERE session_token_hash = $1',
+        [hashedSessionToken]
+    )
+
+    return userSession.rows[0] ?? null
+}
+
+export const deleteActiveUserSession = async (
+    hashedCookie: string
+) =>
+{
+    await pool.query(
+        'DELETE FROM user_sessions WHERE session_token_hash = $1',
+        [hashedCookie]
+    )
+}

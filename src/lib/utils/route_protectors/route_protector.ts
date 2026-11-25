@@ -1,9 +1,12 @@
 export const isProtectedRoute = (
-    pathname: string,
-    unoprotectedRoutes: string[] = [
-        '/', '/register-user', '/apis/users/api-login-user'
-    ]
+    pathname: string
 ): boolean =>
 {
+    const unoprotectedRoutes = [
+        '/',
+        '/register-user'
+    ]
+
     return !unoprotectedRoutes.includes(pathname)
+        && !pathname.startsWith('/apis/')
 }

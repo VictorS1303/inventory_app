@@ -10,10 +10,12 @@ import Button from "@/components/starwind/button/Button.astro"
 import UpdateProductForm from "@/components/forms/UpdateProductForm.astro"
 import MenuDialog from "@/components/dialogs/MenuDialog.astro"
 import { Toaster } from "@/components/starwind/toast"
-
-const { isUserAuthenticated } = Astro.props
+import LogOutDialog from "@/components/dialogs/LogOutDialog.astro"
 
 const { title } = Astro.props
+
+const user = Astro.locals.user
+const isUserAuthenticated = !!user
 ---
 
 <!doctype html>

@@ -1,0 +1,145 @@
+---
+import DialogTitle from "node_modules/@starwind-ui/astro/src/dialog/DialogTitle.astro"
+import DialogCloseXButton from "../buttons/DialogCloseXButton.astro"
+import Paragraph from "../paragraphs/Paragraph.astro"
+import Button from "../starwind/button/Button.astro"
+import {
+  Dialog,
+  DialogTrigger,
+  DialogContent,
+  DialogClose,
+  DialogHeader,
+} from "../starwind/dialog"
+
+import Heading from "@/components/headings/Heading.astro"
+
+const { user } = Astro.locals
+
+const username = user?.user_name
+---
+
+<!-- defaultOpen -->
+<Dialog id="log_out_dialog">
+  <DialogTrigger asChild>
+    <Button
+      variant="menu_link_lg"
+      id="logout_dialog_open_button"
+      S
+      data-user-name={username}
+    >
+      Log Out
+    </Button>
+  </DialogTrigger>
+
+  <DialogContent variant="default">
+    <DialogCloseXButton />
+    <DialogTitle class="text-center uppercase">
+      <Heading as="h3" size="md" class="mt-6" variant="form_heading">
+        Log out <span data-user-name-logout-heading />
+      </Heading>
+    </DialogTitle>
+
+    <Paragraph class="text-center mt-2" variant="lead">
+      Are you sure you want to log out from your account,{" "}
+      <span data-user-name-logout-text></span>?
+    </Paragraph>
+
+    <div class="action-buttons-container mt-10 flex justify-center gap-4">
+      <DialogClose asChild>
+        <Button
+          class="w-full uppercase font-semibold"
+          variant="button_secondary"
+        >
+          Cancel
+        </Button>
+      </DialogClose>
+
+      <Button
+        class="w-full uppercase font-semibold"
+        id="confirm_logout_button"
+        variant="button_secondary"
+      >
+        Log Out
+      </Button>
+    </div>
+  </DialogContent>
+</Dialog>
+
+<script>
+  import { toast } from "../starwind/toast"
+
+  const confirmLogOutUserDialogOpenButton =
+    document.querySelector<HTMLButtonElement>("#logout_dialog_open_button")
+
+  const confirmLogOutUserDialog =
+    document.querySelector<HTMLDialogElement>("#log_out_dialog")
+
+  const confirmLogOutUserButton = document.querySelector<HTMLButtonElement>(
+    "#confirm_logout_button",
+  )
+
+  const confirmLogOutUserNameHeading = document.querySelector<HTMLElement>(
+    "[data-user-name-logout-heading]",
+  )
+
+  const confirmLogOutUserNameText = document.querySelector<HTMLElement>(
+    "[data-user-name-logout-text]",
+  )
+
+  confirmLogOutUserDialogOpenButton?.addEventListener(
+    "click",
+    populateLogOutUserDialog,
+  )
+
+  confirmLogOutUserButton?.addEventListener("click", logOutUser)
+
+  function populateLogOutUserDialog(e: MouseEvent) {
+    if (!confirmLogOutUserDialog) {
+      return
+    }
+
+    if (confirmLogOutUserNameHeading) {
+      confirmLogOutUserNameHeading.textContent =
+        confirmLogOutUserDialogOpenButton?.dataset.userName
+    }
+
+    if (confirmLogOutUserNameText) {
+      confirmLogOutUserNameText.textContent =
+        confirmLogOutUserDialogOpenButton?.dataset.userName
+    }
+  }
+
+  async function logOutUser(e: MouseEvent) {
+    if (!confirmLogOutUserButton) {
+      return
+    }
+
+    const userId = confirmLogOutUserButton.dataset.id
+
+    try {
+      const response = await fetch("/apis/users/api-logout-user", {
+        method: "POST",
+      })
+
+      const result = await response.json()
+      if (!response.ok || !result.success) {
+        console.error("Failed to log out user:", result.error)
+        return
+      }
+
+      let duration: number = 2000
+
+      toast({
+        title: "Success",
+        description: "User logged out successfully!",
+        variant: "success",
+        duration: duration,
+      })
+
+      confirmLogOutUserDialog?.dispatchEvent(new CustomEvent("dialog:close"))
+      setTimeout(() => (location.href = "/products"), duration)
+    } catch (error) {
+      console.error("Failed to delete product:", error)
+    }
+  }
+</script>

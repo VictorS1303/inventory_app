@@ -20,10 +20,6 @@ export const onRequest = defineMiddleware(async (context, next) =>
         // VALIDATED SESSION RESULT //
         const validatedSessionResult = await validateSessionResult(hashedSessionToken)
 
-        console.log('Session token exists:', !!sessionToken)
-        console.log('Validated session:', !!validatedSessionResult)
-        console.log('Current route:', context.url.pathname)
-
         const authenticatedUser = validatedSessionResult
 
         if(!authenticatedUser)
@@ -32,6 +28,8 @@ export const onRequest = defineMiddleware(async (context, next) =>
             {
                 path: '/'
             })
+
+            console.log('Logout cookie deletion executed')
         }
         else
         {

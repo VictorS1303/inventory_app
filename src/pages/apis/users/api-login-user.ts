@@ -105,9 +105,6 @@ export const POST: APIRoute = async ({ request, cookies }) =>
     try
     {
         // INSERT SESSION IN POSTGRES //
-        console.log('Session expiration:', sessionExpiration)
-        console.log('Valid date:', !Number.isNaN(sessionExpiration.getTime()))
-        
         const userSession = await setSessionExpiration(
             authenticatedUser.id,
             hashedSessionToken,

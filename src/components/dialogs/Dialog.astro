@@ -1,52 +1,53 @@
 ---
 import {
-    Dialog,
-    DialogContent,
-    DialogHeader,
-    DialogTitle,
-    DialogDescription
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
 } from "@/components/starwind/dialog"
 
 interface Props {
-    class?: string
-    id?: string
-    contentClass?: string
+  class?: string
+  id?: string
+  contentClass?: string
 }
 
 const { class: className, contentClass, id } = Astro.props
 ---
 
 <Dialog class:list={["my-4", className]} id={id}>
-    <DialogContent class={`${className ?? ''} relative flex min-h-[425px] flex-col items-center justify-between gap-4 !py-0"`}
-    >
-        <div class="absolute top-3 left-3">
-            <slot name="back_button" />
-        </div>
+  <DialogContent
+    class={`${className ?? ""} relative flex min-h-[425px] flex-col items-center justify-between gap-4 !py-0`}
+  >
+    <div class="absolute top-3 left-3">
+      <slot name="back_button" />
+    </div>
 
-        <div class="absolute top-3 left-3">
-            <slot name="avatar" />
-        </div>
+    <div class="absolute top-3 left-3">
+      <slot name="avatar" />
+    </div>
 
-        <div class="absolute top-3 right-3">
-            <slot name="close_button" />
-        </div>
+    <div class="absolute top-3 right-3">
+      <slot name="close_button" />
+    </div>
 
-        <DialogHeader class="mt-7 w-full text-center">
-            <DialogTitle class="text-center uppercase">
-                <slot name="heading" />
-            </DialogTitle>
+    <DialogHeader class="mt-7 w-full text-center">
+      <DialogTitle class="text-center uppercase">
+        <slot name="heading" />
+      </DialogTitle>
 
-            <DialogDescription class="text-center">
-                <slot name="description" />
-            </DialogDescription>
-        </DialogHeader>
+      <DialogDescription class="text-center">
+        <slot name="description" />
+      </DialogDescription>
+    </DialogHeader>
 
-        <div class="mb-3 flex w-full flex-1 flex-col">
-            <slot />
-        </div>
+    <div class="mb-3 flex w-full flex-1 flex-col">
+      <slot />
+    </div>
 
-        <div class="w-full">
-            <slot name="action" />
-        </div>
-    </DialogContent>
+    <div class="w-full">
+      <slot name="action" />
+    </div>
+  </DialogContent>
 </Dialog>
