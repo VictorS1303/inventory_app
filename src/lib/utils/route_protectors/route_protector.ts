@@ -4,7 +4,8 @@ export const isProtectedRoute = (
 {
     const unoprotectedRoutes = [
         '/',
-        '/register-user'
+        '/register-user',
+        '/forgot-password'
     ]
 
     return !unoprotectedRoutes.includes(pathname)

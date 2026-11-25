@@ -16,7 +16,6 @@ const errorResponse = (error: string, status: number) =>
 
 export const POST: APIRoute = async ({ cookies }) =>
 {
-    console.log('LOGOUT ENDPOINT REACHED')
 
     // GET ACTIVE COOKIE //
     const activeCookie = cookies.get('user-session-token')?.value

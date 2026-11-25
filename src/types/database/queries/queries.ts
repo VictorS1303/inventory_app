@@ -494,3 +494,33 @@ export const deleteActiveUserSession = async (
         [hashedCookie]
     )
 }
+
+export const getCurrentPasswordHash = async (
+    userId: string
+) =>
+{
+    const result = await pool.query(
+        'SELECT password_hash FROM users WHERE id = $1',
+        [userId]
+    )
+
+    return result.rows[0].password_hash ?? null
+}
+
+export const updateUserPasswordHash = async (
+    passwordHash: string,
+    id: string
+) =>
+{
+    const result = await pool.query(
+        `
+            UPDATE users
+            SET password_hash = $1
+            WHERE id = $2
+            RETURNING password_hash
+        `,
+        [passwordHash, id]
+    )
+
+    return result.rows[0].password_hash ?? null
+}

@@ -42,7 +42,14 @@ export const onRequest = defineMiddleware(async (context, next) =>
     const pathname = context.url.pathname
     const authenticatedUser = context.locals.user
 
-    if(authenticatedUser && pathname === '/')
+    if(
+        authenticatedUser &&
+        (
+            pathname === '/' ||
+            pathname === '/forgot-password' ||
+            pathname === '/register-user'
+        )
+    )
     {
         return context.redirect('/dashboard')
     }
