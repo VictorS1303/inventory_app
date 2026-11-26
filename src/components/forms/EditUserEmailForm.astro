@@ -95,6 +95,10 @@ const {
 </form>
 
 <script>
+  import { validateEmailInput } from "@/lib/utils/validators/user_input_validators"
+  import { toast } from "../starwind/toast"
+  import { validateUserEmailRepeatRegex } from "@/lib/utils/validators/regex_validators"
+
   const editUserEmailButton = document.querySelector<HTMLButtonElement>(
     "#edit_user_email_button",
   )
@@ -102,7 +106,14 @@ const {
   const editUserEmailForm =
     document.querySelector<HTMLFormElement>(".edit-email-form")
 
+  const editUserEmailDialog = document.querySelector<HTMLDialogElement>(
+    "#edit_user_email_dialog",
+  )
+
   editUserEmailButton?.addEventListener("click", populateUpdateUserEmailForm)
+  editUserEmailForm?.addEventListener("submit", (e: SubmitEvent) =>
+    editUserEmail(e),
+  )
 
   function populateUpdateUserEmailForm() {
     const currentEmailInput = document.querySelector<HTMLInputElement>(
@@ -114,5 +125,81 @@ const {
     }
 
     currentEmailInput.value = currentEmailInput.dataset.currentUserEmail ?? ""
+  }
+
+  async function editUserEmail(e: SubmitEvent) {
+    e.preventDefault()
+
+    if (!editUserEmailForm) {
+      return
+    }
+
+    // GET FORM DATA //
+    const formData = new FormData(editUserEmailForm)
+
+    const newUserEmailInput = formData.get("new_user_email_input") as string
+    const repeatNewUserEmailInput = formData.get(
+      "repeat_new_user_email_input",
+    ) as string
+
+    // VALIDATE NEW E-MAIL //
+    const isNewUserEmailValid = validateEmailInput(newUserEmailInput)
+
+    if (!isNewUserEmailValid) {
+      return
+    }
+
+    // VALIDATE REPEATED E-MAIL //
+    const repeatEmailError = validateUserEmailRepeatRegex(
+      repeatNewUserEmailInput,
+      newUserEmailInput,
+    )
+
+    if (repeatEmailError) {
+      toast({
+        title: "Error on e-mail",
+        description: repeatEmailError,
+        variant: "error",
+      })
+
+      return
+    }
+
+    // UPDATE E-MAIL //
+    try {
+      const response = await fetch("/apis/users/api-update-user-email", {
+        method: "POST",
+        body: formData,
+      })
+
+      const result = await response.json()
+
+      if (!response.ok) {
+        toast({
+          title: "Error",
+          description: result.error,
+          variant: "error",
+        })
+
+        return
+      }
+
+      toast({
+        title: "Success",
+        description: result.message,
+        variant: "success",
+      })
+
+      editUserEmailForm.reset()
+      editUserEmailDialog?.dispatchEvent(new CustomEvent("dialog:close"))
+    } catch (error) {
+      console.error("Failed to update e-mail:", error)
+
+      toast({
+        title: "Error",
+        description: "Failed to update e-mail",
+        variant: "error",
+      })
+    }
   }
 </script>

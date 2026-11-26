@@ -19,6 +19,7 @@ import {
   validateUserLoginRegex,
   validateUserNameRegex,
   validateRepeatUserNameRegex,
+  validateUserEmailRepeatRegex,
 } from '@/lib/utils/validators/regex_validators'
 
 
@@ -111,6 +112,23 @@ export const validateEmailInput = (value: string): boolean =>
   return true
 }
 
+export const validateRepeatEmailInput = (value: string, email: string): boolean =>
+{
+  const emailError = validateUserEmailRepeatRegex(value, email)
+
+  if (emailError)
+  {
+    toast({
+      title: 'Error on e-mail',
+      description: emailError,
+      variant: 'error'
+    })
+
+    return false
+  }
+
+  return true
+}
 
 export const validateUserLoginInput = (value: string): boolean =>
 {
