@@ -1,117 +1,233 @@
 ---
-import { Input } from '@/components/starwind/input'
-import Label from '../starwind/label'
-import SubmitButton from '@/components/buttons/SubmitButton.astro'
+import { Input } from "@/components/starwind/input"
+import Label from "../starwind/label"
+import SubmitButton from "@/components/buttons/SubmitButton.astro"
 
-import type { UpdateUserNameForm as UpdateUserNameFormProps } from '@/types/ui/forms/forms'
-import Heading from '../headings/Heading.astro'
-import CharacterCounter from '../counters/CharacterCounter.astro'
-import { USER_PASSWORD_MAX_LENGTH } from '@/lib/utils/validators/regex_validators'
+import type { UpdateUserNameForm as UpdateUserNameFormProps } from "@/types/ui/forms/forms"
+import Heading from "../headings/Heading.astro"
+import CharacterCounter from "../counters/CharacterCounter.astro"
+import { USER_NAME_MAX_LENGTH } from "@/lib/utils/validators/regex_validators"
 
-const { id, class: className, userId, ...rest } = Astro.props as UpdateUserNameFormProps
+const {
+  id,
+  class: className,
+  userId,
+  ...rest
+} = Astro.props as UpdateUserNameFormProps
 ---
 
 <form
-    id={id}
-    data-user-id={userId}
-    class={`edit-username-form flex h-full w-full flex-1 flex-col ${className ?? ""}`}
-    {...rest}
-    novalidate
+  id={id}
+  data-user-id={userId}
+  class={`edit-username-form flex h-full w-full flex-1 flex-col ${className ?? ""}`}
+  {...rest}
+  novalidate
 >
-    <Heading variant="form_heading" size="2xl" as="h4">
-      Update Username
-    </Heading>
+  <Heading variant="form_heading" size="2xl" as="h4">
+    Update Username
+  </Heading>
 
-    <div class="flex flex-col gap-4">
-        <div class="flex flex-col">
-            <Label class="text-sm leading-none text-(--tertiary-color)">
-                Current username
-            </Label>
-            <Input
-                id="current_username_input"
-                name="current_username_input"
-                type="text"
-                placeholder="Current username"
-                variant="default_input"
-                disabled
-            />
-        </div>
-
-        <div class="flex flex-col">
-            <div class="mb-1 flex items-center justify-between gap-2">
-                <Label for="password_input" class="text-sm leading-none text-(--secondary-color)">
-                    New username
-                </Label>
-                <CharacterCounter
-                    targetInputId="password_input"
-                    maxLength={USER_PASSWORD_MAX_LENGTH}
-                    class="text-xs leading-none"
-                />
-            </div>
-            <Input
-                id="new_username_input"
-                name="new_username_input"
-                type="text"
-                placeholder="Current username"
-                variant="default_input"
-                required
-            />
-        </div>
-
-        <div class="flex flex-col">
-            <div class="mb-1 flex items-center justify-between gap-2">
-                <Label for="password_input" class="text-sm leading-none text-(--secondary-color)">
-                    Repeat new username
-                </Label>
-                <CharacterCounter
-                    targetInputId="password_input"
-                    maxLength={USER_PASSWORD_MAX_LENGTH}
-                    class="text-xs leading-none"
-                />
-            </div>
-            <Input
-                id="repeat_new_username_input"
-                name="repeat_new_username_input"
-                type="text"
-                placeholder="Current username"
-                variant="default_input"
-                required
-            />
-        </div>
-
+  <div class="flex flex-col gap-4">
+    <div class="flex flex-col">
+      <Label class="text-sm leading-none text-(--tertiary-color)">
+        Current username
+      </Label>
+      <Input
+        id="current_username_input"
+        name="current_username_input"
+        type="text"
+        placeholder="Current username"
+        variant="default_input"
+        disabled
+      />
     </div>
 
-    <SubmitButton variant="submit_button">
-      Update
-    </SubmitButton>
+    <div class="flex flex-col">
+      <div class="mb-1 flex items-center justify-between gap-2">
+        <Label
+          for="new_username_input"
+          class="text-sm leading-none text-(--secondary-color)"
+        >
+          New username
+        </Label>
+        <CharacterCounter
+          targetInputId="new_username_input"
+          maxLength={USER_NAME_MAX_LENGTH}
+          class="text-xs leading-none"
+        />
+      </div>
+      <Input
+        id="new_username_input"
+        name="new_username_input"
+        type="text"
+        placeholder="New username"
+        variant="default_input"
+        required
+      />
+    </div>
+
+    <div class="flex flex-col">
+      <div class="mb-1 flex items-center justify-between gap-2">
+        <Label
+          for="password_input"
+          class="text-sm leading-none text-(--secondary-color)"
+        >
+          Repeat new username
+        </Label>
+        <CharacterCounter
+          targetInputId="password_input"
+          maxLength={USER_NAME_MAX_LENGTH}
+          class="text-xs leading-none"
+        />
+      </div>
+      <Input
+        id="repeat_new_username_input"
+        name="repeat_new_username_input"
+        type="text"
+        placeholder="Repeat new username"
+        variant="default_input"
+        required
+      />
+    </div>
+  </div>
+
+  <SubmitButton variant="submit_button">Update</SubmitButton>
 </form>
 
 <script>
-  const editUserNameButton = document.querySelector<HTMLButtonElement>('#edit_user_name_button')
-  const editUserNameForm = document.querySelector<HTMLFormElement>('.edit-username-form')
+  import {
+    validateUserNameInput,
+    validateRepeatUserNameInput,
+  } from "@/lib/utils/validators/user_input_validators"
 
-  console.log("Edit user name form: ", editUserNameForm)
-  
-  
-  editUserNameButton?.addEventListener('click', populateUpdateUserNameForm)
+  import { toast } from "../starwind/toast"
 
-  function populateUpdateUserNameForm(e: MouseEvent)
-  {
-    const currentUserNameInput = document.querySelector<HTMLInputElement>('#current_username_input')
-    
-    if(!editUserNameForm)  
-    {
+  const editUserNameButton = document.querySelector<HTMLButtonElement>(
+    "#edit_user_name_button",
+  )
+  const editUserNameForm = document.querySelector<HTMLFormElement>(
+    ".edit-username-form",
+  )
+
+  const editUserNameDialog = document.querySelector<HTMLDialogElement>(
+    "#edit_username_dialog",
+  )
+
+  const formData = new FormData(editUserNameForm)
+
+  const newUserNameInput = formData.get("new_username_input") as string | null
+  const newRepeatUserNameInput = formData.get("new_repeat_username_input") as
+    string | null
+
+  editUserNameButton?.addEventListener("click", populateUpdateUserNameForm)
+  editUserNameForm?.addEventListener("submit", (e: SubmitEvent) =>
+    updateUserName(e),
+  )
+
+  function populateUpdateUserNameForm(e: MouseEvent) {
+    const currentUserNameInput = document.querySelector<HTMLInputElement>(
+      "#current_username_input",
+    )
+
+    if (!editUserNameForm) {
       return
     }
 
-    if(editUserNameForm)
-    {
-     editUserNameForm.dataset.id = editUserNameButton?.dataset.userId ?? ''
+    if (editUserNameForm) {
+      editUserNameForm.dataset.userId = editUserNameButton?.dataset.userId ?? ""
     }
 
-    if(currentUserNameInput)
-    {
-      currentUserNameInput.value = editUserNameButton?.dataset.currentUserName ?? ''
+    if (currentUserNameInput) {
+      currentUserNameInput.value =
+        editUserNameButton?.dataset.currentUserName ?? ""
+    }
+  }
+
+  async function updateUserName(e: SubmitEvent) {
+    e.preventDefault()
+
+    if (!editUserNameForm) {
+      return
+    }
+
+    // GET FORM DATA //
+    const formData = new FormData(editUserNameForm)
+
+    const newUserNameInput = formData.get("new_username_input") as string
+    const repeatNewUserNameInput = formData.get(
+      "repeat_new_username_input",
+    ) as string
+
+    // VALIDATE NEW USERNAME //
+    const isNewUserNameValid = validateUserNameInput(newUserNameInput)
+
+    if (!isNewUserNameValid) {
+      return
+    }
+
+    // VALIDATE REPEATED USERNAME //
+    const areUserNamesMatching = validateRepeatUserNameInput(
+      newUserNameInput,
+      repeatNewUserNameInput,
+    )
+
+    if (!areUserNamesMatching) {
+      return
+    }
+
+    // GET USER ID //
+    const userId = editUserNameForm.dataset.userId
+
+    if (!userId) {
+      toast({
+        title: "Error",
+        description: "User ID is missing",
+        variant: "error",
+      })
+
+      return
+    }
+
+    formData.set("user_id", userId)
+
+    // UPDATE USERNAME //
+    try {
+      const response = await fetch("/apis/users/api-update-username", {
+        method: "PATCH",
+        body: formData,
+      })
+
+      const result = await response.json()
+
+      if (!response.ok) {
+        toast({
+          title: "Error",
+          description: result.error,
+          variant: "error",
+        })
+
+        return
+      }
+
+      toast({
+        title: "Success",
+        description: result.message,
+        variant: "success",
+      })
+
+      // UPDATE URL //
+      location.href = `/users/${result.slug}`
+
+      editUserNameForm?.reset()
+      editUserNameDialog?.dispatchEvent(new CustomEvent("dialog:close"))
+    } catch (error) {
+      console.error("Failed to update username:", error)
+
+      toast({
+        title: "Error",
+        description: "Failed to update username",
+        variant: "error",
+      })
     }
   }
 </script>

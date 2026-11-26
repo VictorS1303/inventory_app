@@ -39,6 +39,42 @@ export const validateUserLastNameRegex = (value: string): string | null =>
     return null
 }
 
+
+// USERNAME //
+export const USER_NAME_MIN_LENGTH = USER_FIRST_NAME_MIN_LENGTH
+export const USER_NAME_MAX_LENGTH = USER_LAST_NAME_MAX_LENGTH
+const REGEX_USER_NAME = new RegExp(`^.{${USER_NAME_MIN_LENGTH},${USER_NAME_MAX_LENGTH}}$`)
+
+export const validateUserNameRegex = (value: string): string | null =>
+{
+    if(!value || value.trim() === '')
+    {
+        return 'Username is required'
+    }
+
+    if(!REGEX_USER_NAME.test(value.trim()))
+    {
+        return `Username must be between ${USER_NAME_MIN_LENGTH} and ${USER_NAME_MAX_LENGTH} characters long.`
+    }
+
+    return null
+}
+
+// REPEAT USERNAME //
+export const validateRepeatUserNameRegex = (newUserName: string, repeatNewUserName: string): string | null =>
+{
+    if(!newUserName || !repeatNewUserName || repeatNewUserName.trim() === '')
+    {
+        return 'Usernames required'
+    }
+    if(newUserName !== repeatNewUserName)
+    {
+        return 'Usernames do not match'
+    }
+
+    return null
+}
+
 // EMAIL //
 export const REGEX_USER_EMAIL = /^(([^<>()[\]\\.,;:\s@"]+(\.[^<>()[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/
 

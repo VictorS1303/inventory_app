@@ -15,9 +15,10 @@ import {
   validateProductCurrentStockAmountRegex,
   validateProductMinimumStockAmountRegex,
   validateProductPurchasePriceRegex,
-  validateSaleQuantityRegex,
   validateProductAmountSoldRegex,
-  validateUserLoginRegex
+  validateUserLoginRegex,
+  validateUserNameRegex,
+  validateRepeatUserNameRegex,
 } from '@/lib/utils/validators/regex_validators'
 
 
@@ -55,6 +56,43 @@ export const validateLastNameInput = (value: string): boolean =>
   return true
 }
 
+
+// USERNAME //
+export const validateUserNameInput = (value: string): boolean =>
+{
+  const userNameError = validateUserNameRegex(value)
+
+  if (userNameError)
+  {
+    toast({
+      title: 'Error on username',
+      description: userNameError,
+      variant: 'error',
+    })
+    return false
+  }
+
+  return true
+}
+
+
+// REPEAT USERNAME //
+export const validateRepeatUserNameInput = (newUserName: string, repeatNewUserName: string): boolean =>
+{
+  const error = validateRepeatUserNameRegex(newUserName, repeatNewUserName)
+
+  if (error)
+  {
+    toast({
+      title: 'Error on repeated username',
+      description: error,
+      variant: 'error',
+    })
+    return false
+  }
+
+  return true
+}
 
 // EMAIL //
 export const validateEmailInput = (value: string): boolean =>

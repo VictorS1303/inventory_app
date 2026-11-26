@@ -524,3 +524,41 @@ export const updateUserPasswordHash = async (
 
     return result.rows[0].password_hash ?? null
 }
+
+export const getCurrentUserName = async (
+    id: string
+) =>
+{
+    const result = await pool.query(
+        'SELECT user_name FROM users WHERE id = $1',
+        [id]
+    )
+
+    return result.rows[0]?.user_name ?? null
+}
+
+export const checkUserNameExistence = async (
+    newUserName: string,
+    id: string
+) =>
+{
+    const result = await pool.query(
+        'SELECT user_name FROM users WHERE user_name = $1 AND id != $2',
+        [newUserName, id]
+    )
+
+    return result.rows.length > 0
+}
+
+export const updateUserNameById = async (
+    newUserName: string,
+    id: string
+) =>
+{
+    const result = await pool.query(
+        'UPDATE users SET user_name = $1 WHERE id = $2 RETURNING user_name',
+        [newUserName, id]
+    )
+
+    return result.rows[0]?.user_name ?? null
+}

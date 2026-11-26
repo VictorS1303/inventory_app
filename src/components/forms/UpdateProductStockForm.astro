@@ -257,22 +257,17 @@ const { id, class: className, ...rest } = Astro.props as UpdateProductFormProps
 
     const formData = new FormData(updateProductStockForm)
 
-    const openingStockAmount =
-      formData.get("opening_stock_amount")?.toString() ?? ""
+    const openingStockAmount = formData.get("opening_stock_amount")
 
-    const currentStockAmount =
-      formData.get("current_stock_amount")?.toString() ?? ""
+    const currentStockAmount = formData.get("current_stock_amount")
 
-    const minimumStockAmount =
-      formData.get("minimum_stock_amount")?.toString() ?? ""
+    const minimumStockAmount = formData.get("minimum_stock_amount")
 
-    const productPurchasePrice =
-      formData.get("product_purchase_price")?.toString() ?? ""
+    const productPurchasePrice = formData.get("product_purchase_price")
 
-    const productSalesPrice =
-      formData.get("product_sales_price")?.toString() ?? ""
+    const productSalesPrice = formData.get("product_sales_price")
 
-    const productName = formData.get("product_item_name")?.toString() ?? ""
+    const productName = formData.get("product_item_name")
 
     const productImage = formData.get("product_image") as File | null
 
@@ -284,31 +279,35 @@ const { id, class: className, ...rest } = Astro.props as UpdateProductFormProps
       return
     }
 
-    const isCurrentStockAmountValid =
-      validateProductCurrentStockAmountInput(currentStockAmount)
+    const isCurrentStockAmountValid = validateProductCurrentStockAmountInput(
+      String(currentStockAmount),
+    )
 
     if (!isCurrentStockAmountValid) {
       return
     }
 
-    const isMinimumStockAmountValid =
-      validateProductMinimumStockAmountInput(minimumStockAmount)
+    const isMinimumStockAmountValid = validateProductMinimumStockAmountInput(
+      String(minimumStockAmount),
+    )
 
     if (!isMinimumStockAmountValid) {
       return
     }
 
-    const isProductPurchasePriceValid =
-      validateProductPurchasePriceInput(productPurchasePrice)
+    const isProductPurchasePriceValid = validateProductPurchasePriceInput(
+      String(productPurchasePrice),
+    )
 
     if (!isProductPurchasePriceValid) {
       return
     }
 
-    const isProductSalesPriceValid =
-      validateProductSalesPriceInput(productSalesPrice)
+    const isProductSalesPriceValid = validateProductSalesPriceInput(
+      String(productSalesPrice),
+    )
 
-    const isProductNameValid = validateProductNameInput(productName)
+    const isProductNameValid = validateProductNameInput(String(productName))
 
     if (!isProductNameValid) {
       return
