@@ -56,8 +56,8 @@ console.log("Current user e-mail: ", currentUserEmail)
         {user?.username}
       </Heading>
 
-      {loggedInUser?.id === user?.id && (
-        <div class="flex items-center justify-between w-full">
+      <div class="flex items-center justify-between w-full">
+        {loggedInUser?.id === user?.id ? (
           <div class="product-action-buttons-container flex items-center gap-3">
             <DialogTrigger targetId="edit_username_dialog" asChild>
               <Button
@@ -95,14 +95,16 @@ console.log("Current user e-mail: ", currentUserEmail)
               </Button>
             </DialogTrigger>
           </div>
+        ) : (
+          <div class="flex-1"></div>
+        )}
 
-          <div class="hidden md:flex">
-            <GlobalBackButton class="hidden md:flex" as="a" href="/users">
-              <span>users</span>
-            </GlobalBackButton>
-          </div>
+        <div class="hidden md:flex">
+          <GlobalBackButton class="hidden md:flex" href="/users">
+            <span>users</span>
+          </GlobalBackButton>
         </div>
-      )}
+      </div>
     </div>
   </div>
 

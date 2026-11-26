@@ -3,13 +3,17 @@ import { Dialog, DialogContent } from "@/components/starwind/dialog"
 import Button from "../starwind/button/Button.astro"
 import DialogCloseXButton from "../buttons/DialogCloseXButton.astro"
 import LogOutDialog from "./LogOutDialog.astro"
+import { slugifyUserName } from "@/lib/utils/converters/slug_converter"
+
+const user = Astro.locals.user
+const slug = slugifyUserName(user?.user_name)
 ---
 
 <Dialog class="z-[10000]" id="menu-dialog">
   <DialogContent variant="mobile_menu_dialog_content">
     <DialogCloseXButton variant="menu_close_button" />
 
-    <Button variant="menu_link_lg" as="a" href="/profile">
+    <Button variant="menu_link_lg" as="a" href={`/users/${slug}`}>
       Profile
     </Button>
 
