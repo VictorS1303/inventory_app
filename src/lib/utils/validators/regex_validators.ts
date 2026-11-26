@@ -90,6 +90,22 @@ export const validateUserEmailRegex = (value: string): string | null =>
     return null
 }
 
+// REPEAT EMAIL //
+export const validateUserEmailRepeatRegex = (value: string, email: string): string | null =>
+{
+    if(!value || value === '')
+    {
+        return 'E-mail confirmation is required'
+    }
+    if(value !== email)
+    {
+        return 'E-mails do not match'
+    }
+
+    return null 
+}
+
+
 // USER LOGIN //
 export const validateUserLoginRegex = (value: string): string | null =>
 {

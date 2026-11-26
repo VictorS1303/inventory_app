@@ -1,7 +1,7 @@
 
 import type { APIRoute } from 'astro'
 import { validateUserNameRegex, validateRepeatUserNameRegex } from '@/lib/utils/validators/regex_validators'
-import { getCurrentUserName, checkUserNameExistence, updateUserNameById } from '@/types/database/queries/queries'
+import { getCurrentUserName, checkUserNameExistense, updateUserNameById } from '@/types/database/queries/queries'
 import { slugifyUserName } from '@/lib/utils/converters/slug_converter'
 
 const errorResponse = (error: string, status: number) =>
@@ -81,7 +81,7 @@ export const PATCH: APIRoute = async ({ request }) =>
 
 
         // GET AND CHECK IF REQUESTED USERNAME'S ALREADY TAKEN //
-        const isUserNameTaken = await checkUserNameExistence(newUserNameInput, userId)
+        const isUserNameTaken = await checkUserNameExistense(newUserNameInput, userId)
 
         if(isUserNameTaken)
         {

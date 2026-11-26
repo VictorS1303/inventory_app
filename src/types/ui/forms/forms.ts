@@ -25,6 +25,7 @@ export type UpdateUserNameForm = BaseForm &
 export type EditUserEmailForm = BaseForm &
 {
     userId: string,
+    currentUserEmail: string
 }
 
 

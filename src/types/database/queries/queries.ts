@@ -537,7 +537,7 @@ export const getCurrentUserName = async (
     return result.rows[0]?.user_name ?? null
 }
 
-export const checkUserNameExistence = async (
+export const checkUserNameExistense = async (
     newUserName: string,
     id: string
 ) =>
@@ -561,4 +561,30 @@ export const updateUserNameById = async (
     )
 
     return result.rows[0]?.user_name ?? null
+}
+
+export const checkEmailExistense = async (
+    currentEmail: string,
+    id: string
+) =>
+{
+    const result = await pool.query(
+        'SELECT email FROM users WHERE email = $1 AND id != $2',
+        [currentEmail, id]
+    )
+
+    return result.rows[0]?.email ?? null
+}
+
+export const updateUserEmailById = async (
+    newUserEmail: string,
+    id: string
+) =>
+{
+    const result = await pool.query(
+        'UPDATE users SET email = $1 WHERE id = $2 RETURNING email',
+        [newUserEmail, id]
+    )
+
+    return result.rows[0]?.email ?? null
 }

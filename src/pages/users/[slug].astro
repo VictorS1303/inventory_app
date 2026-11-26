@@ -25,10 +25,6 @@ const { username, slug } = Astro.params
 
 const user = await getSingleUserBySlug(slug)
 
-console.log("User: ", user)
-
-console.log("USER", Object.entries({ user }))
-
 const cards = user
   ? [
       {
@@ -43,8 +39,9 @@ const cards = user
   : []
 
 const loggedInUser = Astro.locals.user
+const currentUserEmail = user?.email ?? ""
 
-console.log("Logged in user: ", loggedInUser)
+console.log("Current user e-mail: ", currentUserEmail)
 ---
 
 <UserSingleViewPageLayout title={`Welcome, ${user?.username}!`}>
@@ -127,7 +124,7 @@ console.log("Logged in user: ", loggedInUser)
 
   <!-- Dialogs -->
   <EditUserNameDialog />
-  <EditUserEmailDialog />
+  <EditUserEmailDialog currentUserEmail={currentUserEmail} />
 
   <DeleteUserDialog />
 </UserSingleViewPageLayout>
