@@ -247,8 +247,7 @@ const { className, id, ...rest } = Astro.props as RegisterFormProps
     }
 
     // PASSWORD //
-    const userRepeatPasswordInput = formData.get("repeat_password_input") as
-      string | null
+    const userPasswordInput = formData.get("password_input") as string | null
 
     const isUserPasswordInputValid = validatePasswordInput(userPasswordInput)
 
@@ -257,7 +256,8 @@ const { className, id, ...rest } = Astro.props as RegisterFormProps
     }
 
     // REPEAT PASSWORD //
-    const userPasswordInput = formData.get("password_input") as string | null
+    const userRepeatPasswordInput = formData.get("repeat_password_input") as
+      string | null
 
     const isUserRepeatPasswordInputValid = validatePasswordInput(
       userRepeatPasswordInput,
