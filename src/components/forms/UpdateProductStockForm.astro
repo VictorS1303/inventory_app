@@ -62,6 +62,22 @@ const { id, class: className, ...rest } = Astro.props as UpdateProductFormProps
 
     <div class="flex flex-col">
       <Label
+        for="quantity_sold_input"
+        class="mb-1 text-sm leading-none text-(--secondary-color)"
+      >
+        Quantity Sold
+      </Label>
+      <Input
+        id="quantity_sold_input"
+        name="quantity_sold"
+        type="number"
+        placeholder="Quantity sold"
+        variant="default_input"
+      />
+    </div>
+
+    <div class="flex flex-col">
+      <Label
         for="minimum_stock_input"
         class="mb-1 text-sm leading-none text-(--secondary-color)"
       >
@@ -258,18 +274,13 @@ const { id, class: className, ...rest } = Astro.props as UpdateProductFormProps
     const formData = new FormData(updateProductStockForm)
 
     const openingStockAmount = formData.get("opening_stock_amount")
-
     const currentStockAmount = formData.get("current_stock_amount")
-
     const minimumStockAmount = formData.get("minimum_stock_amount")
-
     const productPurchasePrice = formData.get("product_purchase_price")
-
     const productSalesPrice = formData.get("product_sales_price")
-
     const productName = formData.get("product_item_name")
-
     const productImage = formData.get("product_image") as File | null
+    const quantitySold = String(formData.get("quantity_sold") ?? "").trim()
 
     // VALIDATE INPUTS //
     const isOpeningStockAmountValid =
@@ -325,7 +336,10 @@ const { id, class: className, ...rest } = Astro.props as UpdateProductFormProps
       }
     }
 
-    // SEND DATA TO ENDPOINT //
+    // REMOVE SALE QUANTITY FROM PRODUCT UPDATE DATA //
+    formData.delete("quantity_sold")
+
+    // SEND PRODUCT DATA TO ENDPOINT //
     const result = await fetch("/apis/products/api-update-product", {
       method: "PATCH",
       body: formData,
@@ -345,45 +359,83 @@ const { id, class: className, ...rest } = Astro.props as UpdateProductFormProps
     }
 
     // UPDATE PRODUCT STOCK OVERVIEW CARDS //
-    const updatedStockValues = {
-      opening_stock: response.product.opening_stock,
-      current_stock: response.product.current_stock,
-      minimum_stock: response.product.minimum_stock,
-      product_purchase_price: response.product.product_purchase_price,
-      product_sales_price: response.product.product_sales_price,
-      amount_sold: response.product.amount_sold,
-      earnings: response.product.earnings,
+    const updateStockOverview = (stock: typeof response.product) => {
+      const updatedStockValues = {
+        opening_stock: stock.opening_stock,
+        current_stock: stock.current_stock,
+        minimum_stock: stock.minimum_stock,
+        product_purchase_price: stock.product_purchase_price,
+        product_sales_price: stock.product_sales_price,
+        amount_sold: stock.amount_sold,
+        earnings: stock.earnings,
+      }
+
+      Object.entries(updatedStockValues).forEach(([id, value]) => {
+        const stockCardValue = document.getElementById(id)
+
+        if (stockCardValue) {
+          stockCardValue.textContent = String(value)
+        }
+      })
+
+      // UPDATE PRODUCT EDIT BUTTON DATA //
+      if (updateProductStockButton) {
+        updateProductStockButton.dataset.openingStock = String(
+          stock.opening_stock,
+        )
+
+        updateProductStockButton.dataset.currentStock = String(
+          stock.current_stock,
+        )
+
+        updateProductStockButton.dataset.minimumStock = String(
+          stock.minimum_stock,
+        )
+
+        updateProductStockButton.dataset.productPurchasePrice = String(
+          stock.product_purchase_price,
+        )
+
+        updateProductStockButton.dataset.productSalesPrice = String(
+          stock.product_sales_price,
+        )
+      }
     }
 
-    Object.entries(updatedStockValues).forEach(([id, value]) => {
-      const stockCardValue = document.getElementById(id)
+    // UPDATE OVERVIEW AFTER PRODUCT UPDATE //
+    updateStockOverview(response.product)
 
-      if (stockCardValue) {
-        stockCardValue.textContent = String(value)
+    // REGISTER SALE WHEN QUANTITY WAS ENTERED //
+    if (quantitySold !== "") {
+      const saleResult = await fetch(
+        "/apis/products/api-register-product-sale",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            product_id: formData.get("product_id"),
+            quantity_sold: quantitySold,
+          }),
+        },
+      )
+
+      const saleResponse = await saleResult.json()
+
+      if (!saleResult.ok) {
+        toast({
+          variant: "error",
+          title: "Sale registration failed!",
+          description: saleResponse.message,
+          duration: 3000,
+        })
+
+        return
       }
-    })
 
-    // UPDATE PRODUCT EDIT BUTTON DATA //
-    if (updateProductStockButton) {
-      updateProductStockButton.dataset.openingStock = String(
-        response.product.opening_stock,
-      )
-
-      updateProductStockButton.dataset.currentStock = String(
-        response.product.current_stock,
-      )
-
-      updateProductStockButton.dataset.minimumStock = String(
-        response.product.minimum_stock,
-      )
-
-      updateProductStockButton.dataset.productPurchasePrice = String(
-        response.product.product_purchase_price,
-      )
-
-      updateProductStockButton.dataset.productSalesPrice = String(
-        response.product.product_sales_price,
-      )
+      // UPDATE OVERVIEW AFTER SALE REGISTRATION //
+      updateStockOverview(saleResponse.data)
     }
 
     toast({
@@ -393,7 +445,7 @@ const { id, class: className, ...rest } = Astro.props as UpdateProductFormProps
       duration: 3000,
     })
 
-    updateProductStockForm?.reset()
+    updateProductStockForm.reset()
     updateProductStockDialog?.dispatchEvent(new CustomEvent("dialog:close"))
   }
 </script>

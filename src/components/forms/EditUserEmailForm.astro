@@ -46,7 +46,7 @@ const {
       </Label>
       <Input
         id="current_user_email_input"
-        name="current_user_email"
+        name="current_user_email_input"
         type="text"
         placeholder="Current e-mail"
         variant="default_input"
@@ -109,23 +109,6 @@ const {
   const editUserEmailDialog = document.querySelector<HTMLDialogElement>(
     "#edit_user_email_dialog",
   )
-
-  editUserEmailButton?.addEventListener("click", populateUpdateUserEmailForm)
-  editUserEmailForm?.addEventListener("submit", (e: SubmitEvent) =>
-    editUserEmail(e),
-  )
-
-  function populateUpdateUserEmailForm() {
-    const currentEmailInput = document.querySelector<HTMLInputElement>(
-      "#current_user_email_input",
-    )
-
-    if (!editUserEmailButton || !editUserEmailForm || !currentEmailInput) {
-      return
-    }
-
-    currentEmailInput.value = currentEmailInput.dataset.currentUserEmail ?? ""
-  }
 
   async function editUserEmail(e: SubmitEvent) {
     e.preventDefault()
@@ -202,4 +185,8 @@ const {
       })
     }
   }
+
+  editUserEmailForm?.addEventListener("submit", (e: SubmitEvent) =>
+    editUserEmail(e),
+  )
 </script>
