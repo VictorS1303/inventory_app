@@ -472,6 +472,19 @@ export const getSingleUserBySlug = async (
     }
 }
 
+export const getSingleUserById = async (
+    id: string
+) =>
+{
+    const result = await pool.query(
+        'SELECT * FROM users WHERE id = $1',
+        [id]
+    )
+
+    return result.rows[0] ?? null
+}
+
+
 // AUTH //
 export const getActiveUserSession = async (
     hashedSessionToken: string
@@ -587,4 +600,16 @@ export const updateUserEmailById = async (
     )
 
     return result.rows[0]?.email ?? null
+}
+
+export const deleteSingleUserById = async (
+    id: string
+) =>
+{
+    const result = await pool.query(
+        'DELETE FROM users WHERE id = $1 RETURNING *',
+        [id]
+    )
+
+    return result.rows[0] ?? null    
 }

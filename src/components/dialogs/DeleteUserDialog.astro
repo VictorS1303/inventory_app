@@ -1,11 +1,11 @@
 ---
 import {
-    Dialog,
-    DialogContent,
-    DialogHeader,
-    DialogTitle,
-    DialogDescription,
-    DialogClose
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+  DialogClose,
 } from "@/components/starwind/dialog"
 
 import DialogCloseXButton from "../buttons/DialogCloseXButton.astro"
@@ -21,18 +21,25 @@ import Button from "../starwind/button/Button.astro"
       Delete <span data-user-name-heading />
     </Heading>
     <Paragraph size="base" variant="confirm_dialog_text">
-      Are you sure you want to delete your account, <span data-user-name-text />?
-      This cannot be undone!
+      Are you sure you want to delete your account, <span data-user-name-text />
+      ? This cannot be undone!
     </Paragraph>
 
     <div class="action-buttons-container mt-10 flex justify-center gap-4">
       <DialogClose asChild>
-        <Button class="w-full uppercase font-semibold" variant="button_secondary">
+        <Button
+          class="w-full uppercase font-semibold"
+          variant="button_secondary"
+        >
           Cancel
         </Button>
       </DialogClose>
 
-      <Button class="w-full uppercase font-semibold" id="confirm_delete_user_button" variant="button_secondary">
+      <Button
+        class="w-full uppercase font-semibold"
+        id="confirm_delete_user_button"
+        variant="button_secondary"
+      >
         Delete
       </Button>
     </div>
@@ -40,35 +47,92 @@ import Button from "../starwind/button/Button.astro"
 </Dialog>
 
 <script>
-  const deleteUserDialogOpenButton = document.querySelector<HTMLButtonElement>('#delete_user_dialog_button')
-  const confirmDeleteUserDialogHeading = document.querySelector<HTMLElement>('[data-user-name-heading]')
-  const confirmDeleteUserDialogText = document.querySelector<HTMLElement>('[data-user-name-text]')
-  const confirmDeleteUserButton = document.querySelector<HTMLButtonElement>('#confirm_delete_user_button')
-  const deleteUserDialog = document.querySelector<HTMLDialogElement>('#delete_user_dialog')
-  
-  deleteUserDialogOpenButton?.addEventListener('click', populateDeleteUserDialog)
+  import { toast } from "@/components/starwind/toast"
 
-  function populateDeleteUserDialog(e: MouseEvent)
-  {
-    if(!deleteUserDialog)
-    {
+  const deleteUserDialogOpenButton = document.querySelector<HTMLButtonElement>(
+    "#delete_user_dialog_button",
+  )
+
+  const confirmDeleteUserDialogHeading = document.querySelector<HTMLElement>(
+    "[data-user-name-heading]",
+  )
+
+  const confirmDeleteUserDialogText = document.querySelector<HTMLElement>(
+    "[data-user-name-text]",
+  )
+
+  const confirmDeleteUserButton = document.querySelector<HTMLButtonElement>(
+    "#confirm_delete_user_button",
+  )
+
+  const deleteUserDialog = document.querySelector<HTMLDialogElement>(
+    "#delete_user_dialog",
+  )
+
+  deleteUserDialogOpenButton?.addEventListener(
+    "click",
+    populateDeleteUserDialog,
+  )
+
+  confirmDeleteUserButton?.addEventListener("click", (e: MouseEvent) =>
+    deleteUser(e),
+  )
+
+  function populateDeleteUserDialog() {
+    if (!deleteUserDialog) {
       return
     }
 
-    if(confirmDeleteUserButton)
-    {
-      confirmDeleteUserButton.id = deleteUserDialogOpenButton?.dataset.userId
+    if (confirmDeleteUserDialogHeading) {
+      confirmDeleteUserDialogHeading.textContent =
+        deleteUserDialogOpenButton?.dataset.username ?? ""
     }
 
-    if(confirmDeleteUserDialogHeading)
-    {
-      confirmDeleteUserDialogHeading.textContent = deleteUserDialogOpenButton?.dataset.username
-    }
-
-    if(confirmDeleteUserDialogText)
-    {
-      confirmDeleteUserDialogText.textContent = deleteUserDialogOpenButton?.dataset.username
+    if (confirmDeleteUserDialogText) {
+      confirmDeleteUserDialogText.textContent =
+        deleteUserDialogOpenButton?.dataset.username ?? ""
     }
   }
-  
+
+  async function deleteUser(e: MouseEvent) {
+    e.preventDefault()
+
+    try {
+      const response = await fetch("/apis/users/api-delete-user", {
+        method: "DELETE",
+      })
+
+      const result = await response.json()
+
+      if (!response.ok || !result.success) {
+        toast({
+          title: "Error",
+          description: result.error,
+          variant: "error",
+        })
+
+        return
+      }
+
+      toast({
+        title: "Success",
+        description: result.message,
+        variant: "success",
+      })
+
+      deleteUserDialog?.dispatchEvent(new CustomEvent("dialog:close"))
+
+      await new Promise((resolve) => setTimeout(resolve, 2000))
+
+      window.location.href = "/"
+    } catch (error) {
+      console.error("Delete user error:", error)
+
+      toast({
+        title: "Error",
+        description: "Something went wrong while deleting your account",
+        variant: "error",
+      })
+    }
+  }
 </script>
