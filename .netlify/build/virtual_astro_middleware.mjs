@@ -1,5 +1,5 @@
 import { U as defineMiddleware, t as sequence } from "./chunks/sequence_DOmIWfwU.mjs";
-import { S as validateSessionResult } from "./chunks/queries_rQzUYpaZ.mjs";
+import { S as validateSessionResult } from "./chunks/queries_Jf6ugn8N.mjs";
 import { createHash } from "node:crypto";
 // src/lib/utils/route_protectors/route_protector.ts
 var isProtectedRoute = (pathname) => {
