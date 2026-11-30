@@ -1,15 +1,5 @@
-
-import { mkdir, writeFile, unlink } from 'node:fs/promises'
+import { getStore } from '@netlify/blobs'
 import { randomUUID } from 'node:crypto'
-import path from 'node:path'
-
-
-const USER_IMAGE_DIRECTORY = path.join(
-    process.cwd(),
-    'public',
-    'uploads',
-    'users'
-)
 
 const USER_IMAGE_PUBLIC_PATH = '/uploads/users/'
 
@@ -20,6 +10,7 @@ const IMAGE_EXTENSIONS: Record<string, string> =
     'image/webp': '.webp'
 }
 
+const imageStore = getStore('inventory-images')
 
 // SAVE USER IMAGE //
 export const saveUserImage = async (file: File): Promise<string> =>
@@ -33,12 +24,15 @@ export const saveUserImage = async (file: File): Promise<string> =>
 
     const fileName = `${randomUUID()}${fileExtension}`
 
-    await mkdir(USER_IMAGE_DIRECTORY, { recursive: true })
-
-    await writeFile(
-        path.join(USER_IMAGE_DIRECTORY, fileName),
+    await imageStore.set(
+        `users/${fileName}`,
         Buffer.from(await file.arrayBuffer()),
-        { flag: 'wx' }
+        {
+            metadata:
+            {
+                contentType: file.type
+            }
+        }
     )
 
     return `${USER_IMAGE_PUBLIC_PATH}${fileName}`
@@ -48,7 +42,7 @@ export const saveUserImage = async (file: File): Promise<string> =>
 // DELETE USER IMAGE //
 export const deleteUserImage = async (imagePath: string): Promise<void> =>
 {
-    const fileName = path.basename(imagePath)
+    const fileName = imagePath.split('/').pop() ?? ''
 
     if(
         imagePath !== `${USER_IMAGE_PUBLIC_PATH}${fileName}` ||
@@ -58,7 +52,5 @@ export const deleteUserImage = async (imagePath: string): Promise<void> =>
         throw new Error('Invalid user image path.')
     }
 
-    await unlink(
-        path.join(USER_IMAGE_DIRECTORY, fileName)
-    )
+    await imageStore.delete(`users/${fileName}`)
 }

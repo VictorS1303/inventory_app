@@ -1,14 +1,5 @@
-
-import { mkdir, writeFile, unlink } from 'node:fs/promises'
+import { getStore } from '@netlify/blobs'
 import { randomUUID } from 'node:crypto'
-import path from 'node:path'
-
-const PRODUCT_IMAGE_DIRECTORY = path.join(
-    process.cwd(),
-    'public',
-    'uploads',
-    'products'
-)
 
 const PRODUCT_IMAGE_PUBLIC_PATH = '/uploads/products'
 
@@ -18,6 +9,8 @@ export const IMAGE_EXTENSIONS: Record<string, string> =
     'image/png': '.png',
     'image/webp': '.webp'
 }
+
+const imageStore = getStore('inventory-images')
 
 export const saveProductImage = async (file: File): Promise<string> =>
 {
@@ -30,12 +23,15 @@ export const saveProductImage = async (file: File): Promise<string> =>
 
     const fileName = `${randomUUID()}${extension}`
 
-    await mkdir(PRODUCT_IMAGE_DIRECTORY, { recursive: true })
-
-    await writeFile(
-        path.join(PRODUCT_IMAGE_DIRECTORY, fileName),
+    await imageStore.set(
+        `products/${fileName}`,
         Buffer.from(await file.arrayBuffer()),
-        { flag: 'wx' }
+        {
+            metadata:
+            {
+                contentType: file.type
+            }
+        }
     )
 
     return `${PRODUCT_IMAGE_PUBLIC_PATH}/${fileName}`
@@ -43,12 +39,15 @@ export const saveProductImage = async (file: File): Promise<string> =>
 
 export const deleteProductImage = async (imagePath: string): Promise<void> =>
 {
-    const fileName = path.basename(imagePath)
+    const fileName = imagePath.split('/').pop() ?? ''
 
-    if(imagePath !== `${PRODUCT_IMAGE_PUBLIC_PATH}/${fileName}`)
+    if(
+        imagePath !== `${PRODUCT_IMAGE_PUBLIC_PATH}/${fileName}` ||
+        !/^[0-9a-f-]{36}\.(jpg|png|webp)$/i.test(fileName)
+    )
     {
         throw new Error('Invalid product image path.')
     }
 
-    await unlink(path.join(PRODUCT_IMAGE_DIRECTORY, fileName))
+    await imageStore.delete(`products/${fileName}`)
 }
