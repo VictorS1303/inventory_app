@@ -1,3 +1,4 @@
+
 import type { APIRoute } from 'astro'
 import { getStore } from '@netlify/blobs'
 
@@ -13,18 +14,19 @@ const IMAGE_EXTENSIONS: Record<string, string> =
 export const GET: APIRoute = async ({ params }) =>
 {
     const imagePath = params.path ?? ''
-    const [directory, fileName] = imagePath.split('/')
+    const [directory, fileName, ...remainingPath] = imagePath.split('/')
 
     if(
-        !['users', 'products'].includes(directory) ||
+        !['users', 'products', 'categories'].includes(directory) ||
         !fileName ||
-        !/^[0-9a-f-]{36}\.(jpg|png|webp)$/i.test(fileName)
+        remainingPath.length > 0 ||
+        !/^[a-z0-9_-]+\.(jpg|png|webp)$/i.test(fileName)
     )
     {
         return new Response('Not found', { status: 404 })
     }
 
-    const extension = fileName.split('.').pop() ?? ''
+    const extension = fileName.split('.').pop()?.toLowerCase() ?? ''
     const contentType = IMAGE_EXTENSIONS[extension]
 
     const image = await imageStore.get(
