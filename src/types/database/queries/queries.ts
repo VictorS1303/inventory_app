@@ -424,7 +424,7 @@ export const getAllUsers = async () =>
                 created_at,
                 profile_image AS image_src
             FROM users
-            ORDER BY created_at DESC
+            ORDER BY created_at ASC
         `
     )
 
